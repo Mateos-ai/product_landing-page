@@ -1,0 +1,234 @@
+---
+// LAB Direction B, "Product precision" (docs/lab-direction-b.md): a complete homepage where the product is the hero.
+// Rendered by src/pages/lab/direction-b/ (EN) and src/pages/he/lab/direction-b/ (HE). Lab only: noindex, not in the
+// nav or sitemap.xml. All copy from src/i18n/<locale>/home.json; the few product strings are in ./copy.ts.
+// Real header and footer (Layout). Every class here starts with db- and exists only on these two pages.
+import Layout from '../../../layouts/Layout.astro';
+import Sprite from '../../v7/Sprite.astro';
+import K2 from '../../v7/K2.astro';
+import M0 from '../../v7/M0.astro';
+import M7 from '../../v7/M7.astro';
+import M1Lab from '../u1/M1Lab.astro';
+import Arrow from '../../site/Arrow.astro';
+import Check from '../../site/Check.astro';
+import { pageCtx } from '../../../i18n/page';
+import { dbCopy } from './copy';
+import './db.css';
+
+const { locale, t, u } = pageCtx(Astro, 'lab-home');
+const c = dbCopy(locale);
+const he = locale === 'he';
+type Step = { label: string; sents?: string[]; h3?: string; p?: string };
+type Story = { fx: string; sr: string; body: string; q: string };
+type Rung = { name: string; tag?: string; body: string };
+const h1 = t.raw<string[]>('hero.h1');
+const steps = t.raw<Step[]>('how.steps');
+const checks = t.raw<string[]>('control.checks');
+const stories = t.raw<Story[]>('field.stories');
+const startTitle = t.raw<string[]>('start.title');
+const ladder = t.raw<Rung[]>('start.ladder');
+const specTitle = steps[0].sents ?? [];
+// "Reverse the build: start with the number that matters, then build the process to it." -> the part after the colon
+const bridge = t('reverse.bridge');
+const revLead = (() => { const s = bridge.slice(bridge.indexOf(':') + 1).trim(); return he ? s : s.charAt(0).toUpperCase() + s.slice(1); })();
+// How it works: three stops. The clause of the goal stop is the hero's "Set the goal.", with the reverse lead under it.
+const STOPS = [
+  { id: 'M3', tone: 'you', label: steps[0].label, h3: t('hero.steps.goal'), p: t('reverse.lead') },
+  { id: 'M4', tone: 'mate', label: steps[1].label, h3: steps[1].h3!, p: steps[1].p! },
+  { id: 'M5', tone: 'ok', label: steps[2].label, h3: steps[2].h3!, p: steps[2].p! },
+];
+const TONES = ['you', 'ok', 'mate'];
+const sample0 = c.spec.sample[0][1];
+const other = he ? 'en' : 'he';
+---
+<Layout title={`Lab B · ${t('meta.title')}`} description={t('meta.description')} robots="noindex, nofollow">
+<Sprite />
+<div class="db" data-db>
+
+<aside class="db-bar" aria-label={he ? 'אב-טיפוס במעבדה' : 'Lab prototype'}>
+  <div class="db-wrap db-bar-in">
+    <p><b>{c.bar.title}</b> {c.bar.note}</p>
+    <p class="db-bar-links"><a href={u('/')}>{c.bar.live}</a><a href={u('/lab/direction-b/', other)} lang={other} hreflang={other}>{c.bar.other}</a><a href={u('/lab/', 'en')}>{c.bar.all}</a></p>
+  </div>
+</aside>
+
+<section class="db-hero db-stage" id="top" aria-labelledby="db-h1">
+  <div class="db-wrap db-hero-top">
+    <h1 id="db-h1" class="db-display" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={h1[0]} /></span> <span class="v7-line"><span set:html={h1[1]} /></span></h1>
+    <div class="db-hero-side">
+      <ol class="db-steps" data-v7-stagger="80" data-v7-delay="360">
+        {(['goal', 'flows', 'track'] as const).map((k, i) => (
+        <li data-v7-reveal><i data-tone={['you', 'mate', 'ok'][i]}></i><span set:html={t(`hero.steps.${k}`)} /></li>
+        ))}
+      </ol>
+      <div class="db-actions" data-v7-reveal data-v7-delay="600"><a class="btn btn-primary btn-lg" href={u('/contact/')} set:html={t('hero.cta')} /><a class="db-link" href={u('/mateos/#tour')}><Fragment set:html={t('hero.tour')} /><Arrow /></a></div>
+      <p class="db-note" data-v7-reveal="fade" data-v7-delay="680" set:html={t('hero.micro')} />
+    </div>
+  </div>
+  <div class="db-wrap db-stack" data-db-stack>
+    <div class="db-plane db-plane--back" data-db-depth="0.08" aria-hidden="true" data-v7-reveal="rise" data-v7-delay="560">
+      <div class="v7-mock db-ui db-appr" data-ui>
+        <p class="db-ui-head"><span class="db-wa"></span><b>{c.approval.app}</b><span class="v7-preview-tag">{c.tag.sample}</span></p>
+        <p class="db-appr-id" set:html={c.approval.id} />
+        <dl class="db-appr-dl">
+          <div><dt set:html={c.approval.cust} /><dd set:html={c.approval.items} /></div>
+          <div><dt>{he ? 'הנחה' : 'Discount'}</dt><dd set:html={c.approval.disc} /></div>
+          <div class="db-appr-total"><dt>{c.approval.total}</dt><dd><bdi>{c.approval.amount}</bdi></dd></div>
+        </dl>
+        <p class="db-appr-foot"><span class="v7-fbtn is-primary db-appr-btn"><svg class="v7-ic" aria-hidden="true"><use href="#i-check"/></svg>{c.approval.done}</span><span class="db-appr-who"><span class="v7-avatar is-you">DK</span>{c.approval.who} · <bdi>{c.approval.time}</bdi></span></p>
+      </div>
+    </div>
+    <div class="db-hero-main">
+<div class="db-ui-root" data-ui>
+<M1Lab indent={6} />
+      </div>
+    </div>
+    <div class="db-plane db-plane--front" data-db-depth="-0.12" aria-hidden="true" data-v7-reveal="rise" data-v7-delay="200">
+      <div class="v7-mock db-ui db-fix" data-ui>
+        <p class="db-ui-head"><span class="v7-pill" data-tone="ok">{c.fix.head}</span><span class="v7-preview-tag">{c.tag.sample}</span></p>
+        <p class="db-fix-body">{c.fix.body}</p>
+        <p class="db-fix-fc">{c.fix.fc}</p>
+        <div class="db-fix-bars">
+          <span class="db-fix-row"><span>{c.fix.without}</span><i style="--v:.78"></i><b><bdi>{c.fix.a}</bdi></b></span>
+          <span class="db-fix-row is-ok"><span>{c.fix.with}</span><i style="--v:.91"></i><b><bdi>{c.fix.b}</bdi></b></span>
+        </div>
+        <p class="db-fix-log" set:html={c.fix.log} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="db-sec db-rev" id="reverse" aria-labelledby="db-rev-h">
+  <div class="db-wrap db-rev-grid">
+    <div class="db-rev-copy">
+      <h2 class="db-h2" id="db-rev-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('reverse.title')} /></span></h2>
+      <p class="db-lead" data-v7-reveal data-v7-delay="100" set:html={revLead} />
+      <div class="db-cmp" role="table" aria-labelledby="db-rev-h" data-v7-reveal data-v7-delay="180">
+        <div class="db-cmp-row db-cmp-head" role="row"><span role="columnheader"><span class="sr-only">{he ? 'מה' : 'What'}</span></span><span role="columnheader">{c.rev.old}</span><span role="columnheader" class="is-ours">{c.rev.ours}</span></div>
+        {c.rev.rows.map((r) => (
+        <div class="db-cmp-row" role="row"><span role="rowheader" set:html={r[0]} /><span role="cell" data-col={c.rev.old} set:html={r[1]} /><span role="cell" class="is-ours" data-col={c.rev.ours} set:html={r[2]} /></div>
+        ))}
+      </div>
+      <a class="db-link" href={u('/mateos/')} data-v7-reveal><Fragment set:html={t('reverse.more')} /><Arrow /></a>
+    </div>
+    <div class="db-rev-fig">
+<K2 indent={6} attrs="data-ui" />
+    </div>
+  </div>
+</section>
+
+<section class="db-sec db-spec" id="spec" aria-labelledby="db-spec-h">
+  <div class="db-wrap">
+    <h2 class="db-h2" id="db-spec-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={specTitle[0]} /></span> <span class="v7-line"><span set:html={specTitle[1]} /></span></h2>
+    <div class="db-spec-grid" data-db-spec data-v7-reveal data-v7-delay="140">
+      <div class="db-spec-in">
+        <label class="db-spec-label" for="db-goal">{c.spec.label}</label>
+        <textarea id="db-goal" class="db-goal" rows="2" spellcheck="false" autocomplete="off" aria-describedby="db-spec-status" data-db-goal>{sample0}</textarea>
+        <div class="db-samples" role="group" aria-label={c.spec.samples}>
+          <span class="db-samples-t">{c.spec.samples}</span>
+          {c.spec.sample.map(([n, g], i) => <button type="button" class="db-sample" data-goal={g} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}
+        </div>
+      </div>
+      <div class="v7-mock db-ui db-read" data-ui>
+        <p class="db-ui-head"><svg class="v7-mark" viewBox="43 43 114 114" aria-hidden="true"><use href="#i-mark"/></svg><b>{c.spec.reading}</b><span class="v7-preview-tag">{c.tag.preview}</span></p>
+        <dl class="db-read-dl">
+          <div data-k="target"><dt>{c.spec.target}</dt><dd data-db-out="target"><bdi>90%</bdi></dd></div>
+          <div data-k="metric"><dt>{c.spec.metric}</dt><dd data-db-out="metric">{he ? 'הצעות המחיר תוך 4 שעות' : 'quotes out within 4 hours'}</dd></div>
+          <div data-k="date"><dt>{c.spec.deadline}</dt><dd data-db-out="date">{he ? '15 בינואר' : 'January 15'}</dd></div>
+        </dl>
+        <p class="db-read-status" id="db-spec-status" role="status" data-db-status data-ok="true"><i></i><span>{c.spec.ok}</span></p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="db-spec-copy" set:html={JSON.stringify({ ...c.spec, he })} />
+</section>
+
+<section class="db-sec db-how" id="how" aria-labelledby="db-how-h">
+  <div class="db-wrap">
+    <h2 class="db-h2" id="db-how-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('how.title')} /></span></h2>
+  </div>
+  <div class="db-wrap db-how-stage" data-db-how data-stop="0">
+    <div class="db-how-text">
+      {STOPS.map((s, i) => (
+      <div class="db-how-clause" data-stop={i} data-tone={s.tone} id={`db-how-c${i}`}>
+        <h3 class="db-h3" set:html={s.h3} />
+        <p class="db-how-p" set:html={s.p} />
+      </div>
+      ))}
+    </div>
+    <div class="db-how-win">
+      {STOPS.map((s, i) => (
+<M0 screens={[s.id]} figClass="db-how-fig" preAttrs={`data-stop="${i}"`} figAttrs="data-ui" indent={6} />
+      ))}
+    </div>
+    <div class="db-how-ctl" data-db-ctl hidden>
+      <div class="db-range-box" style="--p:0" data-db-rbox><i class="db-range-track" aria-hidden="true"><b></b></i><input class="db-range" type="range" min="0" max="2" step="1" value="0" aria-label={c.how.range} aria-valuetext={STOPS[0].label} data-db-range /></div>
+      <ol class="db-how-stops">
+        {STOPS.map((s, i) => <li><button type="button" data-go={i} aria-controls={`db-how-c${i}`} aria-current={i === 0 ? 'step' : undefined}><i data-tone={s.tone}></i>{s.label}</button></li>)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="db-sec db-person" id="control" aria-labelledby="db-person-h">
+  <div class="db-wrap db-person-grid">
+    <div class="db-person-fig">
+<M7 indent={6} attrs="data-ui" />
+    </div>
+    <div class="db-person-copy">
+      <h2 class="db-h2" id="db-person-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('control.title')} /></span></h2>
+      <p class="db-lead" data-v7-reveal data-v7-delay="100" set:html={t('control.lead')} />
+      <ul class="db-checks" data-v7-stagger="70" data-v7-delay="200">
+        {checks.map((x) => <li data-v7-reveal><Check /><span set:html={x} /></li>)}
+      </ul>
+      <a class="db-link" href={u('/security-and-control/')} data-v7-reveal data-v7-delay="420"><Fragment set:html={t('control.link')} /><Arrow /></a>
+    </div>
+  </div>
+</section>
+
+<section class="db-sec db-rooms" id="field" aria-labelledby="db-rooms-h">
+  <div class="db-wrap">
+    <div class="db-rooms-head">
+      <h2 class="db-h2" id="db-rooms-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('field.title')} /></span></h2>
+      <p class="db-lead" data-v7-reveal data-v7-delay="100" set:html={t('field.lead')} />
+    </div>
+    <ul class="db-rooms-list">
+      {stories.map((s, i) => (
+      <li class="db-room" data-tone={TONES[i]} data-v7-reveal data-v7-delay={String(80 * i)}>
+        <p class="db-room-fx" set:html={s.fx} />
+        <p class="db-room-body" set:html={s.body} />
+        <p class="db-room-q"><i data-tone={TONES[i]}></i><span set:html={s.q} /></p>
+      </li>
+      ))}
+    </ul>
+    <a class="db-link" href={u('/industries/')} data-v7-reveal><Fragment set:html={t('field.more')} /><Arrow /></a>
+  </div>
+</section>
+
+<section class="db-way db-stage" id="start" aria-labelledby="db-way-h">
+  <div class="db-wrap db-way-grid">
+    <div class="db-way-copy">
+      <h2 class="db-h2 db-way-h" id="db-way-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={startTitle[0]} /></span> <span class="v7-line"><span set:html={startTitle[1]} /></span></h2>
+      <p class="db-yours" data-v7-reveal data-v7-delay="120"><span class="db-yours-t">{c.way.yours}</span><q data-db-yours>{sample0}</q></p>
+      <div class="db-actions" data-v7-reveal data-v7-delay="200"><a class="btn btn-primary btn-lg" href={u('/contact/')} set:html={t('common:connect')} /></div>
+      <p class="db-fine" data-v7-reveal data-v7-delay="260" set:html={t('start.fine')} />
+    </div>
+    <div class="db-way-offer">
+      <div class="db-price" data-v7-reveal data-v7-delay="120">
+        <h3 class="db-price-from"><span set:html={c.way.from} /><span class="sr-only"> {c.way.price}</span></h3>
+        <p class="db-price-fig" aria-hidden="true"><bdi>{c.way.price}</bdi><span class="db-mark" data-db-mark><svg viewBox="43 43 114 114"><circle cx="130" cy="70" r="27" fill="#FF8C42"/><circle cx="70" cy="130" r="27" fill="#17BEBB"/><circle cx="130" cy="130" r="27" fill="#5B53E8"/></svg></span></p>
+        <p class="db-price-body" set:html={ladder[0].body} />
+      </div>
+      <ol class="db-ladder" data-v7-stagger="80" data-v7-delay="240">
+        {ladder.slice(1).map((r) => <li data-v7-reveal><h3 set:html={r.name} /><p set:html={r.body} /></li>)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+  import { initDirectionB } from './db.js';
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDirectionB); else initDirectionB();
+</script>
+</Layout>

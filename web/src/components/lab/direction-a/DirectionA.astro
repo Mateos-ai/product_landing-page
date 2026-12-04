@@ -1,0 +1,214 @@
+---
+// LAB Direction A, "Industrial editorial" (docs/lab-direction-a.md). A complete homepage built from the real home copy
+// (src/i18n/<locale>/home.json) and the real previews, composed as a printed annual: a photographic masthead, the title
+// on a fixed axis, previews framed as exhibits, and one signature moment (the goal sentence set as the headline, with a
+// choice of the product's own sample goals). Lab only: /lab/direction-a/ and /he/lab/direction-a/, noindex.
+import Layout from '../../../layouts/Layout.astro';
+import Sprite from '../../v7/Sprite.astro';
+import K2 from '../../v7/K2.astro';
+import M0 from '../../v7/M0.astro';
+import M7 from '../../v7/M7.astro';
+import M1Lab from '../u1/M1Lab.astro';
+import LabBar from '../LabBar.astro';
+import Arrow from '../../site/Arrow.astro';
+import { pageCtx } from '../../../i18n/page';
+import { copy } from './copy';
+import { goals, words, type Goal } from './goals';
+import './da.css';
+
+const { locale, t, u, asset } = pageCtx(Astro, 'lab-home');
+const c = copy(locale);
+const he = locale === 'he';
+type Step = { label: string; sents?: string[]; h3?: string; p?: string };
+type Rung = { name: string; tag?: string; body: string };
+const h1 = t.raw<string[]>('hero.h1');
+const steps = t.raw<Step[]>('how.steps');
+const checks = t.raw<string[]>('control.checks');
+const startTitle = t.raw<string[]>('start.title');
+const ladder = t.raw<Rung[]>('start.ladder');
+const G = goals(locale);
+const g0 = G[0];
+
+const img = (name: string, big: number, small: number) => ({
+  src: asset(`lab-assets/a-${name}-${small}.webp`),
+  srcset: `${asset(`lab-assets/a-${name}-${small}.webp`)} ${small}w, ${asset(`lab-assets/a-${name}-${big}.webp`)} ${big}w`,
+});
+const P = {
+  factory: { ...img('factory', 1600, 900), w: 1600, h: 1072 },
+  wood: { ...img('wood', 1400, 800), w: 1400, h: 916 },
+  port: { ...img('port', 1600, 900), w: 1600, h: 1074 },
+  shoes: { ...img('shoes', 1400, 800), w: 1400, h: 933 },
+  warehouse: { ...img('warehouse', 1200, 700), w: 1200, h: 1183 },
+  canning: { ...img('canning', 1400, 800), w: 1400, h: 987 },
+  welder: { ...img('welder', 2400, 1200), w: 2400, h: 1600 },
+};
+const KEYS = ['target', 'metric', 'date'] as const;
+// One goal as markup: plain runs as text, highlighted runs word by word (each word carries its own underline segment,
+// so the line draws across line breaks). The first word of each highlight carries the annotation label.
+const goalHtml = (g: Goal) => {
+  let n = 0;
+  return g.parts.map((p) => {
+    if (!p.k) return p.s;
+    return `<span class="da-hl" data-k="${p.k}">` + words(p.s).map((w, i) =>
+      `<span class="da-w" style="--i:${n++}"${i === 0 ? ` data-ann="${c.ann[p.k!]}"` : ''}>${w}</span>`).join('') + '</span>';
+  }).join('');
+};
+const chipsHtml = (g: Goal) => g.chips.map((ch) => `<li${ch.you ? ' class="is-you"' : ''}><b>${ch.label}</b> <span>${ch.value}</span></li>`).join('');
+const DATA = JSON.stringify(G.map((g) => ({ id: g.id, html: goalHtml(g), chips: chipsHtml(g), href: u(g.href), more: c.pickMore[g.id] })));
+---
+<Layout title={he ? 'מעבדה · כיוון A · מתאוס' : 'Lab · Direction A · Mateos'} description={t('meta.description')} robots="noindex, nofollow">
+<script is:inline>(function(d){try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('da-motion')}catch(e){}})(document.documentElement)</script>
+<LabBar id="A" title={c.lab.title} look={c.lab.look} />
+<Sprite />
+<div class="da">
+
+<!-- Masthead: four floors of Israeli industry and the three roles as solid print blocks; the title on the axis. -->
+<section class="da-mast" id="top" aria-labelledby="da-h1">
+  <figure class="da-band" data-da-shutter>
+    <div class="da-mosaic">
+      <div class="da-cell da-ph" data-cell="factory"><img src={P.factory.src} srcset={P.factory.srcset} sizes="(min-width: 900px) 34vw, 67vw" width={P.factory.w} height={P.factory.h} alt={c.alt.factory} fetchpriority="high"></div>
+      <div class="da-cell da-ph" data-cell="wood"><img src={P.wood.src} srcset={P.wood.srcset} sizes="17vw" width={P.wood.w} height={P.wood.h} alt={c.alt.wood}></div>
+      <div class="da-cell da-ph" data-cell="port"><img src={P.port.src} srcset={P.port.srcset} sizes="(min-width: 900px) 34vw, 34vw" width={P.port.w} height={P.port.h} alt={c.alt.port}></div>
+      <div class="da-cell da-ph" data-cell="shoes"><img src={P.shoes.src} srcset={P.shoes.srcset} sizes="17vw" width={P.shoes.w} height={P.shoes.h} alt={c.alt.shoes}></div>
+      <ol class="da-roles" role="list">
+        <li class="da-cell da-role" data-cell="you"><span set:html={t('hero.steps.goal')} /></li>
+        <li class="da-cell da-role" data-cell="mate"><span set:html={t('hero.steps.flows')} /></li>
+        <li class="da-cell da-role" data-cell="ok"><span set:html={t('hero.steps.track')} /></li>
+      </ol>
+    </div>
+    <figcaption class="da-cap da-band-cap"><b set:html={c.placeholder} /> <span set:html={c.mastCap} /></figcaption>
+  </figure>
+  <div class="da-grid da-mast-foot">
+    <h1 id="da-h1" class="da-display da-on-axis" data-v7-reveal="mask"><span class="v7-line"><span set:html={h1[0]} /></span> <span class="v7-line"><span set:html={h1[1]} /></span></h1>
+    <div class="da-zone da-stand" data-v7-stagger="80" data-v7-delay="200">
+      <p class="da-lead" data-v7-reveal set:html={c.audience} />
+      <p class="da-price" data-v7-reveal set:html={c.price} />
+      <p class="da-acts" data-v7-reveal><a class="btn btn-primary btn-lg da-btn" href={u('/contact/')} set:html={t('hero.cta')} /><a class="da-link" href={u('/mateos/#tour')}><Fragment set:html={t('hero.tour')} /><Arrow /></a></p>
+    </div>
+  </div>
+  <!-- The first exhibit: the product working from a goal (M1, first frame = the goal sentence). -->
+  <div class="da-plate da-ex-m1">
+    <div class="da-grid">
+      <p class="da-cap da-zone da-ex-cap" data-v7-reveal><span set:html={c.m1Cap} /> <span class="da-cap-tag" set:html={c.m1Tag} /></p>
+      <div class="da-on-axis da-ex-fig" data-ui><M1Lab /></div>
+    </div>
+  </div>
+</section>
+
+<!-- Reverse the build: the claim, the K2 tower as the exhibit, then the two ways as a pair of facts. -->
+<section class="da-sec da-rev" id="reverse" aria-labelledby="da-rev-h">
+  <div class="da-grid">
+    <h2 class="da-h2 da-on-axis" id="da-rev-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('reverse.title')} /></span></h2>
+    <p class="da-lead da-zone da-rev-lead" data-v7-reveal data-v7-delay="120" set:html={t('reverse.lead')} />
+  </div>
+  <div class="da-plate da-ex-k2">
+    <div class="da-k2" data-ui><K2 /></div>
+  </div>
+  <div class="da-grid da-ways" data-v7-stagger="90">
+    {c.ways.map((w, i) => (
+    <p class={`da-way ${i ? 'da-on-axis is-ours' : 'da-zone'}`} data-v7-reveal><span class="da-way-l">{w.label}</span> <span class="da-way-s" set:html={w.s} /></p>
+    ))}
+    <a class="da-link da-on-axis da-rev-more" href={u('/mateos/')} data-v7-reveal><Fragment set:html={t('reverse.more')} /><Arrow /></a>
+  </div>
+</section>
+
+<!-- How it works. Signature: the goal sentence set as the headline figure; the live thing: five sample goals. -->
+<section class="da-sec da-how" id="how" aria-labelledby="da-how-h">
+  <div class="da-grid">
+    <h2 class="da-h2 da-on-axis" id="da-how-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('how.title')} /></span></h2>
+    <div class="da-runin da-on-axis" data-v7-reveal>
+      <h3 class="da-runin-h"><span class="da-dot" data-tone="you" aria-hidden="true"></span><Fragment set:html={steps[0].sents![0]} /></h3> <p set:html={steps[0].sents![1]} />
+    </div>
+  </div>
+  <div class="da-spec" data-da-spec>
+    <p class="da-goal" data-da-goal aria-live="polite" set:html={goalHtml(g0)} />
+    <div class="da-grid da-spec-foot">
+      <fieldset class="da-zone da-pick" data-da-pick hidden>
+        <legend class="da-pick-l">{c.pick}</legend>
+        <div class="da-pick-opts">
+          {G.map((g, i) => (
+          <label class="da-opt"><input type="radio" name="da-goal" value={String(i)} checked={i === 0}><span>{c.pickNames[g.id]}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <noscript><ul class="da-zone da-pick-list">{G.map((g) => <li><b>{c.pickNames[g.id]}:</b> <span set:html={g.parts.map((p) => p.s).join('')} /></li>)}</ul></noscript>
+      <div class="da-on-axis da-spec-data">
+        <ul class="da-chips" data-da-chips set:html={chipsHtml(g0)} />
+        <a class="da-link" data-da-more href={u(g0.href)}><span data-da-more-t set:html={c.pickMore[g0.id]} /><Arrow /></a>
+      </div>
+    </div>
+    <script type="application/json" data-da-goals set:html={DATA} />
+  </div>
+  <div class="da-grid da-stage">
+    <figure class="da-zone da-side" data-v7-reveal>
+      <div class="da-side-ph"><img src={P.warehouse.src} srcset={P.warehouse.srcset} sizes="(min-width: 900px) 34vw, 100vw" width={P.warehouse.w} height={P.warehouse.h} alt={c.alt.warehouse} loading="lazy" decoding="async"></div>
+      <figcaption class="da-cap"><span set:html={c.warehouseCap} /> <b set:html={c.placeholderOne} /></figcaption>
+    </figure>
+    <div class="da-on-axis da-stage-main">
+      <div class="da-runin" data-v7-reveal><h3 class="da-runin-h"><span class="da-dot" data-tone="mate" aria-hidden="true"></span><Fragment set:html={steps[1].h3} /></h3> <p set:html={steps[1].p} /></div>
+      <div class="da-ex" data-v7-reveal data-v7-delay="80"><div data-ui><M0 screens={['M4']} /></div><p class="da-cap" set:html={c.m4Cap} /></div>
+    </div>
+  </div>
+  <div class="da-grid da-stage">
+    <figure class="da-zone da-side" data-v7-reveal>
+      <div class="da-side-ph"><img src={P.canning.src} srcset={P.canning.srcset} sizes="(min-width: 900px) 34vw, 100vw" width={P.canning.w} height={P.canning.h} alt={c.alt.canning} loading="lazy" decoding="async"></div>
+      <figcaption class="da-cap"><span set:html={c.canningCap} /> <b set:html={c.placeholderOne} /></figcaption>
+    </figure>
+    <div class="da-on-axis da-stage-main">
+      <div class="da-runin" data-v7-reveal><h3 class="da-runin-h"><span class="da-dot" data-tone="ok" aria-hidden="true"></span><Fragment set:html={steps[2].h3} /></h3> <p set:html={steps[2].p} /></div>
+      <div class="da-ex" data-v7-reveal data-v7-delay="80"><div data-ui><M0 screens={['M5']} /></div><p class="da-cap" set:html={c.m5Cap} /></div>
+    </div>
+  </div>
+</section>
+
+<!-- The page's one rest: one floor, full bleed, drifting slowly with the scroll. -->
+<figure class="da-full" data-da-drift>
+  <div class="da-full-ph"><img src={P.welder.src} srcset={P.welder.srcset} sizes="100vw" width={P.welder.w} height={P.welder.h} alt={c.alt.welder} loading="lazy" decoding="async"></div>
+  <figcaption class="da-cap da-full-cap"><span set:html={c.welderCap} /> <b set:html={c.placeholderOne} /></figcaption>
+</figure>
+
+<!-- A person wherever it's needed: the person's colour as a pinned field holding M7; the five controls set large. -->
+<section class="da-sec da-person" id="control" aria-labelledby="da-person-h">
+  <div class="da-person-field">
+    <div class="da-person-pin"><div data-ui><M7 /></div><p class="da-cap da-person-cap" set:html={c.m7Cap} /></div>
+  </div>
+  <div class="da-person-col">
+    <h2 class="da-h2" id="da-person-h" data-v7-reveal set:html={t('control.title')} />
+    <p class="da-lead" data-v7-reveal data-v7-delay="100" set:html={t('control.lead')} />
+    <ul class="da-controls">
+      {checks.map((ch, i) => <li class="da-control" data-v7-reveal style={`--n:${i}`}><Fragment set:html={ch.replace(/ (\S+)$/, '&nbsp;$1')} /></li>)}
+    </ul>
+    <a class="da-link" href={u('/security-and-control/')} data-v7-reveal><Fragment set:html={t('control.link')} /><Arrow /></a>
+  </div>
+</section>
+
+<!-- The way in and the close, one inverted chapter: the closing line, the price as a display figure, one button. -->
+<section class="da-close" id="start" aria-labelledby="da-close-h">
+  <div class="da-grid">
+    <h2 class="da-display da-on-axis" id="da-close-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={startTitle[0]} /></span> <span class="v7-line"><span set:html={startTitle[1]} /></span></h2>
+  </div>
+  <div class="da-grid da-way-in">
+    <div class="da-zone da-xray" data-v7-reveal>
+      <h3 class="da-h3">{ladder[0].name}</h3>
+      <p class="da-text" set:html={ladder[0].body} />
+    </div>
+    <div class="da-on-axis da-fig-wrap" data-v7-reveal data-v7-delay="100">
+      <p class="da-fig" aria-label={ladder[0].tag?.replace(/<[^>]+>/g, '')}><span class="da-fig-from" aria-hidden="true" set:html={he ? 'החל מ-' : 'From'} /><span class="da-fig-n" aria-hidden="true"><span class="da-fig-cur">$</span>990<svg class="da-fig-mark" viewBox="43 43 114 114" aria-hidden="true"><circle cx="130" cy="70" r="27" fill="#FF8C42"/><circle cx="70" cy="130" r="27" fill="#17BEBB"/><circle cx="130" cy="130" r="27" fill="#5B53E8"/></svg></span></p>
+      <ol class="da-ladder">
+        {ladder.slice(1).map((r) => <li><b set:html={r.name} /> <span set:html={r.body} /></li>)}
+      </ol>
+    </div>
+  </div>
+  <div class="da-grid da-close-foot">
+    <p class="da-zone da-fine" data-v7-reveal set:html={t('start.fine')} />
+    <p class="da-on-axis da-close-act" data-v7-reveal><a class="btn btn-primary btn-lg da-btn" href={u('/contact/')} set:html={t('common:connect')} /></p>
+  </div>
+  <p class="da-grid da-credits"><span class="da-credits-t"><Fragment set:html={c.credits} /> <a href={asset('lab-assets/CREDITS.md')}>{c.creditsLink}</a></span></p>
+</section>
+
+</div>
+<script>
+  import { initDirectionA } from './da.js';
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDirectionA); else initDirectionA();
+</script>
+</Layout>
