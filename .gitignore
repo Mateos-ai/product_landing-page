@@ -6,3 +6,6 @@ node_modules/
 !.env.example
 .DS_Store
 .vercel
+
+# Claude Code: per-machine settings (may hold secrets)
+.claude/settings.local.json

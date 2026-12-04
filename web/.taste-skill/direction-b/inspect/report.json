@@ -1,0 +1,2218 @@
+{
+ "url": "http://localhost:4911/lab/direction-b/",
+ "at": "2026-10-28T19:13:11.205Z",
+ "allow": [
+  "mono",
+  "hairline",
+  "gradient"
+ ],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 9,
+   "filled": [
+    1,
+    0.72,
+    0.52,
+    0.68,
+    0.74,
+    1,
+    0.43,
+    0.87,
+    0.98
+   ],
+   "motion": {
+    "elements": 87,
+    "css": 23,
+    "transitions": 61,
+    "scripted": 3,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 7630,
+     "screens": 8.5,
+     "words": 1008,
+     "img": 0,
+     "video": 0,
+     "canvas": 1,
+     "svg": 107,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 9,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 8,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Your company. 10x better.",
+     "words": 4,
+     "chars": 25,
+     "lines": 2,
+     "size": 108.3,
+     "vw": 7.5,
+     "font": "Bricolage Grotesque Variable",
+     "weight": 700,
+     "tracking": -0.04,
+     "leading": 0.94,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.59,
+     "top": 257,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Your company. 10x better.",
+     "words": 4,
+     "lines": 2,
+     "size": 108.3,
+     "font": "Bricolage Grotesque Variable"
+    },
+    "headings": [
+     {
+      "text": "Your company. 10x better.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 108.3,
+      "vw": 7.5,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 0.94,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.59,
+      "top": 257,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "Reverse the build.",
+      "words": 3,
+      "chars": 18,
+      "lines": 1,
+      "size": 64.6,
+      "vw": 4.5,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 1652,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "A number and a date. That’s the spec.",
+      "words": 8,
+      "chars": 37,
+      "lines": 2,
+      "size": 64.6,
+      "vw": 4.5,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 2628,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How it works",
+      "words": 3,
+      "chars": 12,
+      "lines": 1,
+      "size": 64.6,
+      "vw": 4.5,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 3433,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Set the goal.",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 64.6,
+      "vw": 4.5,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 3793,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "A person wherever it’s needed.",
+      "words": 5,
+      "chars": 30,
+      "lines": 2,
+      "size": 64.6,
+      "vw": 4.5,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.44,
+      "top": 4683,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Three rooms we sat in.",
+      "words": 5,
+      "chars": 22,
+      "lines": 1,
+      "size": 64.6,
+      "vw": 4.5,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.51,
+      "top": 5556,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "04:00",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 58.2,
+      "vw": 4,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 5722,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "9,700 hours a year",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 58.2,
+      "vw": 4,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 5917,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "“Hold on, I’m checking with the office.”",
+      "words": 7,
+      "chars": 40,
+      "lines": 2,
+      "size": 58.2,
+      "vw": 4,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 6077,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "It’s your company. Your move.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 64.6,
+      "vw": 4.5,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 6648,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "$990",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 206.4,
+      "vw": 14.3,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.055,
+      "leading": 0.86,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.33,
+      "top": 6677,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 12,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Hanken Grotesk Variable",
+       "share": 0.81,
+       "mono": false
+      },
+      {
+       "family": "Bricolage Grotesque Variable",
+       "share": 0.1,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono Variable",
+       "share": 0.09,
+       "mono": true
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21,
+      24,
+      45,
+      58,
+      65,
+      108,
+      206
+     ],
+     "sizeCount": 14,
+     "notLoaded": [],
+     "body": {
+      "font": "Hanken Grotesk Variable",
+      "size": 24,
+      "leading": 1.4,
+      "weight": 500,
+      "tracking": 0,
+      "contrast": 16.7
+     },
+     "measureChars": 52,
+     "max": {
+      "size": 206.4,
+      "vw": 14.3,
+      "font": "Bricolage Grotesque Variable",
+      "text": "$990"
+     },
+     "monoShare": 0.09,
+     "monoProseShare": 0.09,
+     "monoFamilies": [
+      "JetBrains Mono Variable"
+     ],
+     "monoSamples": [
+      "Sample data",
+      "$7,176",
+      "MateOS · new goal",
+      "Product preview",
+      "Metric",
+      "Baseline"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.04,
+     "centerShare": 0.02,
+     "smallText": 0
+    },
+    "eyebrows": [],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#14141e",
+     "bodyBgHsl": {
+      "h": 240,
+      "s": 0.2,
+      "l": 0.1
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0e0e17",
+       "top": 117,
+       "hsl": {
+        "h": 240,
+        "s": 0.24,
+        "l": 0.07
+       }
+      },
+      {
+       "color": "#171724",
+       "top": 548,
+       "hsl": {
+        "h": 240,
+        "s": 0.22,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#14141e",
+       "top": 1497,
+       "hsl": {
+        "h": 240,
+        "s": 0.2,
+        "l": 0.1
+       }
+      },
+      {
+       "color": "#1b1b29",
+       "top": 2474,
+       "hsl": {
+        "h": 240,
+        "s": 0.21,
+        "l": 0.13
+       }
+      },
+      {
+       "color": "#232336",
+       "top": 3559,
+       "hsl": {
+        "h": 240,
+        "s": 0.21,
+        "l": 0.17
+       }
+      },
+      {
+       "color": "#1f1a20",
+       "top": 4480,
+       "hsl": {
+        "h": 290,
+        "s": 0.1,
+        "l": 0.11
+       }
+      },
+      {
+       "color": "#1c1c2b",
+       "top": 7265,
+       "hsl": {
+        "h": 240,
+        "s": 0.21,
+        "l": 0.14
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f4f4f8",
+       "share": 0.29
+      },
+      {
+       "color": "#f7f7fb",
+       "share": 0.23
+      },
+      {
+       "color": "#a0a0b4",
+       "share": 0.17
+      },
+      {
+       "color": "#c9c9d6",
+       "share": 0.15
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.11
+      }
+     ],
+     "button": {
+      "bg": "#ff8c42",
+      "hsl": {
+       "h": 23,
+       "s": 1,
+       "l": 0.63
+      },
+      "fg": "#14141e"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 8,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Start with an X-ray",
+      "Start with an X-ray"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 9,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 1,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 3,
+     "hairlineSamples": [
+      "header.site-header 1440px",
+      "footer.site-footer 1440px",
+      "div.f-bottom 1040px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 16,
+     "boxRadius": 14,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 8,
+     "fixed": true,
+     "height": 69,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "bricolage grotesque variable",
+     "hanken grotesk variable",
+     "jetbrains mono variable"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 7630,
+    "margins": {
+     "left": 80,
+     "right": 113
+    },
+    "sections": [
+     {
+      "sel": "main#main",
+      "tag": "main",
+      "top": 69,
+      "height": 7196,
+      "words": 605,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Your company.",
+       "size": 108,
+       "tag": "h1"
+      },
+      "left": 80,
+      "right": 80,
+      "textLeft": 80,
+      "textRight": 80,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 7265,
+      "height": 365,
+      "words": 54,
+      "media": 0,
+      "middle": 42,
+      "heading": {
+       "text": "Product",
+       "size": 12,
+       "tag": "h2"
+      },
+      "left": 200,
+      "right": 200,
+      "textLeft": 200,
+      "textRight": 200,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Your company. 10x better.",
+      "size": 108,
+      "top": 257,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 80,
+      "n": 11
+     },
+     {
+      "x": 732,
+      "n": 4
+     },
+     {
+      "x": 138,
+      "n": 1
+     },
+     {
+      "x": 841,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 17,
+    "bodySize": 24,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0.1,
+    "voidBox": {
+     "x": 0,
+     "y": 480,
+     "w": 300,
+     "h": 420
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 9,
+   "filled": [
+    1,
+    0.57,
+    0.44,
+    0.8,
+    0.9,
+    0.84,
+    0.56,
+    1,
+    0.93
+   ],
+   "motion": {
+    "elements": 86,
+    "css": 27,
+    "transitions": 58,
+    "scripted": 1,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 8748,
+     "screens": 8.5,
+     "words": 977,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 107,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 9,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 7,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Your company. 10x better.",
+     "words": 4,
+     "chars": 25,
+     "lines": 2,
+     "size": 66,
+     "vw": 8.6,
+     "font": "Bricolage Grotesque Variable",
+     "weight": 700,
+     "tracking": -0.04,
+     "leading": 0.94,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 173,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Your company. 10x better.",
+     "words": 4,
+     "lines": 2,
+     "size": 66,
+     "font": "Bricolage Grotesque Variable"
+    },
+    "headings": [
+     {
+      "text": "Your company. 10x better.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 66,
+      "vw": 8.6,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 0.94,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 173,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "51%",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 26,
+      "vw": 3.4,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "right",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 1108,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Reverse the build.",
+      "words": 3,
+      "chars": 18,
+      "lines": 1,
+      "size": 43.8,
+      "vw": 5.7,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1427,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "A number and a date. That’s the spec.",
+      "words": 8,
+      "chars": 37,
+      "lines": 2,
+      "size": 43.8,
+      "vw": 5.7,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2754,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How it works",
+      "words": 3,
+      "chars": 12,
+      "lines": 1,
+      "size": 43.8,
+      "vw": 5.7,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3624,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Set the goal.",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 43.8,
+      "vw": 5.7,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.84,
+      "top": 4381,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "A person wherever it’s needed.",
+      "words": 5,
+      "chars": 30,
+      "lines": 1,
+      "size": 43.8,
+      "vw": 5.7,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5398,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Three rooms we sat in.",
+      "words": 5,
+      "chars": 22,
+      "lines": 1,
+      "size": 43.8,
+      "vw": 5.7,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6015,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "04:00",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 40.8,
+      "vw": 5.3,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6239,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "9,700 hours a year",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 40.8,
+      "vw": 5.3,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6464,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "“Hold on, I’m checking with the office.”",
+      "words": 7,
+      "chars": 40,
+      "lines": 2,
+      "size": 40.8,
+      "vw": 5.3,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6659,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "It’s your company. Your move.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 43.8,
+      "vw": 5.7,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 7169,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "$990",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 132.5,
+      "vw": 17.3,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.055,
+      "leading": 0.86,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.39,
+      "top": 7484,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 13,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Hanken Grotesk Variable",
+       "share": 0.77,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono Variable",
+       "share": 0.12,
+       "mono": true
+      },
+      {
+       "family": "Bricolage Grotesque Variable",
+       "share": 0.11,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      21,
+      31,
+      41,
+      44,
+      66,
+      133
+     ],
+     "sizeCount": 13,
+     "notLoaded": [],
+     "body": {
+      "font": "Hanken Grotesk Variable",
+      "size": 21,
+      "leading": 1.4,
+      "weight": 500,
+      "tracking": 0,
+      "contrast": 16.7
+     },
+     "measureChars": 52,
+     "max": {
+      "size": 132.5,
+      "vw": 17.3,
+      "font": "Bricolage Grotesque Variable",
+      "text": "$990"
+     },
+     "monoShare": 0.12,
+     "monoProseShare": 0.12,
+     "monoFamilies": [
+      "JetBrains Mono Variable"
+     ],
+     "monoSamples": [
+      "MateOS · new goal",
+      "Product preview",
+      "Metric",
+      "Baseline",
+      "Target",
+      "Mailbox"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.04,
+     "centerShare": 0.02,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "Live home",
+      "above": "Your company. 10x better.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 75
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#14141e",
+     "bodyBgHsl": {
+      "h": 240,
+      "s": 0.2,
+      "l": 0.1
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0e0e17",
+       "top": 117,
+       "hsl": {
+        "h": 240,
+        "s": 0.24,
+        "l": 0.07
+       }
+      },
+      {
+       "color": "#171724",
+       "top": 627,
+       "hsl": {
+        "h": 240,
+        "s": 0.22,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#14141e",
+       "top": 1326,
+       "hsl": {
+        "h": 240,
+        "s": 0.2,
+        "l": 0.1
+       }
+      },
+      {
+       "color": "#1c1c2b",
+       "top": 2116,
+       "hsl": {
+        "h": 240,
+        "s": 0.21,
+        "l": 0.14
+       }
+      },
+      {
+       "color": "#1b1b29",
+       "top": 2653,
+       "hsl": {
+        "h": 240,
+        "s": 0.21,
+        "l": 0.13
+       }
+      },
+      {
+       "color": "#232336",
+       "top": 3727,
+       "hsl": {
+        "h": 240,
+        "s": 0.21,
+        "l": 0.17
+       }
+      },
+      {
+       "color": "#1f1a20",
+       "top": 4649,
+       "hsl": {
+        "h": 290,
+        "s": 0.1,
+        "l": 0.11
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f4f4f8",
+       "share": 0.3
+      },
+      {
+       "color": "#f7f7fb",
+       "share": 0.2
+      },
+      {
+       "color": "#a0a0b4",
+       "share": 0.18
+      },
+      {
+       "color": "#c9c9d6",
+       "share": 0.17
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.11
+      }
+     ],
+     "button": {
+      "bg": "#ff8c42",
+      "hsl": {
+       "h": 23,
+       "s": 1,
+       "l": 0.63
+      },
+      "fg": "#14141e"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 7,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Start with an X-ray"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 7,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 1,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 3,
+     "hairlineSamples": [
+      "header.site-header 768px",
+      "footer.site-footer 768px",
+      "div.f-bottom 688px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 13,
+     "boxRadius": 14,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 4357
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 2,
+     "fixed": true,
+     "height": 69,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "bricolage grotesque variable",
+     "hanken grotesk variable",
+     "jetbrains mono variable"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 8748,
+    "margins": {
+     "left": 40,
+     "right": 44
+    },
+    "sections": [
+     {
+      "sel": "main#main",
+      "tag": "main",
+      "top": 69,
+      "height": 8042,
+      "words": 569,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Your company.",
+       "size": 66,
+       "tag": "h1"
+      },
+      "left": 40,
+      "right": 40,
+      "textLeft": 40,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 8111,
+      "height": 637,
+      "words": 54,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Product",
+       "size": 12,
+       "tag": "h2"
+      },
+      "left": 40,
+      "right": 180,
+      "textLeft": 40,
+      "textRight": 180,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Your company. 10x better.",
+      "size": 66,
+      "top": 173,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 40,
+      "n": 16
+     },
+     {
+      "x": 60,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 17,
+    "bodySize": 21,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 11,
+   "filled": [
+    1,
+    0.75,
+    0.48,
+    0.68,
+    0.77,
+    0.83,
+    1,
+    0.71,
+    0.68,
+    1,
+    0.91
+   ],
+   "motion": {
+    "elements": 91,
+    "css": 26,
+    "transitions": 64,
+    "scripted": 1,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 9076,
+     "screens": 10.8,
+     "words": 948,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 107,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 9,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 7,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Your company. 10x better.",
+     "words": 4,
+     "chars": 25,
+     "lines": 2,
+     "size": 44.5,
+     "vw": 11.4,
+     "font": "Bricolage Grotesque Variable",
+     "weight": 700,
+     "tracking": -0.04,
+     "leading": 0.94,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 206,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Your company. 10x better.",
+     "words": 4,
+     "lines": 2,
+     "size": 44.5,
+     "font": "Bricolage Grotesque Variable"
+    },
+    "headings": [
+     {
+      "text": "Your company. 10x better.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 44.5,
+      "vw": 11.4,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.04,
+      "leading": 0.94,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 206,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "51%",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.02,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "right",
+      "position": "right",
+      "widthRatio": 0.14,
+      "top": 1085,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Reverse the build.",
+      "words": 3,
+      "chars": 18,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 1403,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "A number and a date. That’s the spec.",
+      "words": 8,
+      "chars": 37,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2928,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "How it works",
+      "words": 3,
+      "chars": 12,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3809,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Set the goal.",
+      "words": 3,
+      "chars": 13,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.79,
+      "top": 4570,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "A person wherever it’s needed.",
+      "words": 5,
+      "chars": 30,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 5772,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Three rooms we sat in.",
+      "words": 5,
+      "chars": 22,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6384,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "04:00",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 29.6,
+      "vw": 7.6,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6584,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "9,700 hours a year",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 29.6,
+      "vw": 7.6,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6823,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "“Hold on, I’m checking with the office.”",
+      "words": 7,
+      "chars": 40,
+      "lines": 2,
+      "size": 29.6,
+      "vw": 7.6,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 7006,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "It’s your company. Your move.",
+      "words": 5,
+      "chars": 29,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.03,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 7463,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "$990",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 112,
+      "vw": 28.7,
+      "font": "Bricolage Grotesque Variable",
+      "weight": 700,
+      "tracking": -0.055,
+      "leading": 0.86,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.66,
+      "top": 7746,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 13,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 4,
+     "centered": 0,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Hanken Grotesk Variable",
+       "share": 0.78,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono Variable",
+       "share": 0.11,
+       "mono": true
+      },
+      {
+       "family": "Bricolage Grotesque Variable",
+       "share": 0.11,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      26,
+      30,
+      32,
+      45,
+      112
+     ],
+     "sizeCount": 14,
+     "notLoaded": [],
+     "body": {
+      "font": "Hanken Grotesk Variable",
+      "size": 20,
+      "leading": 1.4,
+      "weight": 500,
+      "tracking": 0,
+      "contrast": 16.7
+     },
+     "measureChars": 50,
+     "max": {
+      "size": 112,
+      "vw": 28.7,
+      "font": "Bricolage Grotesque Variable",
+      "text": "$990"
+     },
+     "monoShare": 0.11,
+     "monoProseShare": 0.11,
+     "monoFamilies": [
+      "JetBrains Mono Variable"
+     ],
+     "monoSamples": [
+      "MateOS · new goal",
+      "Product preview",
+      "Metric",
+      "Baseline",
+      "Target",
+      "Mailbox"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.04,
+     "centerShare": 0.02,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "Live home",
+      "above": "Your company. 10x better.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 14,
+      "top": 122
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#14141e",
+     "bodyBgHsl": {
+      "h": 240,
+      "s": 0.2,
+      "l": 0.1
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#0e0e17",
+       "top": 166,
+       "hsl": {
+        "h": 240,
+        "s": 0.24,
+        "l": 0.07
+       }
+      },
+      {
+       "color": "#171724",
+       "top": 598,
+       "hsl": {
+        "h": 240,
+        "s": 0.22,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#14141e",
+       "top": 1309,
+       "hsl": {
+        "h": 240,
+        "s": 0.2,
+        "l": 0.1
+       }
+      },
+      {
+       "color": "#1c1c2b",
+       "top": 2346,
+       "hsl": {
+        "h": 240,
+        "s": 0.21,
+        "l": 0.14
+       }
+      },
+      {
+       "color": "#1b1b29",
+       "top": 2834,
+       "hsl": {
+        "h": 240,
+        "s": 0.21,
+        "l": 0.13
+       }
+      },
+      {
+       "color": "#232336",
+       "top": 3899,
+       "hsl": {
+        "h": 240,
+        "s": 0.21,
+        "l": 0.17
+       }
+      },
+      {
+       "color": "#1f1a20",
+       "top": 4831,
+       "hsl": {
+        "h": 290,
+        "s": 0.1,
+        "l": 0.11
+       }
+      },
+      {
+       "color": "#2a2a3e",
+       "top": 4959,
+       "hsl": {
+        "h": 240,
+        "s": 0.19,
+        "l": 0.2
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f4f4f8",
+       "share": 0.31
+      },
+      {
+       "color": "#f7f7fb",
+       "share": 0.2
+      },
+      {
+       "color": "#a0a0b4",
+       "share": 0.18
+      },
+      {
+       "color": "#c9c9d6",
+       "share": 0.15
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.11
+      }
+     ],
+     "button": {
+      "bg": "#ff8c42",
+      "hsl": {
+       "h": 23,
+       "s": 1,
+       "l": 0.63
+      },
+      "fg": "#14141e"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 7,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Skip to content",
+      "Start with an X-ray"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 7,
+     "shadowSamples": [],
+     "gradients": 1,
+     "scrims": 1,
+     "gradientSamples": [
+      "span.m-hero-hl → linear-gradient(rgb(255, 140, 66), rgb(255, 140, 66))"
+     ],
+     "gradientText": 0,
+     "hairlines": 3,
+     "hairlineSamples": [
+      "header.site-header 390px",
+      "footer.site-footer 390px",
+      "div.f-bottom 350px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 18,
+     "boxRadius": 14,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 1566
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": false,
+       "top": 4529
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 2,
+     "fixed": true,
+     "height": 69,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "bricolage grotesque variable",
+     "hanken grotesk variable",
+     "jetbrains mono variable"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 9076,
+    "margins": {
+     "left": 20,
+     "right": 24
+    },
+    "sections": [
+     {
+      "sel": "main#main",
+      "tag": "main",
+      "top": 69,
+      "height": 8297,
+      "words": 531,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Your company.",
+       "size": 44,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 23,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 8366,
+      "height": 710,
+      "words": 54,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Product",
+       "size": 12,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 37,
+      "textLeft": 20,
+      "textRight": 37,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Your company. 10x better.",
+      "size": 44,
+      "top": 206,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 16
+     },
+     {
+      "x": 40,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 17,
+    "bodySize": 20,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "font-count",
+   "width": 1440,
+   "message": "3 typefaces in use (Hanken Grotesk Variable, Bricolage Grotesque Variable, JetBrains Mono Variable).",
+   "fix": "Two at most.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "14 different font sizes (12, 13, 14, 15, 16, 17, 18, 21, 24, 45, 58, 65, 108, 206).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "no-real-pictures",
+   "width": 1440,
+   "message": "Only 0 real photograph(s) or clip(s); the rest are interface fragments.",
+   "fix": "Add two or more real pictures of the customer's world from scripts/assets.mjs, not stock of people at laptops."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "WARN",
+   "id": "off-centre",
+   "width": 1440,
+   "message": "The margins differ: 80px on the left, 113px on the right, at 1440px.",
+   "fix": "Put the navigation and the content on one pair of margins; check for padding on one side only, a scrollbar gutter, or a header on another inset than the page."
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 1440,
+   "message": "Large text lies under another element at some scroll position: \"X-ray from\" (screen 8, 50% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground."
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 768,
+   "message": "1 eyebrow/kicker label(s) above headings: \"Live home\" above \"Your company. 10x better.\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "card-rows",
+   "width": 390,
+   "message": "2 rows of identical boxed cards.",
+   "fix": "Vary the composition; not every section is a card grid."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/Users/davidrajcher/mateos/landing/web/.taste-skill/direction-b/inspect/desktop-fold.jpg",
+   "pages": [
+    "/Users/davidrajcher/mateos/landing/web/.taste-skill/direction-b/inspect/desktop-page-01.jpg",
+    "/Users/davidrajcher/mateos/landing/web/.taste-skill/direction-b/inspect/desktop-page-02.jpg",
+    "/Users/davidrajcher/mateos/landing/web/.taste-skill/direction-b/inspect/desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/Users/davidrajcher/mateos/landing/web/.taste-skill/direction-b/inspect/tablet-fold.jpg",
+   "pages": [
+    "/Users/davidrajcher/mateos/landing/web/.taste-skill/direction-b/inspect/tablet-page-01.jpg",
+    "/Users/davidrajcher/mateos/landing/web/.taste-skill/direction-b/inspect/tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/Users/davidrajcher/mateos/landing/web/.taste-skill/direction-b/inspect/mobile-fold.jpg",
+   "pages": [
+    "/Users/davidrajcher/mateos/landing/web/.taste-skill/direction-b/inspect/mobile-page-01.jpg",
+    "/Users/davidrajcher/mateos/landing/web/.taste-skill/direction-b/inspect/mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}
