@@ -1,0 +1,43 @@
+---
+// Compact "How it works" fragments (Dec 2026): one idea per step, replacing the full M14/M3-M6 app windows on the home page.
+// Copy: home.json how.frags. All five share one story (quote turnaround, goal G-01) so the stepper reads as a single thread.
+interface Props { i: number; f: any; alt: string }
+const { i, f, alt } = Astro.props;
+const bars = [.92, .8, .51];
+const spark = '0,34 14,30 28,33 42,24 56,27 70,18 84,22 98,12 112,15 126,8';
+---
+<figure class={`hx hx-${i}`} role="img" aria-label={alt}>
+  {i === 1 && (<Fragment>
+    <p class="hx-tag">{f.xray.tag}</p>
+    <ol class="hx-rank">
+      {f.xray.rows.map((r: string, n: number) => (
+      <li style={`--v:${bars[n]}`}>
+        <span class="hx-n">{n + 1}</span><span class="hx-name">{r}</span>
+        {n === 0 && <span class="hx-flag">{f.xray.start}</span>}
+        <span class="hx-bar"><i></i></span>
+      </li>))}
+    </ol>
+  </Fragment>)}
+  {i === 2 && (<Fragment>
+    <p class="hx-big"><b>{f.kpi.num}</b><span>{f.kpi.line}</span></p>
+    <p class="hx-meta"><span>{f.kpi.date}</span><span>{f.kpi.base}</span></p>
+  </Fragment>)}
+  {i === 3 && (<Fragment>
+    <p class="hx-tag">{f.build.tag}</p>
+    <ol class="hx-flow">
+      {f.build.nodes.map(([k, n]: string[], idx: number) => (
+      <li data-tone={idx === 2 ? 'you' : 'mate'}><span class="hx-k">{k}</span><span class="hx-name">{n}</span>{idx === 2 && <span class="hx-flag">{f.build.gate}</span>}</li>))}
+    </ol>
+  </Fragment>)}
+  {i === 4 && (<Fragment>
+    <p class="hx-tag">{f.measure.tag}</p>
+    <p class="hx-big"><b>{f.measure.num}</b><span>{f.measure.of}</span></p>
+    <svg class="hx-spark" viewBox="0 0 126 40" preserveAspectRatio="none" aria-hidden="true"><polyline points={spark} /></svg>
+    <p class="hx-note"><span>{f.measure.drift}</span><b>{f.measure.fix}</b></p>
+  </Fragment>)}
+  {i === 5 && (<Fragment>
+    <p class="hx-tag">{f.improve.case}</p>
+    <p class="hx-decide"><span class="hx-dot" aria-hidden="true"></span>{f.improve.who}</p>
+    <p class="hx-rule">{f.improve.rule}</p>
+  </Fragment>)}
+</figure>

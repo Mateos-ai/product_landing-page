@@ -48,11 +48,6 @@
   line-height:1.25;letter-spacing:-.015em;color:var(--text-primary);text-wrap:balance}
 @media (min-width:640px){.v7-gap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* ---------- H2b reverse the build (K2 cubes) ---------- */
-.v7-home-rev .v7-lead{margin-top:16px}
-.v7-home-rev .k2{margin-top:clamp(36px,4vw,56px)}
-.v7-k2-more{margin-top:28px}
-
 /* ---------- H4 a person approves (§4 H4, §0 A4). M7 sizes and centres itself; never clip this grid. ---------- */
 .v7-home-split{display:grid;gap:48px}
 .v7-home-copy .v7-h2{max-width:14ch}

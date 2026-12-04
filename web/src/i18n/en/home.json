@@ -10,13 +10,15 @@
       "10x better."
     ],
     "lead": "We X-ray your business, set the numbers that matter and build the flows to reach them. Then we measure and improve, every week.",
-    "micro": "For owner-led companies of 20 to 1,000 people. X-ray&nbsp;from&nbsp;$990."
-  },
-  "reverse": {
-    "title": "Reverse the build.",
-    "lead": "Start with the number. Build to reach it.",
-    "srTitle": "Reverse the build.",
-    "bridge": "Reverse the build: start with the number that matters, then build the process to it."
+    "micro": "For owner-led companies of 20 to 1,000 people. X-ray&nbsp;from&nbsp;$990.",
+    "goal": {
+      "label": "Quotes out within 4 hours",
+      "date": "By January 15",
+      "on": "On track",
+      "from": "31",
+      "to": "90",
+      "alt": "Sample goal: quotes out within 4 hours, from 31% to 90% by January 15, on track."
+    }
   },
   "how": {
     "eyebrow": "How it works",
@@ -54,7 +56,61 @@
         "h3": "Every exception becomes a rule.",
         "p": "When no rule covers a case, the person you name decides once, and it stays decided."
       }
-    ]
+    ],
+    "frags": {
+      "xray": {
+        "tag": "Ranked by payback",
+        "start": "Start here",
+        "rows": [
+          "Quote turnaround",
+          "Order entry from email",
+          "Supplier invoice matching"
+        ]
+      },
+      "kpi": {
+        "num": "90%",
+        "line": "of quotes out within 4 hours",
+        "date": "By January 15",
+        "base": "Today 31%"
+      },
+      "build": {
+        "tag": "Built by Mate · 3 of 7 steps",
+        "nodes": [
+          [
+            "Mailbox",
+            "Quote request arrives"
+          ],
+          [
+            "ERP · read-only",
+            "Check stock"
+          ],
+          [
+            "Dana K. · WhatsApp",
+            "Approves over 10%"
+          ]
+        ],
+        "gate": "Human gate"
+      },
+      "measure": {
+        "tag": "Quotes out within 4 h",
+        "num": "78%",
+        "of": "Target 90%",
+        "drift": "Drops on Mondays after 16:00",
+        "fix": "Mate proposes a second approver on Mondays"
+      },
+      "improve": {
+        "case": "Discount over 10%",
+        "who": "Dana decides once",
+        "rule": "Rule R-02: up to 12% for repeat customers"
+      },
+      "alt": [
+        "Sample X-ray: three processes ranked by payback, quote turnaround first.",
+        "Sample goal: 90% of quotes out within 4 hours by January 15, from 31% today.",
+        "Sample build: a quote request arrives, stock is checked read-only, and Dana approves discounts over 10% on WhatsApp.",
+        "Sample measure: 78% of quotes out within 4 hours against a 90% target, with a proposed fix for Monday afternoons.",
+        "Sample improvement: Dana decides a discount exception once and it becomes a rule."
+      ]
+    }
   },
   "control": {
     "title": "You stay in charge.",

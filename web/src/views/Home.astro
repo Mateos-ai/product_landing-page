@@ -1,15 +1,13 @@
 ---
 // Home page (/ and /he/): the one long page that replaced Home, MateOS and The Process (Oct 2026).
 // Copy: src/i18n/<locale>/home.json (case-study cards from industries.json).
-// Previews: M1 (hero), K2, M14 (X-ray), M3/M4/M5/M6 in the M0 shell, M7, X2 (case-study cards).
+// Previews: goal field (hero, goal-field.js), compact HowFrag fragments (how it works), M7, hc case-study cards (big result number).
 import Layout from '../layouts/Layout.astro';
 import Sprite from '../components/v7/Sprite.astro';
-import M1 from '../components/v7/M1.astro';
-import K2 from '../components/v7/K2.astro';
-import M0 from '../components/v7/M0.astro';
+import HowFrag from '../components/home/HowFrag.astro';
+import GoalHero from '../components/home/GoalHero.astro';
+import CtaMark from '../components/home/CtaMark.astro';
 import M7 from '../components/v7/M7.astro';
-import M14 from '../components/v7/M14.astro';
-import X2 from '../components/v7/X2.astro';
 import Arrow from '../components/site/Arrow.astro';
 import Check from '../components/site/Check.astro';
 import { pageCtx } from '../i18n/page';
@@ -20,8 +18,10 @@ type Step = { label: string; sents?: string[]; h3?: string; p?: string };
 type Stop = { name: string; tag: string; line: string; weeksLabel?: string; weeks?: string[] };
 type Card = { slug: string; tone: string; icon: string; name: string; pain: string; goal: string; hl: string; pillTone: string; pill: string; avatar: string; who: string; sr: string };
 const h1 = t.raw<string[]>('hero.h1');
+const goal = t.raw<Record<string, string>>('hero.goal');
 const steps = [t.raw<Step>('how.xray'), ...t.raw<Step[]>('how.steps')];
-const HOW = [{ id: 'M14', tone: 'you' }, { id: 'M3', tone: 'you' }, { id: 'M4', tone: 'mate' }, { id: 'M5', tone: 'ok' }, { id: 'M6', tone: 'you' }];
+const HOW = [{ tone: 'you' }, { tone: 'you' }, { tone: 'mate' }, { tone: 'ok' }, { tone: 'you' }];
+const frags = t.raw<any>('how.frags');
 const title2 = t.raw<string[]>('how.title2');
 const people = t.raw<string[]>('control.peopleChecks');
 const platform = t.raw<string[]>('control.platformChecks');
@@ -38,21 +38,13 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 <Layout title={t('meta.title')} description={t('meta.description')} ogTitle={t.has('meta.ogTitle') ? t('meta.ogTitle') : undefined} schema={[faqLd]}>
 <Sprite />
 
-<section class="v7-band-dark v7-hero v7-home-hero v7-home-front" id="top" aria-labelledby="hero-h1">
+<section class="v7-band-dark v7-hero v7-home-hero v7-home-front gf" id="top" aria-labelledby="hero-h1" data-gf-host>
   <div class="v7-wrap-wide v7-hero-grid">
     <div class="v7-hero-copy">
       <h1 id="hero-h1" class="v7-h1" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={h1[0]} /></span> <span class="v7-line"><span set:html={h1[1]} /></span></h1>
       <p class="v7-lead" data-v7-reveal data-v7-delay="320" set:html={t('hero.lead')} />
     </div>
-<M1 indent={4} />
-  </div>
-</section>
-
-<section class="v7-sec v7-home-rev" id="reverse" aria-labelledby="reverse-h">
-  <div class="v7-wrap">
-    <h2 class="v7-h2" id="reverse-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('reverse.title')} /></span></h2>
-    <p class="v7-lead" data-v7-reveal data-v7-delay="120" set:html={t('reverse.lead')} />
-<K2 indent={4} />
+    <GoalHero goal={goal} />
   </div>
 </section>
 
@@ -70,9 +62,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
         : <h3 class="v7-h3" set:html={s.h3} />}
       {s.p && <p class="v7-how-p" set:html={s.p} />}
     </div>
-    {HOW[i].id === 'M14'
-      ? <div class="v7-how-win v7-how-win--xray" data-step="1"><M14 indent={4} /></div>
-      : <M0 screens={[HOW[i].id]} figClass="v7-how-win" preAttrs={`data-step="${i + 1}"`} indent={4} />}
+    <div class="v7-how-win v7-how-frag" data-step={i + 1}><HowFrag i={i + 1} f={frags} alt={frags.alt[i]} /></div>
     </Fragment>))}
     <span class="v7-how-rail" aria-hidden="true"><i></i></span>
   </div>
@@ -111,14 +101,15 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
     <h2 class="v7-h2" id="cases-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('cases.title')} /></span></h2>
     <p class="v7-lead v7-home-caselead" data-v7-reveal data-v7-delay="120" set:html={t('cases.lead')} />
     <div class="v7-hub-gridhead" data-v7-reveal="fade" data-v7-delay="160"><span class="v7-preview-tag" set:html={t('industries:sampleGoals')} /></div>
-    <div class="v7-hub-cards" data-v7-stagger="100">
+    <div class="hc-grid" data-v7-stagger="100">
       {cards.map((c) => (<Fragment>
-      <a class="v7-hub-card" href={u(`/industries/${c.slug}/`)} data-tone={c.tone} data-v7-reveal>
-        <span class="v7-hub-tile" set:html={icon(c.icon)} />
-        <div class="v7-hub-head"><h3 class="v7-hub-name" set:html={c.name} /><p class="v7-hub-pain" set:html={c.pain} /></div>
-        <X2 tag={t('industries:sampleGoal')} goal={c.goal} hl={c.hl} ph={t('industries:setGoal')} pill={c.pill} pillTone={c.pillTone} avatar={c.avatar} who={c.who} />
+      <a class="hc" href={u(`/industries/${c.slug}/`)} data-tone={c.tone} data-v7-reveal>
+        <span class="hc-ind"><i aria-hidden="true"></i><Fragment set:html={c.name} /></span>
+        <h3 class="hc-pain" set:html={c.pain} />
+        <span class="hc-num" aria-hidden="true">{c.hl}</span>
+        <span class="hc-goal" aria-hidden="true" set:html={c.goal.replace(/[\s\u00a0]*·[\s\u00a0]*$/, '')} />
         <span class="sr-only" set:html={c.sr} />
-        <span class="v7-hub-more"><Fragment set:html={t('industries:seeHow')} /><Arrow /></span>
+        <span class="hc-more"><Fragment set:html={t('industries:seeHow')} /><Arrow /></span>
       </a>{'\n'}</Fragment>
       ))}
     </div>
@@ -166,26 +157,68 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
   </div>
 </section>
 
-<section class="v7-sec v7-band-dark v7-cta v7-pp-cta" id="start" aria-labelledby="start-h">
-  <div class="v7-wrap">
+<section class="v7-sec v7-band-dark v7-cta v7-pp-cta cta-x" id="start" aria-labelledby="start-h" data-mark-host>
+  <div class="v7-wrap cta-x-grid">
     <div class="v7-pp-ctacopy" data-v7-stagger="80">
       <h2 id="start-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={endTitle[0]} /></span> <span class="v7-line"><span set:html={endTitle[1]} /></span></h2>
       <p class="v7-micro" data-v7-reveal data-v7-delay="120" set:html={t('hero.micro')} />
       <div class="v7-actions" data-v7-reveal data-v7-delay="160"><a class="btn btn-primary btn-lg" href={u('/contact/')} set:html={t('common:connect')} /></div>
     </div>
+    <CtaMark />
   </div>
 </section>
 </Layout>
 
 <style is:global>
 /* Merged home page (Oct 2026): pieces borrowed from the MateOS, Process and Case studies pages. */
-/* "How it works": one pinned stepper with five steps (S1.css lays out three); step 1 is the X-ray card (M14). */
+/* "How it works": one pinned stepper with five steps (S1.css lays out three); each step has a compact HowFrag fragment. */
 .v7-how-head{margin-bottom:48px}
 .v7-how-head .v7-h2{margin-top:12px}
 .v7-how[data-mode=pinned]>.v7-how-head{grid-column:1 / -1;grid-row:1}
-.v7-how-win--xray{margin-top:28px}
-.v7-how[data-mode=pinned] .v7-how-win--xray>.v7-figure{opacity:0;visibility:hidden;transition:opacity 0s 270ms,visibility 0s 270ms}
-.v7-how[data-mode=pinned] .v7-how-win--xray[data-active]>.v7-figure{opacity:1;visibility:visible;transition:opacity 180ms var(--ease-out) 90ms}
+.v7-how-frag{margin-top:28px}
+.v7-how[data-mode=pinned] .v7-how-frag>.hx{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 0s 270ms,visibility 0s 270ms,transform 0s 270ms}
+.v7-how[data-mode=pinned] .v7-how-frag[data-active]>.hx{opacity:1;visibility:visible;transform:none;transition:opacity 220ms var(--ease-out) 90ms,transform 320ms var(--ease-out) 90ms}
+/* Compact fragments: one idea per step, hairlines not boxes, mono labels, one accent each (amber you · indigo Mate · teal ok). */
+.hx{--hx-c:var(--amber-500);margin:0;padding:28px 0 4px;border-top:1px solid var(--border);max-width:520px;color:var(--text-primary)}
+.hx-3,.hx-4{--hx-c:var(--indigo-500)}
+[data-theme=dark] :is(.hx-3,.hx-4){--hx-c:var(--indigo-300)}
+.hx-4{--hx-ok:var(--teal-500)}
+.hx-tag{margin:0 0 20px;font:500 12px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.hx-name{font-size:1.0625rem;font-weight:500;line-height:1.35}
+.hx-flag{font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v7-you-ink);white-space:nowrap}
+.hx-rank{list-style:none;margin:0;padding:0}
+.hx-rank li{display:grid;grid-template-columns:20px 1fr auto;align-items:center;column-gap:12px;row-gap:10px;padding:14px 0;border-bottom:1px solid var(--border)}
+.hx-rank li:first-child .hx-name{font-weight:650}
+.hx-n{font:500 12px/1 var(--font-mono);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.hx-bar{grid-column:2 / -1;height:3px;border-radius:2px;background:var(--surface-muted);overflow:hidden}
+.hx-bar i{display:block;height:100%;width:calc(var(--v) * 100%);border-radius:2px;background:var(--indigo-500);transform-origin:left;transition:transform 700ms var(--ease-out) 200ms}
+[dir=rtl] .hx-bar i{transform-origin:right}
+.hx-rank li:first-child .hx-bar i{background:var(--hx-c)}
+.v7-how[data-mode=pinned] .v7-how-frag:not([data-active]) .hx-bar i{transform:scaleX(0)}
+.hx-big{display:flex;flex-direction:column;gap:6px;margin:0}
+.hx-big b{font-family:var(--font-display);font-size:clamp(4rem,3rem + 5vw,6.5rem);font-weight:700;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--hx-c)}
+.hx-big span{font-size:1.125rem;line-height:1.4;color:var(--text-secondary);max-width:22ch}
+.hx-4 .hx-big{flex-direction:row;align-items:baseline;gap:16px;flex-wrap:wrap}
+.hx-4 .hx-big b{font-size:clamp(3rem,2.4rem + 3vw,4.5rem)}
+.hx-meta{display:flex;gap:24px;margin:22px 0 0;padding-top:14px;border-top:1px solid var(--border);font:500 12px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.hx-meta span:first-child{color:var(--hx-c)}
+.hx-flow{list-style:none;margin:0;padding:0;position:relative}
+.hx-flow li{position:relative;display:grid;gap:4px;padding:0 0 22px 28px;--n:var(--indigo-500)}
+[data-theme=dark] .hx-flow li{--n:var(--indigo-300)}
+.hx-flow li[data-tone=you]{--n:var(--amber-500)}
+.hx-flow li:last-child{padding-bottom:0}
+.hx-flow li::before{content:"";position:absolute;inset-inline-start:0;top:6px;width:10px;height:10px;border-radius:50%;background:var(--n)}
+.hx-flow li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:4.5px;top:20px;bottom:-2px;width:1px;background:var(--border-strong)}
+.hx-k{font:500 12px/1.3 var(--font-mono);letter-spacing:.04em;color:var(--text-muted)}
+.hx-spark{display:block;width:100%;max-width:340px;height:44px;margin:18px 0 0;overflow:visible}
+.hx-spark polyline{fill:none;stroke:var(--hx-c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hx-note{display:grid;gap:6px;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--border);font-size:.9375rem;line-height:1.4}
+.hx-note span{color:var(--text-muted)}
+.hx-note b{font-weight:600;color:var(--text-primary)}
+.hx-decide{display:flex;align-items:center;gap:12px;margin:0;font-family:var(--font-display);font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.hx-dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--amber-500)}
+.hx-rule{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--border);font:500 13px/1.4 var(--font-mono);color:var(--v7-ok-ink)}
+@media (prefers-reduced-motion:reduce){.hx-bar i{transition:none}}
 .v7-home-kicker{margin-top:96px}
 .v7-home-kicker .v7-h2{max-width:none}
 .v7-home-hero .v7-lead{margin-top:36px}
@@ -203,4 +236,29 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 .v7-home-trust .v7-check-list{margin-top:14px}
 .v7-home-caselead{margin-top:16px}
 .v7-home-stepsfine{margin-top:28px}
+/* Case studies: one industry, one pain, one big result. Hairline-topped columns, no boxes, no mini UI. */
+.hc-grid{display:grid;gap:0;margin-top:48px;border-top:1px solid var(--border)}
+.hc{--hc:var(--v7-you-display);position:relative;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:14px;padding:28px 0 32px;
+  border-bottom:1px solid var(--border);color:var(--text-primary);text-decoration:none}
+.hc[data-tone=mate]{--hc:var(--indigo-500)}
+.hc[data-tone=ok]{--hc:var(--teal-600)}
+[data-theme=dark] .hc[data-tone=mate]{--hc:var(--indigo-300)}
+[data-theme=dark] .hc[data-tone=ok]{--hc:var(--teal-400)}
+.hc-ind{display:flex;align-items:center;gap:10px;font:500 12px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.hc-ind i{width:8px;height:8px;border-radius:50%;background:var(--hc)}
+.hc-pain{margin:0;font-family:var(--font-display);font-size:1.375rem;font-weight:650;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+.hc-num{align-self:end;margin-top:12px;font-family:var(--font-display);font-size:clamp(3.5rem,2.8rem + 3vw,5.25rem);font-weight:700;line-height:.9;
+  letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--hc);transition:transform 500ms var(--ease-out)}
+.hc-goal{font-size:1rem;line-height:1.4;color:var(--text-secondary)}
+.hc-more{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;font-size:.9375rem;color:var(--text-primary)}
+.hc-more svg{transition:transform 300ms var(--ease-out)}
+.hc::after{content:"";position:absolute;inset-inline:0;top:-1px;height:2px;background:var(--hc);transform:scaleX(0);transform-origin:var(--hc-o,left);transition:transform 500ms var(--ease-out)}
+[dir=rtl] .hc{--hc-o:right}
+.hc:hover::after,.hc:focus-visible::after{transform:scaleX(1)}
+.hc:hover .hc-num{transform:translateY(-4px)}
+.hc:hover .hc-more svg{transform:translateX(4px)}
+[dir=rtl] .hc:hover .hc-more svg{transform:translateX(-4px) scaleX(-1)}
+@media (min-width:640px){.hc-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
+@media (min-width:1100px){.hc-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}.hc{border-bottom:0}}
+@media (prefers-reduced-motion:reduce){.hc-num,.hc::after,.hc-more svg{transition:none}}
 </style>

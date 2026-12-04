@@ -2,11 +2,12 @@
 // Industry page (/industries/<slug>/ and /he/industries/<slug>/), one view for all four industries.
 // Port of src/v7/pind/build-industries.py (MAIN_TPL) and src/v7/phe/build-industries-he.py.
 // Copy: src/i18n/<locale>/industry.json (ui: strings shared by the four pages; pages.<slug>: per-industry copy).
-// Previews: M1.<slug> (hero) and the "hurts" figure (M16, M17, M18.assign, M18.plan).
+// Previews: the living-mark goal flow (hero, GoalHero) and the "hurts" figure (M16, M17, M18.assign, M18.plan).
 import Layout from '../layouts/Layout.astro';
 import Check from '../components/site/Check.astro';
 import Sprite from '../components/v7/Sprite.astro';
-import M1 from '../components/v7/M1.astro';
+import GoalHero from '../components/home/GoalHero.astro';
+import CtaMark from '../components/home/CtaMark.astro';
 import M16 from '../components/v7/M16.astro';
 import M17 from '../components/v7/M17.astro';
 import M18 from '../components/v7/M18.astro';
@@ -25,6 +26,7 @@ type Page = {
   meta: { title: string; crumb: string; description: string };
   eyebrow: string; h1: string[]; lead: string;
   hurts: { label: string; h2: string | string[]; line: string; cap?: string };
+  goal: Record<string, string>;
   start: Card[];
   control: { h2: string; never: boolean; items: Item[]; after?: string };
   field: { tone: string; fx?: string; quote: boolean; big: string; sr?: string; body: string; q: string };
@@ -54,7 +56,7 @@ const serviceLd = { '@type': 'Service', name: p.meta.title.replace(/ · .*$/, ''
 <Layout title={p.meta.title} description={p.meta.description} crumb={p.meta.crumb} schema={[serviceLd]}>
 <Sprite />
 
-<section class="v7-band-dark v7-hero v7-ind-hero" id="top" aria-labelledby="hero-h1">
+<section class="v7-band-dark v7-hero v7-ind-hero gf" id="top" aria-labelledby="hero-h1" data-gf-host>
   <div class="v7-wrap-wide v7-hero-grid">
     <div class="v7-hero-copy">
       <span class="eyebrow" data-v7-reveal set:html={p.eyebrow} />
@@ -68,7 +70,7 @@ const serviceLd = { '@type': 'Service', name: p.meta.title.replace(/ · .*$/, ''
       <div class="v7-actions" data-v7-reveal data-v7-delay="560"><a class="btn btn-primary btn-lg" href={u('/contact/')} set:html={t('ui.ctaXray')} /><a class="btn btn-lg v7-btn-ghost" href={u('/#how-it-works')} set:html={t('ui.ctaTour')} /></div>
       <p class="v7-micro" data-v7-reveal="fade" data-v7-delay="640" set:html={t('ui.micro')} />
     </div>
-<M1 variant={slug} indent={4} />
+    <GoalHero goal={p.goal} />
   </div>
 </section>
 
@@ -132,13 +134,26 @@ const serviceLd = { '@type': 'Service', name: p.meta.title.replace(/ · .*$/, ''
   </div>
 </section>
 
-<section class="v7-sec v7-band-dark v7-cta v7-pp-cta v7-ind-cta" id="start" aria-labelledby="start-h">
-  <div class="v7-wrap">
+<section class="v7-sec v7-band-dark v7-cta v7-pp-cta v7-ind-cta cta-x" id="start" aria-labelledby="start-h" data-mark-host>
+  <div class="v7-wrap cta-x-grid">
     <div class="v7-pp-ctacopy" data-v7-stagger="80">
       <h2 id="start-h" class="v7-h2" data-v7-reveal="mask" set:html={mask(t.raw<string[]>('ui.moveH2'))} />
       <p class="v7-lead" data-v7-reveal data-v7-delay="160" set:html={t('ui.moveP')} />
       <div class="v7-actions" data-v7-reveal data-v7-delay="160"><a class="btn btn-primary btn-lg" href={u('/contact/')} set:html={t('common:connect')} /></div>
     </div>
+    <CtaMark />
   </div>
 </section>
 </Layout>
+
+<style is:global>
+/* "Where to start": hairline columns with a big index number, no boxes or icon tiles (Dec 2026 living-mark pass). */
+.v7-ind-cards{counter-reset:none;border-top:1px solid var(--border)}
+.v7-ind-sec .v7-ind-card{background:none;border:0;border-radius:0;box-shadow:none;padding:28px 0 8px}
+.v7-ind-sec .v7-ind-card .v7-ind-tile{display:none}
+.v7-ind-sec .v7-ind-card .v7-ind-num{font-family:var(--font-display);font-size:clamp(3rem,2.4rem + 2.6vw,4.5rem);font-weight:700;line-height:.9;letter-spacing:-.045em;color:var(--v7-you-display);opacity:1}
+.v7-ind-sec .v7-ind-card:nth-child(2) .v7-ind-num{color:var(--indigo-500)}
+.v7-ind-sec .v7-ind-card:nth-child(3) .v7-ind-num{color:var(--teal-600)}
+[data-theme=dark] .v7-ind-sec .v7-ind-card:nth-child(2) .v7-ind-num{color:var(--indigo-300)}
+[data-theme=dark] .v7-ind-sec .v7-ind-card:nth-child(3) .v7-ind-num{color:var(--teal-400)}
+</style>

@@ -87,6 +87,14 @@
         "sr": "9,700 hours a year",
         "body": "reading medical files by hand.",
         "q": "Insurance agency, 800 employees. Estimate from team interviews. Pilot in delivery."
+      },
+      "goal": {
+        "label": "Claims answered in 2 days",
+        "date": "By March 31",
+        "on": "On track",
+        "from": "22",
+        "to": "90",
+        "alt": "Sample goal: claims answered in 2 days, from 22% to 90% by march 31, on track."
       }
     },
     "manufacturing": {
@@ -149,6 +157,14 @@
         "sr": "“Hold on, I’m checking with the office.”",
         "body": "A sales rep, on every price. We’re building his answer on WhatsApp.",
         "q": "Manufacturing plant. In development."
+      },
+      "goal": {
+        "label": "Orders keyed same day",
+        "date": "By February 1",
+        "on": "On track",
+        "from": "58",
+        "to": "95",
+        "alt": "Sample goal: orders keyed same day, from 58% to 95% by february 1, on track."
       }
     },
     "construction-and-real-estate": {
@@ -213,6 +229,14 @@
         "big": "Two to three days. <span class=\"v7-ind-goal\">Goal: half a day.</span>",
         "body": "to assign parking and storage for one new building, by hand.",
         "q": "Residential developer. Goal, not yet a measured result."
+      },
+      "goal": {
+        "label": "Supplier notices by the 5th",
+        "date": "By April",
+        "on": "On track",
+        "from": "41",
+        "to": "100",
+        "alt": "Sample goal: supplier notices by the 5th, from 41% to 100% by april, on track."
       }
     },
     "logistics-and-distribution": {
@@ -276,6 +300,14 @@
         "sr": "04:00",
         "body": "One man’s head held tomorrow’s delivery routes. Our system built the same plan from history.",
         "q": "Medical equipment distributor. Prototype tested on past data."
+      },
+      "goal": {
+        "label": "Orders confirmed same day",
+        "date": "By March 1",
+        "on": "On track",
+        "from": "63",
+        "to": "98",
+        "alt": "Sample goal: orders confirmed same day, from 63% to 98% by march 1, on track."
       }
     }
   }

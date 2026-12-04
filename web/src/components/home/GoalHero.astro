@@ -1,0 +1,18 @@
+---
+// Living-mark hero stage: the goal card the dot flow runs into (goal-field.js). Put it inside a section with
+// class "gf" and data-gf-host. goal: { label, date, on, from, to, alt } (from/to are the baseline and target %).
+import './living.css';
+interface Props { goal: Record<string, string> }
+const { goal } = Astro.props;
+---
+<div class="gf-stage" data-gf-stage>
+  <div class="gf-goal" data-gf-goal role="img" aria-label={goal.alt}>
+    <span class="gf-goal-label" aria-hidden="true" set:html={goal.label} />
+    <span class="gf-goal-num" aria-hidden="true"><b data-gf-num data-from={goal.from} data-to={goal.to}>{goal.to}</b>%</span>
+    <span class="gf-goal-meta" aria-hidden="true"><span set:html={goal.date} /><span class="gf-on"><i></i><Fragment set:html={goal.on} /></span></span>
+  </div>
+</div>
+<script>
+import { mountGoalField } from './goal-field.js';
+document.querySelectorAll<HTMLElement>('[data-gf-host]').forEach((h) => { try { mountGoalField(h); } catch { /* the static hero stays */ } });
+</script>

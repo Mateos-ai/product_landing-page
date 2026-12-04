@@ -1,31 +1,29 @@
 ---
 // Security and control (/security-and-control/ and /he/security-and-control/). Copy: src/i18n/<locale>/security.json.
-// Previews: M21 (hero, data boundary) and M20 (agreement card).
+// Previews: the living-mark perimeter (hero, perimeter-field.js) and M20 (agreement card).
 import Layout from '../layouts/Layout.astro';
 import Check from '../components/site/Check.astro';
 import Sprite from '../components/v7/Sprite.astro';
-import M21 from '../components/v7/M21.astro';
+import CtaMark from '../components/home/CtaMark.astro';
+import '../components/home/living.css';
 import M20 from '../components/v7/M20.astro';
 import Arrow from '../components/site/Arrow.astro';
 import { pageCtx } from '../i18n/page';
 
 const { t, u } = pageCtx(Astro, 'security');
 type Card = { t: string; p: string };
-type Row = { t: string; who: string; what: string };
 const h1 = t.raw<string[]>('hero.h1');
 const cards = t.raw<Card[]>('touch.cards');
-const fields = t.raw<string[]>('touch.fields');
-const log = t.raw<Row[]>('touch.log');
 const checks = t.raw<string[]>('privacy.checks');
 const startTitle = t.raw<string[]>('start.title');
 const mailto = `mailto:hello@mateos.ai?subject=${t('questionnaireSubject')}`;
-const logDir = t('touch.logDir') || undefined;
-const FIELD_W = ['.92', '.6', '.78'];
+const big = t.raw<string[]>('touch.big');
+const TOUCH_TONE = ['mate', 'ok', 'you', 'mate'];
 ---
 <Layout title={t('meta.title')} description={t('meta.description')} crumb={t('meta.crumb')}>
 <Sprite />
 
-<section class="v7-band-dark v7-hero v7-home-hero v7-sec-hero" id="top" aria-labelledby="hero-h1">
+<section class="v7-band-dark v7-hero v7-home-hero v7-sec-hero gf" id="top" aria-labelledby="hero-h1" data-pf-host>
   <div class="v7-wrap-wide v7-hero-grid">
     <div class="v7-hero-copy">
       <span class="eyebrow" data-v7-reveal set:html={t('hero.eyebrow')} />
@@ -33,75 +31,23 @@ const FIELD_W = ['.92', '.6', '.78'];
       <p class="v7-lead" data-v7-reveal data-v7-delay="240" set:html={t('hero.lead')} />
       <div class="v7-actions" data-v7-reveal data-v7-delay="320"><a class="btn btn-primary btn-lg" href={u('/contact/')} set:html={t('hero.cta')} /><a class="btn btn-lg v7-btn-ghost" href={mailto} set:html={t('hero.questionnaire')} /></div>
     </div>
-<M21 attrs='data-v7-reveal="rise" data-v7-delay="300"' indent={4} />
+    <div class="gf-stage pf-stage" data-pf-stage role="img" aria-label={t('hero.alt')}>
+      <span class="pf-ring-l" aria-hidden="true" set:html={t('hero.ring')} />
+      <span class="pf-gate-l" aria-hidden="true"><i></i><Fragment set:html={t('hero.gate')} /></span>
+    </div>
   </div>
 </section>
 
 <section class="v7-sec v7-sec-page" id="touch" aria-labelledby="touch-h">
   <div class="v7-wrap">
     <h2 class="v7-h2" id="touch-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('touch.title')} /></span></h2>
-    <ul class="v7-sec-touch" data-v7-stagger="100">
-      <li class="v7-sec-card" data-v7-reveal>
-        <div class="v7-mock v7-sec-stage" data-art="lock" aria-hidden="true" inert>
-          <div class="v7-sec-grp">
-            <span class="v7-sec-tile v7-sec-locktile"><svg class="v7-sec-lock" viewBox="0 0 24 24"><path class="v7-sec-shackle" d="M8 11V7.5a4 4 0 0 1 8 0V11"/><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M12 15.2v1.8"/></svg><i class="v7-sec-ring"></i></span>
-            <span class="v7-sec-perms">
-              <span class="v7-sec-perm is-read"><svg class="v7-ic" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/></svg><span set:html={t('touch.read')} /><i class="v7-sec-yes"><svg class="v7-ic"><use href="#i-check"/></svg></i></span>
-              <span class="v7-sec-perm is-write"><svg class="v7-ic" viewBox="0 0 24 24"><path d="M4.5 19.5h4l10-10a2.83 2.83 0 0 0-4-4l-10 10z"/><path d="M13 7l4 4"/></svg><span class="v7-sec-strike" set:html={t('touch.write')} /><i class="v7-sec-no"><svg class="v7-ic"><use href="#i-lock"/></svg></i></span>
-            </span>
-          </div>
-        </div>
-        <div class="v7-sec-card-tx">
-          <h3 class="v7-sec-card-t" set:html={cards[0].t} />
-          <p class="v7-sec-card-p" set:html={cards[0].p} />
-        </div>
-      </li>
-      <li class="v7-sec-card" data-v7-reveal>
-        <div class="v7-mock v7-sec-stage" data-art="fields" aria-hidden="true" inert>
-          <div class="v7-sec-grp">
-            <span class="v7-sec-tile" data-tone="mate"><svg class="v7-ic"><use href="#i-doc"/></svg></span>
-            <span class="v7-sec-fields">
-              {fields.map((f, i) => (
-              <Fragment><span class="v7-sec-field"><b set:html={f} /><i style={`--w:${FIELD_W[i]}`}></i></span>{'\n'}</Fragment>
-              ))}
-            </span>
-          </div>
-        </div>
-        <div class="v7-sec-card-tx">
-          <h3 class="v7-sec-card-t" set:html={cards[1].t} />
-          <p class="v7-sec-card-p" set:html={cards[1].p} />
-        </div>
-      </li>
-      <li class="v7-sec-card" data-v7-reveal>
-        <div class="v7-mock v7-sec-stage" data-art="approve" aria-hidden="true" inert>
-          <div class="v7-sec-grp">
-            <span class="v7-sec-draft"><span class="v7-avatar is-mate"><svg class="v7-mark" viewBox="43 43 114 114"><use href="#i-mark"/></svg></span><span class="v7-sec-lines"><i></i><i></i></span></span>
-            <span class="v7-sec-wire"><i class="v7-sec-dot"></i></span>
-            <span class="v7-sec-tile" data-tone="you"><svg class="v7-ic"><use href="#i-person"/></svg><span class="v7-sec-badge"><svg class="v7-ic"><use href="#i-check"/></svg></span><i class="v7-sec-ring"></i></span>
-          </div>
-        </div>
-        <div class="v7-sec-card-tx">
-          <h3 class="v7-sec-card-t" set:html={cards[2].t} />
-          <p class="v7-sec-card-p" set:html={cards[2].p} />
-        </div>
-      </li>
-      <li class="v7-sec-card" data-v7-reveal>
-        <div class="v7-mock v7-sec-stage" data-art="log" aria-hidden="true" inert>
-          <span class="v7-preview-tag v7-sec-tag" set:html={t('touch.example')} />
-          <div class="v7-sec-grp">
-            <span class="v7-sec-tile"><svg class="v7-ic"><use href="#i-audit"/></svg></span>
-            <span class="v7-sec-log"><span class="v7-sec-rows" dir={logDir}>
-              {log.map((r, i) => (
-              <Fragment><span class:list={['v7-sec-row', { 'is-new': i === log.length - 1 }]} data-tone={i === log.length - 1 ? 'you' : 'mate'}><span class="v7-sec-t">{r.t}</span><b set:html={r.who} /><span set:html={r.what} /></span>{'\n'}</Fragment>
-              ))}
-            </span></span>
-          </div>
-        </div>
-        <div class="v7-sec-card-tx">
-          <h3 class="v7-sec-card-t" set:html={cards[3].t} />
-          <p class="v7-sec-card-p" set:html={cards[3].p} />
-        </div>
-      </li>
+    <ul class="sx-touch" data-v7-stagger="100">
+      {cards.map((c, i) => (<Fragment>
+      <li class="sx-card" data-tone={TOUCH_TONE[i]} data-v7-reveal>
+        <span class="sx-big" set:html={big[i]} />
+        <h3 class="sx-t" set:html={c.t} />
+        <p class="sx-p" set:html={c.p} />
+      </li>{'\n'}</Fragment>))}
     </ul>
   </div>
 </section>
@@ -141,13 +87,46 @@ const FIELD_W = ['.92', '.6', '.78'];
   </div>
 </section>
 
-<section class="v7-sec v7-band-dark v7-cta v7-pp-cta v7-sec-cta" id="start" aria-labelledby="start-h">
-  <div class="v7-wrap">
+<section class="v7-sec v7-band-dark v7-cta v7-pp-cta v7-sec-cta cta-x" id="start" aria-labelledby="start-h" data-mark-host>
+  <div class="v7-wrap cta-x-grid">
     <div class="v7-pp-ctacopy" data-v7-stagger="80">
       <h2 id="start-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={startTitle[0]} /></span><span class="v7-line"><span set:html={startTitle[1]} /></span></h2>
       <p class="v7-lead" data-v7-reveal data-v7-delay="160" set:html={t('start.lead')} />
       <div class="v7-actions" data-v7-reveal data-v7-delay="160"><a class="btn btn-primary btn-lg" href={u('/contact/')} set:html={t('common:connect')} /></div>
     </div>
+    <CtaMark />
   </div>
 </section>
 </Layout>
+
+<script>
+import { mountPerimeter } from '../components/home/perimeter-field.js';
+document.querySelectorAll<HTMLElement>('[data-pf-host]').forEach((h) => { try { mountPerimeter(h); } catch { /* the static hero stays */ } });
+</script>
+
+<style is:global>
+/* Hero: the perimeter. Labels sit on the ring; the canvas sets --pf-gx/--pf-gy (gate) and --pf-r (radius) on the stage. */
+.pf-stage{min-height:340px}
+.pf-ring-l{position:absolute;left:50%;top:calc(50% - var(--pf-r,150px) - 26px);translate:-50% 0;white-space:nowrap;
+  font:500 11px/1.3 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.pf-gate-l{position:absolute;left:var(--pf-gx,80%);top:var(--pf-gy,40%);translate:-70% calc(-100% - 16px);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  padding:6px 10px;border-radius:999px;background:rgba(20,20,30,.7);border:1px solid rgba(255,140,66,.35);font:500 12px/1 var(--font-mono);color:var(--amber-300);
+  transition:border-color 300ms,box-shadow 300ms}
+[dir=rtl] .pf-gate-l{translate:-30% calc(-100% - 16px)}
+.pf-gate-l i{width:7px;height:7px;border-radius:50%;background:var(--amber-500)}
+.gf[data-pf-wait] .pf-gate-l{border-color:rgba(255,140,66,.8);box-shadow:0 0 24px rgba(255,140,66,.35)}
+@media (min-width:1024px){.pf-stage{min-height:min(520px,60vh)}}
+/* What Mate can touch: one big statement per question, hairline columns, no illustrations. */
+.sx-touch{list-style:none;display:grid;margin:48px 0 0;padding:0;border-top:1px solid var(--border)}
+.sx-card{--sx:var(--indigo-500);display:grid;align-content:start;gap:12px;padding:28px 0 32px;border-bottom:1px solid var(--border)}
+.sx-card[data-tone=ok]{--sx:var(--teal-600)}
+.sx-card[data-tone=you]{--sx:var(--v7-you-display)}
+[data-theme=dark] .sx-card{--sx:var(--indigo-300)}
+[data-theme=dark] .sx-card[data-tone=ok]{--sx:var(--teal-400)}
+[data-theme=dark] .sx-card[data-tone=you]{--sx:var(--amber-400)}
+.sx-big{white-space:nowrap;font-family:var(--font-display);font-size:clamp(2.25rem,1.8rem + 1.6vw,3rem);font-weight:700;line-height:1;letter-spacing:-.035em;color:var(--sx);margin-bottom:12px}
+.sx-t{margin:0;font-family:var(--font-display);font-size:1.25rem;font-weight:650;letter-spacing:-.01em}
+.sx-p{margin:0;font-size:1rem;line-height:1.5;color:var(--text-secondary);max-width:34ch}
+@media (min-width:640px){.sx-touch{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
+@media (min-width:1100px){.sx-touch{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}.sx-card{border-bottom:0}}
+</style>
