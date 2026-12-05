@@ -2,29 +2,31 @@
   "meta": {
     "title": "About Mateos · The team building MateOS",
     "crumb": "About",
-    "description": "Mateos builds MateOS, the operating layer for owner-led companies. Four people on the machine, three advisors who shaped the thesis."
+    "description": "The team building MateOS. Four founders, three advisors, Israel first."
   },
   "hero": {
     "eyebrow": "About",
     "h1": ["The team", "building", "the machine."],
     "lead": "We find where your company’s time goes, and give it back.",
-    "micro": "Founded in 2026. Israel, with operations in New&nbsp;York."
+    "micro": "Founded 2026 · Israel · New&nbsp;York"
   },
   "mission": {
     "eyebrow": "Israel first",
-    "title": ["Israel built the tech the world runs&nbsp;on.", "Now its industry should lead with&nbsp;it."],
-    "lead": "Israel’s start-ups changed the world. Its factories, insurers and distributors still run on paper.",
-    "goal": "We’re here to put <em>Israeli industry and <span class=\"v7-about-nw\">non-technical</span> companies</em> at the forefront of how companies everywhere work.",
-    "built": "Built in Hebrew, on the systems owners already run."
+    "title": ["Israel built the world’s&nbsp;tech.", "Its industry is&nbsp;next."],
+    "lead": "of 100 Israeli businesses use&nbsp;AI.",
+    "goal": "Our goal: the other&nbsp;61.",
+    "built": "Built in Hebrew, on the systems owners already run.",
+    "source": "Israel CBS, March 2026",
+    "caption": "Of 100 Israeli businesses, 39 use AI and 61 do not yet (Israel CBS, March 2026). Our goal: the other 61."
   },
   "team": {
     "eyebrow": "The founding team",
     "title": "Four people on the machine.",
     "people": [
-      { "name": "Yair Nativ", "role": "Co-Founder &amp; CEO", "bio": "Third-time founder. Built Safe Lane (100,000 volunteers) and Voiceable." },
-      { "name": "David Rajcher", "role": "Co-Founder &amp; CTO", "bio": "20 years building systems. Founded Webeet, an AI agency." },
-      { "name": "Shayna Moliver", "role": "COO", "bio": "MIT master’s in supply chain. Runs operations from New York." },
-      { "name": "Matan Zigron", "role": "CMO", "bio": "Founder and CEO of Wito. Owns the message." }
+      { "name": "Yair Nativ", "role": "Co-Founder &amp; CEO", "bio": "Third-time founder. Built Safe Lane and Voiceable." },
+      { "name": "David Rajcher", "role": "Co-Founder &amp; CTO", "bio": "20 years building systems. Founded Webeet." },
+      { "name": "Shayna Moliver", "role": "COO", "bio": "MIT master’s in supply chain. Based in New&nbsp;York." },
+      { "name": "Matan Zigron", "role": "CMO", "bio": "Founder and CEO of Wito." }
     ]
   },
   "advisors": {
@@ -34,9 +36,9 @@
     "onSr": "On the machine:",
     "onChip": "On the machine",
     "people": [
-      { "name": "Michael Schrage", "role": "Research fellow, MIT Sloan. Author of The Innovator&#39;s Hypothesis.", "on": "the learning loop." },
-      { "name": "Noam Mantel", "role": "Former VP Product, Slack.", "on": "the path from custom builds to one product." },
-      { "name": "Nir Eisikovits", "role": "Professor of AI ethics. Director of the Applied Ethics Center, UMass Boston.", "on": "the control layer." }
+      { "name": "Michael Schrage", "role": "Research fellow, MIT Sloan. Author of The Innovator&#39;s Hypothesis.", "on": "The learning loop" },
+      { "name": "Noam Mantel", "role": "Former VP Product, Slack.", "on": "Custom builds to one product" },
+      { "name": "Nir Eisikovits", "role": "Professor of AI ethics. Director of the Applied Ethics Center, UMass Boston.", "on": "The control layer" }
     ]
   },
   "believe": {
@@ -46,10 +48,10 @@
     "estimate": "Estimate",
     "measured": "Measured",
     "items": [
-      { "t": "Start with the number.", "p": "The goal first. The flows are built back from it." },
+      { "t": "Start with the number.", "p": "Every flow is built back from the goal." },
       { "t": "People stay in the room.", "p": "Mate proposes. A person approves." },
       { "t": "Say which is which.", "p": "An estimate is labeled an estimate." },
-      { "t": "Skin in the game.", "p": "Part of our fee rides on your number." }
+      { "t": "Skin in the game.", "p": "Part of our fee depends on your number." }
     ]
   },
   "join": {
@@ -59,7 +61,7 @@
   },
   "start": {
     "title": ["Start with an X-ray.", "Your move."],
-    "lead": "We connect. MateOS shows your biggest wins. From&nbsp;$990.",
+    "lead": "We connect. MateOS ranks your biggest wins. From&nbsp;$990.",
     "cta": "Start with an X-ray",
     "contact": "Contact us"
   }

@@ -8,7 +8,7 @@
     },
     "ctaXray": "Start with an X-ray",
     "ctaTour": "Take the tour",
-    "micro": "<span class=\"v7-sent\">A person wherever it’s needed.</span> <span class=\"v7-sent\">X-ray&nbsp;from&nbsp;$990.</span>",
+    "micro": "X-ray&nbsp;from&nbsp;$990.",
     "startH2": "What we automate first.",
     "security": "Security and control",
     "fieldH2": "What we found.",
@@ -17,15 +17,21 @@
       "Start with an X-ray.",
       "Your move."
     ],
-    "moveP": "We connect. MateOS shows your biggest wins. From&nbsp;$990.",
-    "ctaTalk": "Contact us"
+    "moveP": "We connect. MateOS ranks your biggest wins. From&nbsp;$990.",
+    "ctaTalk": "Contact us",
+    "flow": [
+      "Mate prepares",
+      "A person approves",
+      "It runs"
+    ],
+    "flowAlt": "Mate prepares, a person approves, then it runs."
   },
   "pages": {
     "insurance": {
       "meta": {
         "title": "AI for insurance agencies: claims and renewals · Mateos",
         "crumb": "Insurance agencies",
-        "description": "Claims, policies and renewals. Where the hours go in a claims department and the first process we usually fix."
+        "description": "Claims and renewals: where a claims department loses its hours, and what we fix first."
       },
       "eyebrow": "Insurance · 10x&nbsp;faster",
       "h1": [
@@ -42,51 +48,52 @@
         "line": "Reading takes three times longer than any other step.",
         "cap": "Estimate from team interviews."
       },
+      "pain": {
+        "h2": "Reading eats the day.",
+        "viz": "bars",
+        "hi": "Reading",
+        "hiVal": "44&nbsp;h",
+        "cap": "Hours a day, one claims department. Estimate.",
+        "alt": "Hours a day per step in one claims department: reading the case takes 44 hours, every other step 6 to 14."
+      },
       "start": [
         {
           "icon": "doc",
-          "title": "Case summaries.",
-          "body": "Ready before the adjuster opens the file."
+          "title": "Case summaries, ready"
         },
         {
           "icon": "mail",
-          "title": "Completion letters.",
-          "body": "Drafted from the file. The adjuster approves."
+          "title": "Completion letters, drafted"
         },
         {
           "icon": "search",
-          "title": "What it can read.",
-          "body": "Tested on your files, inside your tenant."
+          "title": "Tested on your files"
         }
       ],
       "control": {
-        "h2": "What Mate never does.",
+        "label": "Mate never",
+        "h2": "A person decides. Always.",
         "never": true,
         "items": [
           {
-            "text": "Approves or rejects a claim."
+            "text": "Approves or rejects a claim"
           },
           {
-            "text": "Writes to your core system."
+            "text": "Writes to your core system"
           },
           {
-            "text": "Replies to the insured on its own."
-          },
-          {
-            "text": "Touches sensitive cases.",
-            "sub": "You name them before we start."
+            "text": "Replies to the insured alone"
           }
-        ],
-        "after": "A person decides. Always."
+        ]
       },
       "field": {
         "tone": "ok",
         "quote": false,
         "fx": "count",
-        "big": "<span class=\"v7-fx-n\">9,700 hours</span> a year",
-        "sr": "9,700 hours a year",
-        "body": "reading medical files by hand.",
-        "q": "Insurance agency, 800 employees. Estimate from team interviews. Pilot in delivery."
+        "big": "<span class=\"v7-fx-n\">9,700 hours</span>",
+        "sr": "9,700 hours",
+        "body": "a year, reading medical files by hand.",
+        "q": "Insurance agency, 800 employees. Estimate."
       },
       "goal": {
         "label": "Claims answered in 2 days",
@@ -94,14 +101,14 @@
         "on": "On track",
         "from": "22",
         "to": "90",
-        "alt": "Sample goal: claims answered in 2 days, from 22% to 90% by march 31, on track."
+        "alt": "Sample goal: claims answered in 2 days, from 22% to 90% by March 31, on track."
       }
     },
     "manufacturing": {
       "meta": {
         "title": "AI for manufacturing: orders, quotes and planning · Mateos",
         "crumb": "Manufacturing",
-        "description": "Orders, quotes and planning in owner-led plants. Orders in envelopes, reps checking every price with the office, quotes from drawings by hand."
+        "description": "Orders, quotes and planning in owner-led plants. Where the hours go, and what we fix first."
       },
       "eyebrow": "Manufacturing · 10x&nbsp;faster",
       "h1": [
@@ -114,24 +121,32 @@
         "h2": "The rep already lives on WhatsApp.",
         "line": "Every attempt before us asked the rep to change. Ours doesn’t."
       },
+      "pain": {
+        "h2": "Ask on WhatsApp. The ERP answers.",
+        "viz": "link",
+        "nodes": [
+          "WhatsApp",
+          "ERP"
+        ],
+        "cap": "No new app for the rep.",
+        "alt": "A question sent on WhatsApp goes to the ERP and the answer comes back."
+      },
       "start": [
         {
           "icon": "chat",
-          "title": "An answer over the ERP.",
-          "body": "Ask on WhatsApp. Get the ERP answer in seconds."
+          "title": "ERP answers on WhatsApp"
         },
         {
           "icon": "inbox",
-          "title": "Order intake.",
-          "body": "Paper, PDF and email, into the order system."
+          "title": "Orders from paper, PDF and email"
         },
         {
           "icon": "doc",
-          "title": "Quotes from drawings.",
-          "body": "Drawing in, draft quote out. The estimator approves."
+          "title": "Quotes from drawings"
         }
       ],
       "control": {
+        "label": "",
         "h2": "A person approves every exception.",
         "never": false,
         "items": [
@@ -140,9 +155,6 @@
           },
           {
             "text": "Nothing keyed without approval"
-          },
-          {
-            "text": "No new app for the rep"
           },
           {
             "text": "Runs inside your environment"
@@ -155,7 +167,7 @@
         "fx": "type",
         "big": "“Hold on, I’m checking with the office.”",
         "sr": "“Hold on, I’m checking with the office.”",
-        "body": "A sales rep, on every price. We’re building his answer on WhatsApp.",
+        "body": "A sales rep, on every price.",
         "q": "Manufacturing plant. In development."
       },
       "goal": {
@@ -164,14 +176,14 @@
         "on": "On track",
         "from": "58",
         "to": "95",
-        "alt": "Sample goal: orders keyed same day, from 58% to 95% by february 1, on track."
+        "alt": "Sample goal: orders keyed same day, from 58% to 95% by February 1, on track."
       }
     },
     "construction-and-real-estate": {
       "meta": {
         "title": "AI for construction and real estate · Mateos",
         "crumb": "Construction and real estate",
-        "description": "Tenders, billing, supplier notices, parking and storage assignment, apartment handover. High-volume, document-heavy processes in finance and marketing."
+        "description": "Tenders, billing, supplier notices, parking and handover: what we fix first in finance and marketing."
       },
       "eyebrow": "Construction and <br class=\"v7-ind-br\" data-v7-hide=\"440-1023 1080-\">real&nbsp;estate · 10x&nbsp;faster",
       "h1": [
@@ -188,24 +200,33 @@
         ],
         "line": "Nothing new to install. Your IT team sees every step."
       },
+      "pain": {
+        "h2": "Built on the Microsoft tools you already pay for.",
+        "viz": "link",
+        "nodes": [
+          "Copilot",
+          "Power&nbsp;Automate",
+          "SharePoint"
+        ],
+        "cap": "Nothing new to install.",
+        "alt": "Copilot, Power Automate and SharePoint, connected. Nothing new to install."
+      },
       "start": [
         {
           "icon": "send",
-          "title": "Supplier payment notices.",
-          "body": "One email per supplier, every month."
+          "title": "Supplier payment notices"
         },
         {
           "icon": "building",
-          "title": "Parking and storage.",
-          "body": "Assigned by your rules. Exceptions listed."
+          "title": "Parking and storage"
         },
         {
           "icon": "shield",
-          "title": "Guarantees and handover.",
-          "body": "Tracked per apartment. Missing items surface early."
+          "title": "Guarantees and handover"
         }
       ],
       "control": {
+        "label": "",
         "h2": "A person approves every assignment.",
         "never": false,
         "items": [
@@ -216,10 +237,7 @@
             "text": "Sent from your own domain"
           },
           {
-            "text": "Every message logged and archived"
-          },
-          {
-            "text": "Inside your Microsoft environment"
+            "text": "Every message logged"
           }
         ]
       },
@@ -227,8 +245,21 @@
         "tone": "you",
         "quote": false,
         "big": "Two to three days. <span class=\"v7-ind-goal\">Goal: half a day.</span>",
-        "body": "to assign parking and storage for one new building, by hand.",
-        "q": "Residential developer. Goal, not yet a measured result."
+        "body": "to assign parking and storage for one building.",
+        "q": "Residential developer. A goal, not yet a result.",
+        "rows": [
+          {
+            "k": "Today",
+            "v": "2–3 days",
+            "w": 1
+          },
+          {
+            "k": "Goal",
+            "v": "½ day",
+            "w": 0.2
+          }
+        ],
+        "sr": "Today two to three days, goal half a day"
       },
       "goal": {
         "label": "Supplier notices by the 5th",
@@ -236,14 +267,14 @@
         "on": "On track",
         "from": "41",
         "to": "100",
-        "alt": "Sample goal: supplier notices by the 5th, from 41% to 100% by april, on track."
+        "alt": "Sample goal: supplier notices by the 5th, from 41% to 100% by April, on track."
       }
     },
     "logistics-and-distribution": {
       "meta": {
         "title": "AI for logistics and distribution · Mateos",
         "crumb": "Logistics and distribution",
-        "description": "Routes built by hand every morning, order desks, collections, customs and freight documents. The plan the company owns instead of the plan in one person's head."
+        "description": "Daily routes, order desks and collections. A plan the company owns, not one person’s memory."
       },
       "eyebrow": "Logistics and <br class=\"v7-ind-br\" data-v7-hide=\"440-\">distribution · 10x&nbsp;faster",
       "h1": [
@@ -257,24 +288,28 @@
         "h2": "Tomorrow’s plan, drafted tonight.",
         "line": "Drafted from your rules and history. The manager approves."
       },
+      "pain": {
+        "h2": "Tomorrow’s plan, drafted tonight.",
+        "viz": "route",
+        "cap": "From your rules and history.",
+        "alt": "A delivery route drawn stop by stop, ready for the manager to approve."
+      },
       "start": [
         {
           "icon": "flow",
-          "title": "The daily plan.",
-          "body": "Every evening, by driver, with a reason per stop."
+          "title": "Tomorrow’s plan, every evening"
         },
         {
           "icon": "rules",
-          "title": "Rules versus reality.",
-          "body": "Where your history contradicts your stated rules."
+          "title": "Rules versus reality"
         },
         {
           "icon": "inbox",
-          "title": "Order desk and collections.",
-          "body": "Late invoices and missing documents, chased with approval."
+          "title": "Order desk and collections"
         }
       ],
       "control": {
+        "label": "",
         "h2": "The manager approves every plan.",
         "never": false,
         "items": [
@@ -282,13 +317,10 @@
             "text": "Runs inside your network"
           },
           {
-            "text": "Read-only on warehouse and delivery systems"
+            "text": "Read-only on your systems"
           },
           {
             "text": "Nothing sent without a person"
-          },
-          {
-            "text": "Plan versus actual, every day"
           }
         ]
       },
@@ -298,8 +330,8 @@
         "fx": "clock",
         "big": "04:00",
         "sr": "04:00",
-        "body": "Tomorrow’s routes lived in one man’s head. We rebuilt them from history.",
-        "q": "Medical equipment distributor. Prototype tested on past data."
+        "body": "Tomorrow’s routes lived in one man’s head.",
+        "q": "Medical equipment distributor. Tested on past data."
       },
       "goal": {
         "label": "Orders confirmed same day",
@@ -307,7 +339,7 @@
         "on": "On track",
         "from": "63",
         "to": "98",
-        "alt": "Sample goal: orders confirmed same day, from 63% to 98% by march 1, on track."
+        "alt": "Sample goal: orders confirmed same day, from 63% to 98% by March 1, on track."
       }
     }
   }

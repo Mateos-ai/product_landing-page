@@ -1,0 +1,47 @@
+---
+// Industry pages: the one picture on the "where it hurts" screen, so the screen needs one title and no paragraph.
+// Single job: draw the industry's viz (bars | link | route) and animate it once it is in view (.is-in from the v7 reveal).
+// Styles live in the Industry view (.ix-*). The picture is one role="img" with the alt from industry.json.
+interface Props { viz: 'bars' | 'link' | 'route'; alt: string; hi?: string; hiVal?: string; nodes?: string[] }
+const { viz, alt, hi, hiVal, nodes = [] } = Astro.props;
+// Hours a day per step in one claims department (the estimate the old M16 figure showed); the 5th step is reading.
+const BARS = [8, 6, 12, 9, 44, 14];
+const MAX = 44;
+// A route of six stops on a 600x200 board.
+const STOPS: [number, number][] = [[24, 160], [120, 60], [240, 150], [350, 40], [470, 140], [576, 70]];
+// A smooth road through the stops (Catmull-Rom as cubic Béziers), so it reads as a route, not a line chart.
+const d = STOPS.reduce((acc, [x, y], i) => {
+  if (i === 0) return `M${x} ${y}`;
+  const [x0, y0] = STOPS[Math.max(0, i - 2)], [x1, y1] = STOPS[i - 1], [x3, y3] = STOPS[Math.min(STOPS.length - 1, i + 1)];
+  const c1 = [x1 + (x - x0) / 6, y1 + (y - y0) / 6], c2 = [x - (x3 - x1) / 6, y - (y3 - y1) / 6];
+  return `${acc} C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${x} ${y}`;
+}, '');
+---
+{viz === 'bars' && (
+<div class="ix-viz ix-bars" role="img" aria-label={alt} data-v7-reveal="fade" data-v7-delay="120">
+  {BARS.map((h, i) => (
+  <span class={h === MAX ? 'ix-bar is-hi' : 'ix-bar'} style={`--h:${(h / MAX).toFixed(3)};--i:${i}`}>
+    {h === MAX && <span class="ix-bar-k" aria-hidden="true"><b set:html={hi} /><span set:html={hiVal} /></span>}
+    <i></i>
+  </span>
+  ))}
+</div>
+)}
+{viz === 'link' && (
+<div class="ix-viz ix-link" role="img" aria-label={alt} data-n={nodes.length} data-v7-reveal="fade" data-v7-delay="120">
+  {nodes.map((n, i) => (<Fragment>
+    {i > 0 && <span class="ix-wire" style={`--i:${i}`} aria-hidden="true"><i></i></span>}
+    <span class="ix-node" style={`--i:${i}`} data-tone={nodes.length === 2 ? (i === 0 ? 'you' : 'mate') : 'mate'} aria-hidden="true"><i></i><span set:html={n} /></span>
+  </Fragment>))}
+</div>
+)}
+{viz === 'route' && (
+<div class="ix-viz ix-route" role="img" aria-label={alt} data-v7-reveal="fade" data-v7-delay="120">
+  <svg viewBox="0 0 600 200" aria-hidden="true" focusable="false">
+    <path d={d} pathLength="1" />
+    {STOPS.map(([x, y], i) => (
+    <circle cx={x} cy={y} r={i === STOPS.length - 1 ? 9 : 6} class={i === STOPS.length - 1 ? 'is-end' : undefined} style={`--i:${i}`} />
+    ))}
+  </svg>
+</div>
+)}

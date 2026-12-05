@@ -2,7 +2,7 @@
   "meta": {
     "title": "Security and control for AI automation · Mateos",
     "crumb": "Security and control",
-    "description": "Where MateOS runs, what it can touch, what leaves your environment, who approves what, and what is logged. Built to Israel's Privacy Amendment 13."
+    "description": "MateOS runs inside your environment, read-only by default. A person approves what matters and every step is logged. Built to Israel's Privacy Amendment 13."
   },
   "questionnaireSubject": "Security%20questionnaire",
   "hero": {
@@ -11,25 +11,32 @@
       "Inside your<br> environment.",
       "A person<br class=\"v7-sec-br\"> wherever<br> it’s needed."
     ],
-    "lead": "Read-only by default. Your CTO’s questions, answered.",
     "cta": "Start with an X-ray",
     "questionnaire": "Send your security questionnaire",
     "ring": "Your environment",
     "gate": "A person approves",
     "alt": "Illustration: Mate works inside a ring that stands for your environment. Nothing crosses it, except through one gate where a person approves."
   },
-  "touch": {
-    "title": "What Mate can touch.",
+  "access": {
+    "title": "Read-only by default.",
+    "p": "Write access only if you decide, and never to your core system in a pilot.",
     "read": "Read",
     "write": "Write",
-    "fields": [
+    "alt": "Read is on. Write is crossed out."
+  },
+  "leaves": {
+    "title": "What leaves is written down before we connect.",
+    "rows": [
       "Fields",
       "Service",
       "Purpose"
     ],
+    "alt": "Three lines filled in before we connect: the fields, the service and the purpose."
+  },
+  "log": {
+    "title": "Every step logged, with a name.",
     "example": "Example",
-    "logDir": "ltr",
-    "log": [
+    "rows": [
       {
         "t": "09:24",
         "who": "Mate",
@@ -51,49 +58,31 @@
         "what": "approved Q-1042"
       }
     ],
-    "cards": [
-      {
-        "t": "Access.",
-        "p": "Read-only unless you decide otherwise. No writes to your core system in a pilot."
-      },
-      {
-        "t": "What leaves.",
-        "p": "Fields, service and purpose, written down before we connect."
-      },
-      {
-        "t": "Who approves.",
-        "p": "A named person per process."
-      },
-      {
-        "t": "What is logged.",
-        "p": "Every run, action and rule change, with a date and a name."
-      }
-    ],
-    "big": [
-      "Read‑only",
-      "Written first",
-      "1 name",
-      "Every run"
-    ]
+    "alt": "Example log: at 09:24 Mate read the ERP, at 09:27 Mate drafted quote Q-1042, at 09:28 Mate asked Dana K., at 09:31 Dana K. approved Q-1042."
   },
   "before": {
     "title": "Signed before the first line of code.",
-    "lead": "Red lines, a stop rule and a success bar. Written by you, kept by us."
+    "p": "Written by you, kept by us.",
+    "terms": [
+      "Red lines",
+      "Stop rule",
+      "Success bar"
+    ],
+    "you": "You",
+    "us": "Mateos",
+    "alt": "An agreement with red lines, a stop rule and a success bar, signed by you and by Mateos."
   },
   "privacy": {
     "title": "Built to Israel’s Privacy Amendment&nbsp;13.",
     "checks": [
       "Data minimization",
-      "Purpose limitation",
       "Access logging",
-      "A named responsible person on our side",
       "Processing inside your environment"
     ],
-    "doc": "Each process’s data flows, documented and handed to you before go-live."
+    "doc": "Data flows documented and handed to you before go-live."
   },
   "quest": {
-    "title": "Security questionnaire?",
-    "p": "We answer it before you sign.",
+    "title": "We answer your security questionnaire before you sign.",
     "email": "hello@mateos.ai"
   },
   "start": {
@@ -101,6 +90,6 @@
       "Start with an X-ray.",
       "Your move."
     ],
-    "lead": "We connect. MateOS shows your biggest wins. From&nbsp;$990."
+    "lead": "We connect. MateOS ranks your biggest wins. From&nbsp;$990."
   }
 }

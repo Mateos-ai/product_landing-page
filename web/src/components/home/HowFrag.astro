@@ -1,45 +1,65 @@
 ---
-// Compact "How it works" fragments (Dec 2026): one idea per step, replacing the full M14/M3-M6 app windows on the home page.
-// Copy: home.json how.frags. All five share one story (quote turnaround, goal G-01) so the stepper reads as a single thread.
+// Compact "How it works" visuals (Dec 2026): one idea per step, as few details as possible, each animated only when
+// its step is shown (Home.astro adds .is-go: the active step when pinned, on scroll into view when stacked).
+// Copy: home.json how.frags. All five share one story (quote turnaround) so the stepper reads as a single thread.
+// Without motion (.v7-motion off: reduced motion, no JS) every visual shows its end state.
 interface Props { i: number; f: any; alt: string }
 const { i, f, alt } = Astro.props;
-const bars = [.92, .8, .51];
-const spark = '0,34 14,30 28,33 42,24 56,27 70,18 84,22 98,12 112,15 126,8';
+const bars = [.92, .68, .44];
+// Step 4: a week of daily checks rising toward the target (sample values; 40-90 mapped onto the 0-140 viewBox).
+const days = [52, 57, 55, 63, 69, 67, Number(f.measure.num)];
+const X = (k: number) => 12 + k * 49;
+const Y = (v: number) => 124 - (v - 40) * 2.1;
+const line = days.map((v, k) => `${X(k)},${Y(v).toFixed(1)}`).join(' ');
+// Step 3: Mate on one side, a line drawn to each system.
+const sys: string[] = f.build.systems;
+const ROW = 56, SH = ROW * sys.length, MY = SH / 2;
 ---
-<figure class={`hx hx-${i}`} role="img" aria-label={alt}>
+<figure class={`hx hx-${i}`} role="img" aria-label={alt} data-hm-play>
   {i === 1 && (<Fragment>
-    <p class="hx-tag">{f.xray.tag}</p>
+    <p class="hx-tag" set:html={f.xray.tag} />
     <ol class="hx-rank">
       {f.xray.rows.map((r: string, n: number) => (
-      <li style={`--v:${bars[n]}`}>
-        <span class="hx-n">{n + 1}</span><span class="hx-name">{r}</span>
-        {n === 0 && <span class="hx-flag">{f.xray.start}</span>}
+      <li style={`--v:${bars[n]};--i:${n}`}>
+        <span class="hx-name" set:html={r} />
+        {n === 0 && <span class="hx-flag" set:html={f.xray.start} />}
         <span class="hx-bar"><i></i></span>
       </li>))}
     </ol>
   </Fragment>)}
   {i === 2 && (<Fragment>
-    <p class="hx-tag">{f.kpi.line}</p>
-    <p class="hx-fromto"><span class="hx-from">{f.kpi.from}%</span><span class="hx-arrow" aria-hidden="true"></span><b class="hx-to" data-count={f.kpi.to}>{f.kpi.to}%</b></p>
+    <p class="hx-tag" set:html={f.kpi.line} />
+    <p class="hx-fromto"><span class="hx-from">{f.kpi.from}%</span><span class="hx-arrow" aria-hidden="true"></span><b class="hx-to" data-hm-count={f.kpi.to} data-hm-from={f.kpi.from} data-hm-delay="250">{f.kpi.to}%</b></p>
     <span class="hx-track" style={`--from:${f.kpi.from / 100};--to:${f.kpi.to / 100}`} aria-hidden="true"><i></i></span>
-    <p class="hx-meta"><span>{f.kpi.date}</span></p>
+    <p class="hx-meta" set:html={f.kpi.date} />
   </Fragment>)}
-  {i === 3 && (<Fragment>
-    <p class="hx-tag">{f.build.tag}</p>
-    <ol class="hx-flow">
-      {f.build.nodes.map(([k, n]: string[], idx: number) => (
-      <li data-tone={idx === 2 ? 'you' : 'mate'}><span class="hx-k">{k}</span><span class="hx-name">{n}</span>{idx === 2 && <span class="hx-flag">{f.build.gate}</span>}</li>))}
-    </ol>
-  </Fragment>)}
+  {i === 3 && (
+    <div class="hx-hub" style={`--sh:${SH}px`}>
+      <span class="hx-mate"><i></i><span set:html={f.build.mate} /></span>
+      <svg class="hx-wires" viewBox={`0 0 160 ${SH}`} width="160" height={SH} aria-hidden="true" focusable="false">
+        {sys.map((_, n) => { const y = ROW * n + ROW / 2; return <path style={`--i:${n}`} pathLength="1" d={`M0 ${MY} C 80 ${MY}, 80 ${y}, 156 ${y}`} />; })}
+      </svg>
+      <ul class="hx-sys">
+        {sys.map((s, n) => <li style={`--i:${n}`}><i></i><span set:html={s} /></li>)}
+      </ul>
+    </div>
+  )}
   {i === 4 && (<Fragment>
-    <p class="hx-tag">{f.measure.tag}</p>
-    <p class="hx-big"><b>{f.measure.num}</b><span>{f.measure.of}</span></p>
-    <svg class="hx-spark" viewBox="0 0 126 40" preserveAspectRatio="none" aria-hidden="true"><polyline points={spark} /></svg>
-    <p class="hx-note"><span>{f.measure.drift}</span><b>{f.measure.fix}</b></p>
+    <p class="hx-tag" set:html={f.measure.tag} />
+    <p class="hx-now"><b data-hm-count={f.measure.num} data-hm-from={days[0]} data-hm-delay="300">{f.measure.num}%</b><span set:html={f.measure.of} /></p>
+    <svg class="hx-chart" viewBox="0 0 320 140" aria-hidden="true" focusable="false">
+      <line class="hx-target" x1="0" x2="320" y1={Y(90)} y2={Y(90)} />
+      <polyline class="hx-line" pathLength="1" points={line} />
+      {days.map((v, k) => <circle class="hx-day" style={`--i:${k}`} cx={X(k)} cy={Y(v)} r={k === days.length - 1 ? 6 : 3.5} data-last={k === days.length - 1 ? '' : undefined} />)}
+    </svg>
+    <p class="hx-axis"><span set:html={f.measure.week} /><span set:html={f.measure.today} /></p>
   </Fragment>)}
   {i === 5 && (<Fragment>
-    <p class="hx-tag">{f.improve.case}</p>
-    <p class="hx-decide"><span class="hx-dot" aria-hidden="true"></span>{f.improve.who}</p>
-    <p class="hx-rule">{f.improve.rule}</p>
+    <p class="hx-tag" set:html={f.improve.case} />
+    <div class="hx-rule">
+      <span class="hx-ask" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9" /></svg></span>
+      <span class="hx-runs" aria-hidden="true">{[0, 1, 2, 3, 4].map((n) => <i style={`--i:${n}`}></i>)}</span>
+    </div>
+    <p class="hx-rule-lab"><span set:html={f.improve.who} /><span set:html={f.improve.rule} /></p>
   </Fragment>)}
 </figure>

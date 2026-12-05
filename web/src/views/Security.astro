@@ -1,34 +1,37 @@
 ---
 // Security and control (/security-and-control/ and /he/security-and-control/). Copy: src/i18n/<locale>/security.json.
-// Previews: the living-mark perimeter (hero, perimeter-field.js) and M20 (agreement card).
+// Page-flip layout (Dec 2026): one fact per screen, each with one small visual that plays when it scrolls into view
+// (the v7 reveal adds .is-in; start states apply only under .v7-motion, so no-JS and reduced motion show the end state).
+// Visuals: the living-mark perimeter (hero, perimeter-field.js), then read/write, what leaves, the log, the signatures,
+// the Amendment 13 ring and the questionnaire shield, all drawn here (styles below, prefixed sx-).
 import Layout from '../layouts/Layout.astro';
 import Check from '../components/site/Check.astro';
 import Sprite from '../components/v7/Sprite.astro';
 import CtaMark from '../components/home/CtaMark.astro';
 import '../components/home/living.css';
-import M20 from '../components/v7/M20.astro';
 import Arrow from '../components/site/Arrow.astro';
 import { pageCtx } from '../i18n/page';
 
 const { t, u } = pageCtx(Astro, 'security');
-type Card = { t: string; p: string };
+type Row = { t: string; who: string; what: string };
 const h1 = t.raw<string[]>('hero.h1');
-const cards = t.raw<Card[]>('touch.cards');
+const leaves = t.raw<string[]>('leaves.rows');
+const LEAVE_W = [0.92, 0.64, 0.78];
+const log = t.raw<Row[]>('log.rows');
+const terms = t.raw<string[]>('before.terms');
 const checks = t.raw<string[]>('privacy.checks');
 const startTitle = t.raw<string[]>('start.title');
 const mailto = `mailto:hello@mateos.ai?subject=${t('questionnaireSubject')}`;
-const big = t.raw<string[]>('touch.big');
-const TOUCH_TONE = ['mate', 'ok', 'you', 'mate'];
+const ck = '<svg class="sx-ck" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg>';
 ---
 <Layout title={t('meta.title')} description={t('meta.description')} crumb={t('meta.crumb')}>
 <Sprite />
 
-<section class="v7-band-dark v7-hero v7-home-hero v7-sec-hero gf" id="top" aria-labelledby="hero-h1" data-pf-host>
+<section class="v7-band-dark v7-hero v7-home-hero v7-sec-hero gf v7-flip" id="top" aria-labelledby="hero-h1" data-pf-host>
   <div class="v7-wrap-wide v7-hero-grid">
     <div class="v7-hero-copy">
       <span class="eyebrow" data-v7-reveal set:html={t('hero.eyebrow')} />
       <h1 id="hero-h1" class="v7-h1" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={h1[0]} /></span><span class="v7-line"><span set:html={h1[1]} /></span></h1>
-      <p class="v7-lead" data-v7-reveal data-v7-delay="240" set:html={t('hero.lead')} />
       <div class="v7-actions" data-v7-reveal data-v7-delay="320"><a class="btn btn-primary btn-lg" href={u('/contact/')} set:html={t('hero.cta')} /><a class="btn btn-lg v7-btn-ghost" href={mailto} set:html={t('hero.questionnaire')} /></div>
     </div>
     <div class="gf-stage pf-stage" data-pf-stage role="img" aria-label={t('hero.alt')}>
@@ -38,56 +41,77 @@ const TOUCH_TONE = ['mate', 'ok', 'you', 'mate'];
   </div>
 </section>
 
-<section class="v7-sec v7-sec-page" id="touch" aria-labelledby="touch-h">
-  <div class="v7-wrap">
-    <h2 class="v7-h2" id="touch-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('touch.title')} /></span></h2>
-    <ul class="sx-touch" data-v7-stagger="100">
-      {cards.map((c, i) => (<Fragment>
-      <li class="sx-card" data-tone={TOUCH_TONE[i]} data-v7-reveal>
-        <span class="sx-big" set:html={big[i]} />
-        <h3 class="sx-t" set:html={c.t} />
-        <p class="sx-p" set:html={c.p} />
-      </li>{'\n'}</Fragment>))}
-    </ul>
-  </div>
-</section>
-
-<section class="v7-sec v7-sec--subtle v7-sec-page" id="before-code" aria-labelledby="before-h">
-  <div class="v7-wrap v7-sec-split">
-    <div class="v7-sec-copy">
-      <h2 class="v7-h2" id="before-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('before.title')} /></span></h2>
-      <p class="v7-lead" data-v7-reveal data-v7-delay="120" set:html={t('before.lead')} />
+<section class="v7-sec v7-flip sx-s" id="access" aria-labelledby="access-h">
+  <div class="v7-wrap sx-c">
+    <h2 class="v7-h2" id="access-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('access.title')} /></span></h2>
+    <p class="sx-p" data-v7-reveal data-v7-delay="120" set:html={t('access.p')} />
+    <div class="sx-fig sx-rw" data-v7-reveal="fade" data-v7-delay="200" role="img" aria-label={t('access.alt')}>
+      <span class="sx-rw-i is-read"><span class="sx-rw-w" set:html={t('access.read')} /><Fragment set:html={ck} /></span>
+      <span class="sx-rw-i is-write"><span class="sx-rw-w"><Fragment set:html={t('access.write')} /><i class="sx-rw-x"></i></span></span>
     </div>
-<M20 indent={4} />
   </div>
 </section>
 
-<section class="v7-sec v7-sec-page" id="privacy" aria-labelledby="privacy-h">
-  <div class="v7-wrap">
-    <h2 class="v7-h2 v7-sec-privh" id="privacy-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('privacy.title')} /></span></h2>
-    <ul class="v7-check-list v7-sec-checks" data-v7-stagger="80" data-v7-delay="120">
-      {checks.map((c) => (
-      <Fragment><li data-v7-reveal><Check focusable /><Fragment set:html={c} /></li>{'\n'}</Fragment>
-      ))}
-    </ul>
-    <p class="v7-sec-docline" data-v7-reveal><svg class="v7-ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span set:html={t('privacy.doc')} /></p>
+<section class="v7-sec v7-sec--subtle v7-flip sx-s" id="what-leaves" aria-labelledby="leaves-h">
+  <div class="v7-wrap sx-c">
+    <h2 class="v7-h2" id="leaves-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('leaves.title')} /></span></h2>
+    <ol class="sx-fig sx-leave" data-v7-reveal="fade" data-v7-delay="160" role="img" aria-label={t('leaves.alt')}>
+      {leaves.map((r, i) => (<li style={`--w:${LEAVE_W[i]};--i:${i}`}><b set:html={r} /><i></i></li>))}
+    </ol>
   </div>
 </section>
 
-<section class="v7-sec v7-sec--subtle v7-sec-page v7-sec-qsec" id="questionnaire" aria-labelledby="quest-h">
-  <div class="v7-wrap">
-    <div class="v7-sec-quest" data-v7-reveal>
-      <span class="v7-sec-qtile" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path class="v7-sec-qcheck" d="M8.6 12.1l2.4 2.4 4.5-4.7" pathLength="1"/></svg></span>
-      <div class="v7-sec-qcopy">
-        <h2 class="v7-sec-qh" id="quest-h" set:html={t('quest.title')} />
-        <p set:html={t('quest.p')} />
+<section class="v7-sec v7-flip sx-s" id="log" aria-labelledby="log-h">
+  <div class="v7-wrap sx-c">
+    <h2 class="v7-h2" id="log-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('log.title')} /></span></h2>
+    <div class="sx-fig sx-log" data-v7-reveal="fade" data-v7-delay="160" role="img" aria-label={t('log.alt')}>
+      <span class="sx-tag" set:html={t('log.example')} />
+      <ol>
+        {log.map((r, i) => (<li data-tone={i === log.length - 1 ? 'you' : 'mate'} style={`--i:${i}`}><time set:html={r.t} /><b set:html={r.who} /><span set:html={r.what} />{i === log.length - 1 && <Fragment set:html={ck} />}</li>))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="v7-sec v7-sec--subtle v7-flip sx-s" id="before-code" aria-labelledby="before-h">
+  <div class="v7-wrap sx-c">
+    <h2 class="v7-h2" id="before-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('before.title')} /></span></h2>
+    <p class="sx-p" data-v7-reveal data-v7-delay="120" set:html={t('before.p')} />
+    <div class="sx-fig sx-sign" data-v7-reveal="fade" data-v7-delay="200" role="img" aria-label={t('before.alt')}>
+      <ul class="sx-terms">
+        {terms.map((s, i) => (<li style={`--i:${i}`}><Fragment set:html={ck} /><span set:html={s} /></li>))}
+      </ul>
+      <div class="sx-sigs">
+        <span class="sx-sig" data-tone="you"><svg viewBox="0 0 180 56" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 40c10-22 20-30 24-18s-6 26 2 22 12-30 20-28-4 26 4 24 14-22 22-20 0 18 8 18 18-14 26-14 10 8 18 6 22-8 44-10"/></svg><em set:html={t('before.you')} /></span>
+        <span class="sx-sig" data-tone="mate"><svg viewBox="0 0 180 56" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 36c6-20 14-24 18-10s2 20 10 8 10-26 18-22-2 24 6 24 10-18 18-18 4 16 12 14 16-16 24-14 8 12 18 8 24-6 40-8"/></svg><em set:html={t('before.us')} /></span>
       </div>
-      <a class="v7-link-arrow v7-sec-qlink" href={mailto}><Fragment set:html={t('quest.email')} /><Arrow /></a>
     </div>
   </div>
 </section>
 
-<section class="v7-sec v7-band-dark v7-cta v7-pp-cta v7-sec-cta cta-x" id="start" aria-labelledby="start-h" data-mark-host>
+<section class="v7-sec v7-flip sx-s" id="privacy" aria-labelledby="privacy-h">
+  <div class="v7-wrap sx-c">
+    <h2 class="v7-h2" id="privacy-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('privacy.title')} /></span></h2>
+    <div class="sx-fig sx-13" data-v7-reveal="fade" data-v7-delay="160" aria-hidden="true">
+      <svg viewBox="0 0 200 200" focusable="false"><circle class="sx-13-track" cx="100" cy="100" r="92"/><circle class="sx-13-arc" cx="100" cy="100" r="92" pathLength="1"/></svg>
+      <b>13</b>
+    </div>
+    <ul class="v7-check-list sx-checks" data-v7-stagger="120" data-v7-delay="600">
+      {checks.map((c) => (<li data-v7-reveal><Check focusable /><Fragment set:html={c} /></li>))}
+    </ul>
+    <p class="sx-doc" data-v7-reveal data-v7-delay="900"><svg class="v7-ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span set:html={t('privacy.doc')} /></p>
+  </div>
+</section>
+
+<section class="v7-sec v7-sec--subtle v7-flip sx-s" id="questionnaire" aria-labelledby="quest-h">
+  <div class="v7-wrap sx-c">
+    <span class="sx-fig sx-shield" data-v7-reveal="fade" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path class="sx-shield-ck" d="M8.6 12.1l2.4 2.4 4.5-4.7" pathLength="1"/></svg></span>
+    <h2 class="v7-h2" id="quest-h" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={t('quest.title')} /></span></h2>
+    <a class="v7-link-arrow sx-mail" href={mailto} data-v7-reveal data-v7-delay="240"><Fragment set:html={t('quest.email')} /><Arrow /></a>
+  </div>
+</section>
+
+<section class="v7-sec v7-band-dark v7-cta v7-pp-cta v7-sec-cta cta-x v7-flip" id="start" aria-labelledby="start-h" data-mark-host>
   <div class="v7-wrap cta-x-grid">
     <div class="v7-pp-ctacopy" data-v7-stagger="80">
       <h2 id="start-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={startTitle[0]} /></span><span class="v7-line"><span set:html={startTitle[1]} /></span></h2>
@@ -116,17 +140,124 @@ document.querySelectorAll<HTMLElement>('[data-pf-host]').forEach((h) => { try { 
 .pf-gate-l i{width:7px;height:7px;border-radius:50%;background:var(--amber-500)}
 .gf[data-pf-wait] .pf-gate-l{border-color:rgba(255,140,66,.8);box-shadow:0 0 24px rgba(255,140,66,.35)}
 @media (min-width:1024px){.pf-stage{min-height:min(520px,60vh)}}
-/* What Mate can touch: one big statement per question, hairline columns, no illustrations. */
-.sx-touch{list-style:none;display:grid;margin:48px 0 0;padding:0;border-top:1px solid var(--border)}
-.sx-card{--sx:var(--indigo-500);display:grid;align-content:start;gap:12px;padding:28px 0 32px;border-bottom:1px solid var(--border)}
-.sx-card[data-tone=ok]{--sx:var(--teal-600)}
-.sx-card[data-tone=you]{--sx:var(--v7-you-display)}
-[data-theme=dark] .sx-card{--sx:var(--indigo-300)}
-[data-theme=dark] .sx-card[data-tone=ok]{--sx:var(--teal-400)}
-[data-theme=dark] .sx-card[data-tone=you]{--sx:var(--amber-400)}
-.sx-big{white-space:nowrap;font-family:var(--font-display);font-size:clamp(2.25rem,1.8rem + 1.6vw,3rem);font-weight:700;line-height:1;letter-spacing:-.035em;color:var(--sx);margin-bottom:12px}
-.sx-t{margin:0;font-family:var(--font-display);font-size:1.25rem;font-weight:650;letter-spacing:-.01em}
-.sx-p{margin:0;font-size:1rem;line-height:1.5;color:var(--text-secondary);max-width:34ch}
-@media (min-width:640px){.sx-touch{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
-@media (min-width:1100px){.sx-touch{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}.sx-card{border-bottom:0}}
+.v7-sec-hero .v7-actions{margin-top:40px}
+
+/* ---------- One fact per screen: a centered title, at most one short line, one visual ---------- */
+.sx-c{display:flex;flex-direction:column;align-items:center;text-align:center}
+.sx-c>.v7-h2{max-width:18ch;text-wrap:balance}
+.sx-p{max-width:40ch;margin:20px 0 0;font-size:var(--v7-lead);line-height:1.5;color:var(--text-secondary);text-wrap:balance}
+.sx-fig{margin-top:clamp(48px,8vh,88px)}
+.sx-ck{flex:none;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.sx-ck path{stroke-dasharray:1 2;stroke-dashoffset:0}
+/* Every visual waits in its start state until its reveal adds .is-in (only under .v7-motion). */
+
+/* Read / Write: the check draws on Read, a line strikes through Write. */
+.sx-rw{display:flex;align-items:center;justify-content:center;gap:clamp(40px,9vw,140px);flex-wrap:wrap;
+  font-family:var(--font-display);font-size:clamp(3.5rem,2rem + 7vw,8.5rem);font-weight:700;line-height:1;letter-spacing:-.045em}
+html[lang=he] .sx-rw{letter-spacing:-.01em}
+.sx-rw-i{display:inline-flex;align-items:center;gap:.18em}
+.sx-rw-w{position:relative}
+.is-read{color:var(--teal-600)}
+[data-theme=dark] .is-read{color:var(--teal-400)}
+.is-read .sx-ck{width:.62em;height:.62em;stroke-width:2.75}
+.is-write{color:var(--text-muted)}
+.sx-rw-x{position:absolute;inset-inline:-.06em;top:54%;height:.07em;border-radius:.04em;background:var(--text-secondary);transform-origin:left center}
+[dir=rtl] .sx-rw-x{transform-origin:right center}
+.sx-rw .sx-ck path{transition:stroke-dashoffset 600ms var(--ease-out) 500ms}
+.sx-rw .is-write{transition:color 500ms var(--ease-out) 1000ms}
+.sx-rw-x{transition:transform 600ms var(--ease-out) 1000ms}
+.v7-motion .sx-rw:not(.is-in) .sx-ck path{stroke-dashoffset:1.01}
+.v7-motion .sx-rw:not(.is-in) .is-write{color:var(--text-primary)}
+.v7-motion .sx-rw:not(.is-in) .sx-rw-x{transform:scaleX(0)}
+
+/* What leaves: three lines, each written in turn. */
+.sx-leave{list-style:none;width:min(560px,100%);padding:0;border-bottom:1px solid var(--border)}
+.sx-leave li{display:grid;grid-template-columns:minmax(96px,auto) 1fr;align-items:center;gap:24px;padding:22px 0;border-top:1px solid var(--border);text-align:start}
+.sx-leave b{font:500 13px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+html[lang=he] .sx-leave b{font-size:14px;letter-spacing:0}
+.sx-leave i{display:block;width:calc(var(--w) * 100%);height:10px;border-radius:5px;background:var(--indigo-500);transform-origin:left center;
+  transition:transform 700ms var(--ease-out) calc(300ms + var(--i) * 280ms)}
+[dir=rtl] .sx-leave i{transform-origin:right center}
+[data-theme=dark] .sx-leave i{background:var(--indigo-300)}
+.v7-motion .sx-leave:not(.is-in) i{transform:scaleX(0)}
+
+/* The log: rows tick in one by one; the last one is the person who approves. */
+.sx-log{position:relative;width:min(600px,100%);text-align:start}
+.sx-tag{position:absolute;bottom:calc(100% + 14px);inset-inline-end:0;padding:3px 8px;border:1px dashed var(--border-strong);border-radius:999px;
+  font:500 11px/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+html[lang=he] .sx-tag{letter-spacing:0;font-size:12px}
+.sx-log ol{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--border)}
+.sx-log li{--n:var(--indigo-500);display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;align-items:center;column-gap:16px;padding:18px 12px;border-top:1px solid var(--border);
+  font-size:1.0625rem;line-height:1.35;color:var(--text-primary);
+  transition:opacity 500ms var(--ease-out) calc(250ms + var(--i) * 450ms),translate 500ms var(--ease-out) calc(250ms + var(--i) * 450ms),background-color 600ms var(--ease-out) calc(450ms + var(--i) * 450ms)}
+[data-theme=dark] .sx-log li{--n:var(--indigo-300)}
+.sx-log li::before{content:"";grid-row:1;grid-column:1;width:8px;height:8px;border-radius:50%;background:var(--n)}
+.sx-log time{grid-column:2;font:500 13px/1 var(--font-mono);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.sx-log b{grid-column:3;font-weight:600;color:var(--v7-mate-ink)}
+.sx-log b+span{grid-column:4;color:var(--text-secondary)}
+.sx-log li[data-tone=you]{--n:var(--amber-500);background:color-mix(in srgb,var(--amber-500) 9%,transparent);border-radius:10px}
+.sx-log li[data-tone=you] b{color:var(--v7-you-ink)}
+.sx-log li[data-tone=you] b+span{color:var(--text-primary);font-weight:600}
+.sx-log li .sx-ck{grid-column:5;width:20px;height:20px;color:var(--v7-you-ink)}
+.sx-log li .sx-ck path{transition:stroke-dashoffset 500ms var(--ease-out) calc(600ms + var(--i) * 450ms)}
+.v7-motion .sx-log:not(.is-in) li{opacity:0;translate:0 10px}
+.v7-motion .sx-log:not(.is-in) li[data-tone=you]{background-color:transparent}
+.v7-motion .sx-log:not(.is-in) .sx-ck path{stroke-dashoffset:1.01}
+
+/* Signed before code: three terms tick, then two signatures draw. */
+.sx-sign{display:flex;flex-direction:column;align-items:center;gap:clamp(40px,6vh,64px)}
+.sx-terms{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0;padding:0}
+.sx-terms li{display:inline-flex;align-items:center;gap:10px;padding:12px 20px 12px 16px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);
+  font-weight:600;font-size:1.0625rem;color:var(--text-primary);
+  transition:opacity 450ms var(--ease-out) calc(200ms + var(--i) * 200ms),translate 450ms var(--ease-out) calc(200ms + var(--i) * 200ms)}
+[dir=rtl] .sx-terms li{padding:12px 16px 12px 20px}
+.sx-terms .sx-ck{width:18px;height:18px;color:var(--v7-ok-ink)}
+.sx-terms .sx-ck path{transition:stroke-dashoffset 400ms var(--ease-out) calc(450ms + var(--i) * 200ms)}
+.sx-sigs{display:flex;gap:clamp(32px,6vw,80px)}
+.sx-sig{--s:var(--v7-you-display);display:flex;flex-direction:column;align-items:center;gap:10px;width:min(200px,38vw)}
+.sx-sig[data-tone=mate]{--s:var(--indigo-500)}
+[data-theme=dark] .sx-sig[data-tone=mate]{--s:var(--indigo-300)}
+.sx-sig svg{display:block;width:100%;height:auto;padding-bottom:8px;border-bottom:1px solid var(--border-strong);overflow:visible}
+[dir=rtl] .sx-sig svg{transform:scaleX(-1)}
+.sx-sig path{fill:none;stroke:var(--s);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:0;
+  transition:stroke-dashoffset 1100ms cubic-bezier(.45,0,.3,1) 1100ms}
+.sx-sig[data-tone=mate] path{transition-delay:1700ms}
+.sx-sig em{font:500 12px/1.2 var(--font-mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+html[lang=he] .sx-sig em{font-size:13px;letter-spacing:0}
+.v7-motion .sx-sign:not(.is-in) .sx-terms li{opacity:0;translate:0 10px}
+.v7-motion .sx-sign:not(.is-in) .sx-ck path,.v7-motion .sx-sign:not(.is-in) .sx-sig path{stroke-dashoffset:1.01}
+
+/* Amendment 13: a ring draws around the number. */
+.sx-13{position:relative;display:grid;place-items:center;width:clamp(160px,22vh,220px);aspect-ratio:1}
+.sx-13 svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg;overflow:visible}
+[dir=rtl] .sx-13 svg{transform:scaleY(-1)}
+.sx-13 circle{fill:none}
+.sx-13-track{stroke:var(--border);stroke-width:2}
+.sx-13-arc{stroke:var(--teal-500);stroke-width:5;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:0;transition:stroke-dashoffset 1400ms var(--ease-out) 250ms}
+.sx-13 b{font-family:var(--font-display);font-size:clamp(3.5rem,2.6rem + 3vh,5.25rem);font-weight:700;line-height:1;letter-spacing:-.04em;color:var(--text-primary);
+  font-variant-numeric:tabular-nums;transition:opacity 600ms var(--ease-out) 500ms,scale 600ms var(--ease-out) 500ms}
+.v7-motion .sx-13:not(.is-in) .sx-13-arc{stroke-dashoffset:1.01}
+.v7-motion .sx-13:not(.is-in) b{opacity:0;scale:.9}
+.sx-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 36px;margin-top:clamp(36px,5vh,56px)}
+.sx-doc{display:inline-flex;align-items:center;gap:10px;margin:28px 0 0;font-size:1rem;line-height:1.5;color:var(--text-secondary)}
+.sx-doc .v7-ic{width:18px;height:18px;color:var(--text-muted)}
+
+/* Questionnaire: a shield whose check draws. */
+.sx-shield{display:grid;place-items:center;width:88px;height:88px;margin:0 0 36px;border-radius:24px;border:1px solid var(--border);background:var(--surface);color:var(--v7-ok-ink)}
+.sx-shield svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sx-shield-ck{stroke-width:2;stroke-dasharray:1 2;stroke-dashoffset:0;transition:stroke-dashoffset 500ms var(--ease-out) 500ms}
+.v7-motion .sx-shield:not(.is-in) .sx-shield-ck{stroke-dashoffset:1.01}
+.sx-mail{margin-top:32px;font-size:1.125rem}
+
+/* Phones: the two words stack, the checks stack. */
+@media (max-width:599.98px){
+  .sx-rw{flex-direction:column;gap:20px}
+  .sx-log li{column-gap:10px;padding:14px 8px;font-size:1rem}
+  .sx-log time{font-size:12px}
+  .sx-checks{flex-direction:column;align-items:flex-start;gap:12px}
+  .sx-doc{align-items:flex-start;text-align:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .sx-s *{transition:none!important}
+}
 </style>

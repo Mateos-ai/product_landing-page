@@ -2,7 +2,7 @@
   "meta": {
     "title": "Mateos · AI process automation for owner-led companies",
     "ogTitle": "Mateos · Your company. 10x better.",
-    "description": "AI that runs your back-office processes inside the ERP, email, WhatsApp and Excel you already use. Measured on your numbers. X-ray from $990."
+    "description": "AI that runs your back-office processes inside the ERP, email, WhatsApp and Excel you already use. X-ray from $990."
   },
   "hero": {
     "h1": [
@@ -10,7 +10,7 @@
       "Measured on your numbers."
     ],
     "lead": "Inside the ERP, email, WhatsApp and Excel you already use.",
-    "micro": "For owner-led companies of 20 to 1,000 people. X-ray&nbsp;from&nbsp;$990.",
+    "micro": "For owner-led companies of 20 to 1,000 people.",
     "goal": {
       "label": "Quotes out within 4 hours",
       "date": "By January 15",
@@ -66,60 +66,51 @@
         "date": "By January 15"
       },
       "build": {
-        "tag": "Built by Mate · 3 of 7 steps",
-        "nodes": [
-          [
-            "Mailbox",
-            "Quote request arrives"
-          ],
-          [
-            "ERP · read-only",
-            "Check stock"
-          ],
-          [
-            "Dana K. · WhatsApp",
-            "Approves over 10%"
-          ]
-        ],
-        "gate": "Human gate"
+        "mate": "Mate",
+        "systems": [
+          "ERP",
+          "Email",
+          "WhatsApp",
+          "Excel"
+        ]
       },
       "measure": {
-        "tag": "Quotes out within 4 h",
-        "num": "78%",
+        "tag": "Quotes out within 4 hours",
+        "num": "78",
         "of": "Target 90%",
-        "drift": "Mondays lag",
-        "fix": "Fix proposed: a second approver"
+        "week": "Every day",
+        "today": "Today"
       },
       "improve": {
         "case": "Discount over 10%",
         "who": "Dana decides once",
-        "rule": "Rule R-02: up to 12% for repeat customers"
+        "rule": "Then it’s a rule"
       },
       "alt": [
         "Sample X-ray: three processes ranked by impact, quote turnaround first.",
         "Sample goal: quotes out within 4 hours, from 31% today to 90% by January 15.",
-        "Sample build: a quote request arrives, stock is checked read-only, and Dana approves discounts over 10% on WhatsApp.",
-        "Sample measure: 78% of quotes out within 4 hours against a 90% target, with a proposed fix for Monday afternoons.",
-        "Sample improvement: Dana decides a discount exception once and it becomes a rule."
+        "Mate connects to your ERP, email, WhatsApp and Excel.",
+        "Sample daily check: 78% of quotes out within 4 hours, rising toward the 90% target.",
+        "Sample rule: Dana decides a discount over 10% once, then the same cases run on their own."
       ]
     }
   },
   "control": {
     "title": "You stay in charge.",
-    "people": "People",
-    "platform": "Platform",
-    "peopleChecks": [
-      "A person approves what matters",
-      "A stop rule pauses any flow"
+    "flow": [
+      "Mate prepares",
+      "You approve",
+      "Done and logged"
     ],
-    "platformChecks": [
-      "Read-only, inside your environment",
+    "alt": "Mate prepares the work, a person approves it, and the action is done and logged.",
+    "checks": [
+      "Read-only by default",
+      "Inside your environment",
       "Every action logged"
     ],
     "link": "Security and control"
   },
   "start": {
-    "eyebrow": "How to start",
     "title": [
       "Start with an X-ray.",
       "Stop at any step."
@@ -128,21 +119,15 @@
       {
         "name": "X-ray",
         "tag": "From $990",
-        "line": "We connect. MateOS ranks your biggest wins."
+        "line": "MateOS ranks your biggest wins."
       },
       {
         "name": "Pilot",
         "tag": "Priced per process",
-        "line": "One process. Four weeks.",
-        "weeksLabel": "Week 1: baseline. Weeks 2 and 3: build and test. Week 4: live.",
-        "weeks": [
-          "Baseline",
-          "Build and test",
-          "Live"
-        ]
+        "line": "One process. Four weeks."
       },
       {
-        "name": "Processes on MateOS",
+        "name": "More processes",
         "tag": "Priced per process",
         "line": "Add the next when this one pays."
       }
@@ -150,18 +135,14 @@
     "fine": "Part of our fee depends on hitting the number."
   },
   "cases": {
-    "title": "Real problems. Solved in weeks."
+    "title": "Your industry. Your number."
   },
   "faq": {
     "title": "Questions owners ask.",
     "qs": [
       [
-        "What if Mate isn’t sure?",
-        "It asks the person you named. Their answer becomes a rule."
-      ],
-      [
         "What if it makes a mistake?",
-        "In a pilot, a person approves every output. Checks come off only when the numbers say it’s safe."
+        "A person approves every output until the numbers say it’s safe."
       ],
       [
         "Do we need a tech team?",
@@ -169,14 +150,14 @@
       ],
       [
         "What does it cost?",
-        "X-ray from $990. Then priced per process, partly on results."
+        "X-ray from $990. Then per process. Part of our fee depends on hitting the number."
       ]
     ]
   },
   "end": {
     "title": [
-      "Start with an X-ray.",
-      "Your move."
+      "Find your biggest win.",
+      "X-ray from $990."
     ]
   }
 }

@@ -1,29 +1,18 @@
 {
   "meta": {
-    "title": "Book an X-ray of your business processes · Mateos",
+    "title": "Book an X-ray · Mateos",
     "crumb": "Start with an X-ray",
-    "description": "Book an X-ray: we connect to your systems and MateOS shows where the biggest impact is. From $990."
+    "description": "We connect to your systems and MateOS shows where the biggest impact is. From $990."
   },
-  "eyebrow": "Contact",
   "h1": "Start with an X-ray.",
-  "lead": "We connect to your systems. MateOS shows your biggest wins. From $990.",
-  "cards": [
-    {
-      "h": "Email",
-      "p": "Partnerships, press, or a question before you book."
-    },
-    {
-      "h": "Hours",
-      "p": "Sunday to Friday, 9:00 to 18:00 Israel time."
-    },
-    {
-      "h": "Where",
-      "p": "Israel and New York."
-    }
-  ],
+  "lead": "We connect to your systems. MateOS ranks your biggest wins.",
+  "price": "From $990",
+  "reach": {
+    "hours": "Sun to Fri, 9:00 to 18:00 Israel time",
+    "where": "Israel and New York"
+  },
   "form": {
     "title": "Book the X-ray",
-    "lead": "Your work email and your company. We take it from there.",
     "sending": "Sending...",
     "retry": "Try again",
     "button": "Book the X-ray",
@@ -40,26 +29,11 @@
     },
     "error": "Something went wrong. Please try again, or write to hello@mateos.ai."
   },
-  "faq": {
-    "eyebrow": "Before you book",
-    "title": "What happens next.",
-    "items": [
-      {
-        "q": "What do you need from us for the X-ray?",
-        "a": "Read-only access to your systems."
-      },
-      {
-        "q": "Who needs to be involved?",
-        "a": "The owner, and the person who runs your systems."
-      },
-      {
-        "q": "What do we get?",
-        "a": "Your processes measured, and the biggest wins ranked by impact."
-      },
-      {
-        "q": "Can we stop after the X-ray?",
-        "a": "Yes. You keep the results either way."
-      }
-    ]
+  "next": {
+    "title": "Your biggest wins, ranked by impact.",
+    "sources": ["ERP", "Email", "Excel"],
+    "steps": ["Read-only access", "MateOS measures", "Ranked by impact"],
+    "alt": "Your systems connect to MateOS read-only. MateOS measures your processes and ranks the biggest wins by impact.",
+    "note": "Stop after the X-ray if you like. You keep the results."
   }
 }

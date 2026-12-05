@@ -1,43 +1,44 @@
 {
   "meta": {
-    "title": "Careers at Mateos · Founding engineer and AI Enabler roles",
+    "title": "Careers at Mateos · Founding engineer, AI Enabler",
     "crumb": "Careers",
-    "description": "Founding engineer and AI Enabler roles at Mateos. Build the machine that runs owner-led companies."
+    "description": "Two open roles at Mateos: Founding engineer and AI Enabler. Apply by email."
   },
   "head": {
     "eyebrow": "Careers",
     "h1": "Build the machine.",
-    "lead": "Four people today. Every hire works in client rooms in month one."
+    "lead": "Four people today. Two seats open.",
+    "team": "Four team members and two open seats."
   },
-  "open": {
-    "eyebrow": "Open roles",
-    "title": "Two roles open now.",
-    "lead": "Both hands-on, on site, inside the client’s systems.",
-    "roles": [
-      {
-        "title": "Founding engineer",
-        "where": "Israel, hybrid",
-        "body": [
-          "Lead R&D with the CTO: connectors, rules engine, exception desk, monitoring.",
-          "Senior. You can explain your systems to a plant manager."
-        ],
-        "apply": "Apply: write to hello@mateos.ai with the subject line Founding engineer."
-      },
-      {
-        "title": "AI Enabler",
-        "where": "Israel, on site with clients",
-        "body": [
-          "Not a developer role. You run the X-ray, then own the number through the pilot.",
-          "You’ve run operations or a department in a mid-size company."
-        ],
-        "apply": "Apply: write to hello@mateos.ai with the subject line AI Enabler."
-      }
-    ],
-    "note": "No recruiters. Written replies within one working week."
+  "apply": {
+    "tag": "Apply",
+    "to": "To",
+    "subject": "Subject"
   },
+  "roles": [
+    {
+      "title": "Founding engineer",
+      "where": "Israel, hybrid",
+      "line": "Senior. Lead R&amp;D with our CTO.",
+      "parts": ["Connectors", "Rules engine", "Exception desk", "Monitoring"],
+      "figure": "What you build: connectors, rules engine, exception desk and monitoring, linked in one line.",
+      "subject": "Founding engineer",
+      "apply": "Apply: write to hello@mateos.ai with the subject line Founding engineer."
+    },
+    {
+      "title": "AI Enabler",
+      "where": "Israel, on site with clients",
+      "line": "You’ve run operations. Here you own the number.",
+      "xray": "X-ray",
+      "pilot": "Pilot",
+      "figure": "What you do: the X-ray ranks where the impact is, then the pilot line climbs to its target number.",
+      "subject": "AI Enabler",
+      "apply": "Apply: write to hello@mateos.ai with the subject line AI Enabler."
+    }
+  ],
+  "note": ["No recruiters.", "A written reply within one working week."],
   "cta": {
-    "eyebrow": "Your move",
-    "title": "Start with an X-ray. Your move.",
-    "lead": "We connect. MateOS shows your biggest wins. From $990."
+    "title": "Start with an X-ray.",
+    "lead": "We connect. MateOS ranks your biggest wins. From $990."
   }
 }

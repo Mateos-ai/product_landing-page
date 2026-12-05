@@ -1,16 +1,15 @@
 ---
-// About (/about/ and /he/about/). Copy: src/i18n/<locale>/about.json. Previews: M22 (hero, team) and M23 (100 businesses).
+// About (/about/ and /he/about/). Copy: src/i18n/<locale>/about.json. One idea per screen (page-flip, Dec 2026):
+// hero with M22 (team orbit around the living mark), the Israel-first statement, the 39-of-100 dot field, the team,
+// the advisors on one drawn line, four beliefs that light up one at a time, the open seat, and the closing band.
 import Layout from '../layouts/Layout.astro';
 import Sprite from '../components/v7/Sprite.astro';
 import M22 from '../components/v7/M22.astro';
-import M23 from '../components/v7/M23.astro';
 import Arrow from '../components/site/Arrow.astro';
 import CtaMark from '../components/home/CtaMark.astro';
 import { pageCtx } from '../i18n/page';
-import { LOCALE_META } from '../i18n';
 
-const { locale, t, u, asset } = pageCtx(Astro, 'about');
-const dir = LOCALE_META[locale].dir;
+const { t, u, asset } = pageCtx(Astro, 'about');
 type Person = { name: string; role: string; bio: string };
 type Advisor = { name: string; role: string; on: string };
 type Belief = { t: string; p: string };
@@ -20,15 +19,17 @@ const people = t.raw<Person[]>('team.people');
 const advisors = t.raw<Advisor[]>('advisors.people');
 const beliefs = t.raw<Belief[]>('believe.items');
 const startTitle = t.raw<string[]>('start.title');
-const BELIEF_TONE = ['you', 'mate', 'ok', 'you'];
 
-// Photos and ring tones (About spec A3): amber for Yair, indigo for David, teal for Shayna and Matan.
+// Israel CBS, March 2026: 39 of 100 businesses use AI (the figure the M23 preview showed).
+const AI_USE = 39;
+// Photos and ring tones: amber for Yair, indigo for David, teal for Shayna and Matan.
 const TEAM = [
   { slug: 'yair', tone: 'you' }, { slug: 'david', tone: 'mate' },
   { slug: 'shayna', tone: 'ok' }, { slug: 'matan', tone: 'ok' },
 ];
-// Advisor photos and the icon of the machine part each one works on (About spec A4).
+// Advisor photos and the icon of the machine part each one works on.
 const ADVISORS = [{ slug: 'schrage', icon: 'i-flow' }, { slug: 'mantel', icon: 'i-goal' }, { slug: 'eisikovits', icon: 'i-shield' }];
+const BELIEF_TONE = ['you', 'mate', 'ok', 'you'];
 const RING = '<svg class="v7-about-ring" viewBox="0 0 116 116" focusable="false"><circle class="v7-about-track" cx="58" cy="58" r="57"/>'
   + '<circle class="v7-about-halo" cx="58" cy="58" r="57"/><path pathLength="1" d="M58 1a57 57 0 1 1 0 114a57 57 0 1 1 0-114"/></svg>'
   + '<span class="v7-about-orb"><i></i></span>';
@@ -36,13 +37,14 @@ const img = (slug: string, px: number) =>
   `<img src="${asset(`assets/team/${slug}.jpg`)}" alt="" width="${px}" height="${px}" loading="lazy" decoding="async">`;
 const photo = (slug: string, px: number, ring = true) =>
   `<span class="v7-about-ph" aria-hidden="true"><span class="v7-about-face">${img(slug, px)}</span>${ring ? RING : ''}</span>`;
-const seats = TEAM.map((m) => `<span class="v7-about-seat" data-tone="${m.tone}">${img(m.slug, 40)}</span>`).join('');
+const seats = TEAM.map((m) => `<span class="v7-about-seat" data-tone="${m.tone}">${img(m.slug, 72)}</span>`).join('');
 const OPEN_SEAT = '<span class="v7-about-seat is-open"><svg class="v7-ic" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>';
+const dots = Array.from({ length: 100 }, (_, i) => (i < AI_USE ? `<i class="is-ai" style="--i:${i}"></i>` : '<i></i>')).join('');
 ---
 <Layout title={t('meta.title')} description={t('meta.description')} crumb={t('meta.crumb')} pageType="AboutPage">
 <Sprite />
 
-<section class="v7-band-dark v7-hero v7-home-hero v7-about-hero" id="top" aria-labelledby="hero-h1" data-mark-host>
+<section class="v7-band-dark v7-hero v7-home-hero v7-about-hero v7-flip" id="top" aria-labelledby="hero-h1" data-mark-host>
   <div class="v7-wrap-wide v7-hero-grid">
     <div class="v7-hero-copy">
       <span class="eyebrow" data-v7-reveal set:html={t('hero.eyebrow')} />
@@ -54,85 +56,90 @@ const OPEN_SEAT = '<span class="v7-about-seat is-open"><svg class="v7-ic" viewBo
   </div>
 </section>
 
-<section class="v7-sec v7-about-mission" id="mission" aria-labelledby="mission-h">
-  <div class="v7-wrap">
+<section class="v7-sec v7-flip ab-mission" id="mission" aria-labelledby="mission-h">
+  <div class="v7-wrap ab-center">
     <span class="eyebrow" data-v7-reveal set:html={t('mission.eyebrow')} />
-    <h2 class="v7-h2 v7-about-mission-h" id="mission-h" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={missionTitle[0]} /></span> <span class="v7-line"><span set:html={missionTitle[1]} /></span></h2>
-    <div class="v7-about-split">
-      <div class="v7-about-copy" data-v7-stagger="100">
-        <p class="v7-lead" data-v7-reveal set:html={t('mission.lead')} />
-        <p class="v7-about-goal" data-v7-reveal set:html={t('mission.goal')} />
-        <p class="v7-micro v7-about-built" data-v7-reveal set:html={t('mission.built')} />
-      </div>
-<M23 indent={6} />
-    </div>
+    <h2 class="v7-flip-statement" id="mission-h" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={missionTitle[0]} /></span> <span class="v7-line ab-ink"><span set:html={missionTitle[1]} /></span></h2>
   </div>
 </section>
 
-<section class="v7-sec v7-sec--subtle v7-about-team" id="team" aria-labelledby="team-h">
+<section class="v7-sec v7-flip ab-gap-sec" id="gap">
   <div class="v7-wrap">
-    <span class="eyebrow" data-v7-reveal set:html={t('team.eyebrow')} />
-    <h2 class="v7-h2" id="team-h" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={t('team.title')} /></span></h2>
-    <div class="v7-about-people" data-v7-stagger="90">
+    <figure class="ab-gap" data-ab-gap>
+      <div class="ab-gap-grid" role="img" aria-label={t('mission.caption')} set:html={dots} />
+      <figcaption class="ab-gap-copy">
+        <p class="ab-gap-stat"><span class="ab-gap-n v7-num" data-count={AI_USE}>{AI_USE}</span> <span class="ab-gap-l" set:html={t('mission.lead')} /></p>
+        <p class="ab-gap-goal" set:html={t('mission.goal')} />
+        <p class="ab-gap-src" set:html={t('mission.source')} />
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="v7-sec v7-sec--subtle v7-flip ab-team" id="team" aria-labelledby="team-h">
+  <div class="v7-wrap">
+    <h2 class="v7-h2 ab-h" id="team-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('team.title')} /></span></h2>
+    <div class="v7-about-people ab-people" data-v7-stagger="110">
       {people.map((p, i) => (
-      <article class="v7-about-member" data-tone={TEAM[i].tone} data-v7-reveal>
-        <Fragment set:html={photo(TEAM[i].slug, 104)} />
-        <h3 class="v7-about-name" set:html={p.name} />
-        <p class="v7-about-role" set:html={p.role} />
-        <p class="v7-about-bio" set:html={p.bio} />
+      <article class="ab-person" data-tone={TEAM[i].tone} data-v7-reveal>
+        <Fragment set:html={photo(TEAM[i].slug, 136)} />
+        <h3 class="ab-name" set:html={p.name} />
+        <p class="ab-role" set:html={p.role} />
+        <p class="ab-bio" set:html={p.bio} />
       </article>
       ))}
     </div>
   </div>
 </section>
 
-<section class="v7-sec v7-about-advisors" id="advisors" aria-labelledby="advisors-h">
+<section class="v7-sec v7-flip ab-adv-sec" id="advisors" aria-labelledby="advisors-h">
   <div class="v7-wrap">
-    <span class="eyebrow" data-v7-reveal set:html={t('advisors.eyebrow')} />
-    <h2 class="v7-h2" id="advisors-h" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={t('advisors.title')} /></span></h2>
-    <p class="v7-lead v7-about-sublead" data-v7-reveal data-v7-delay="160" set:html={t('advisors.lead')} />
-    <div class="v7-about-advs" data-v7-stagger="90">
+    <h2 class="v7-h2 ab-h" id="advisors-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('advisors.title')} /></span></h2>
+    <div class="ab-advs" data-v7-reveal="fade" data-v7-delay="120">
+      <span class="ab-advs-line" aria-hidden="true"></span>
       {advisors.map((a, i) => (
-      <article class="v7-about-adv" data-v7-reveal>
-        <Fragment set:html={photo(ADVISORS[i].slug, 88, false)} />
-        <h3 class="v7-about-name" set:html={a.name} />
-        <p class="v7-about-role" set:html={a.role} />
-        {/* the chip takes the place of "On the machine:" on screen; assistive tech reads the full line */}
-        <p class="v7-about-on"><span class="sr-only" set:html={t('advisors.onSr') + ' '} /><span class="v7-about-part" aria-hidden="true"><svg class="v7-ic" focusable="false"><use href={`#${ADVISORS[i].icon}`}/></svg><Fragment set:html={t('advisors.onChip')} /></span> <Fragment set:html={a.on} /></p>
+      <article class="ab-adv" style={`--i:${i}`}>
+        <Fragment set:html={photo(ADVISORS[i].slug, 120, false)} />
+        <h3 class="ab-name" set:html={a.name} />
+        <p class="ab-adv-role" set:html={a.role} />
+        <p class="ab-on"><span class="sr-only" set:html={t('advisors.onSr') + ' '} /><span class="v7-about-part"><svg class="v7-ic" aria-hidden="true" focusable="false"><use href={`#${ADVISORS[i].icon}`}/></svg><Fragment set:html={a.on} /></span></p>
       </article>
       ))}
     </div>
   </div>
 </section>
 
-<section class="v7-sec v7-sec--subtle v7-about-believe" id="believe" aria-labelledby="believe-h">
-  <div class="v7-wrap">
-    <h2 class="v7-h2" id="believe-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('believe.title')} /></span></h2>
-    <ol class="ab-beliefs" data-v7-stagger="90">
+<section class="v7-sec v7-sec--subtle v7-flip-tall ab-bel" id="believe" aria-labelledby="believe-h" data-ab-bel>
+  <div class="v7-wrap ab-bel-grid">
+    <div class="ab-bel-head">
+      <h2 class="v7-h2" id="believe-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('believe.title')} /></span></h2>
+      <span class="ab-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <ol class="ab-bel-list">
       {beliefs.map((bl, i) => (<Fragment>
-      <li class="ab-belief" data-tone={BELIEF_TONE[i]} data-v7-reveal>
-        <span class="ab-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-        <h3 class="ab-t" set:html={bl.t} />
-        <p class="ab-p" set:html={bl.p} />
+      <li class="ab-b" data-tone={BELIEF_TONE[i]} data-step={i + 1}>
+        <span class="ab-g-slot" aria-hidden="true">
+          {i === 0 && <span class="ab-g ab-g-goal"><svg class="v7-ic" focusable="false"><use href="#i-goal"/></svg><b set:html={t('believe.goal')} /></span>}
+          {i === 1 && <span class="ab-g ab-g-ok"><svg viewBox="0 0 24 24" focusable="false"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg><Fragment set:html={t('believe.approved')} /></span>}
+          {i === 2 && <span class="ab-g-pair"><span class="ab-g ab-g-est" set:html={t('believe.estimate')} /><span class="ab-g-arrow"><i></i></span><span class="ab-g ab-g-meas"><b></b><span set:html={t('believe.measured')} /></span></span>}
+          {i === 3 && <span class="ab-g-bars"><i data-tone="ok"></i><i data-tone="you"></i></span>}
+        </span>
+        <h3 class="ab-bt" set:html={bl.t} />
+        <p class="ab-bp" set:html={bl.p} />
       </li>{'\n'}</Fragment>))}
     </ol>
   </div>
 </section>
 
-<section class="v7-sec v7-about-join" id="join" aria-labelledby="join-h">
-  <div class="v7-wrap">
-    <div class="v7-about-joinrow" data-v7-reveal>
-      <span class="v7-about-seats" aria-hidden="true"><Fragment set:html={seats + OPEN_SEAT} /></span>
-      <div class="v7-about-joincopy">
-        <span class="eyebrow" set:html={t('join.eyebrow')} />
-        <h2 class="v7-about-join-h" id="join-h" set:html={t('join.title')} />
-      </div>
-      <a class="v7-link-arrow" href={u('/careers/')}><Fragment set:html={t('join.link')} /><Arrow /></a>
-    </div>
+<section class="v7-sec v7-flip ab-join" id="join" aria-labelledby="join-h">
+  <div class="v7-wrap ab-center">
+    <span class="ab-seats" data-v7-reveal="fade" aria-hidden="true"><Fragment set:html={seats + OPEN_SEAT} /></span>
+    <h2 class="v7-h2" id="join-h" data-v7-reveal="mask" data-v7-delay="120"><span class="v7-line"><span set:html={t('join.title')} /></span></h2>
+    <a class="v7-link-arrow" href={u('/careers/')} data-v7-reveal data-v7-delay="240"><Fragment set:html={t('join.link')} /><Arrow /></a>
   </div>
 </section>
 
-<section class="v7-sec v7-band-dark v7-cta v7-pp-cta v7-about-cta cta-x" id="start" aria-labelledby="start-h" data-mark-host>
+<section class="v7-sec v7-band-dark v7-cta v7-pp-cta v7-about-cta cta-x v7-flip" id="start" aria-labelledby="start-h" data-mark-host>
   <div class="v7-wrap cta-x-grid">
     <div class="v7-pp-ctacopy" data-v7-stagger="80">
       <h2 id="start-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={startTitle[0]} /></span> <span class="v7-line"><span set:html={startTitle[1]} /></span></h2>
@@ -142,6 +149,37 @@ const OPEN_SEAT = '<span class="v7-about-seat is-open"><svg class="v7-ic" viewBo
     <CtaMark />
   </div>
 </section>
+<script is:inline>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 39 of 100: the dots fill one by one and the number counts up with them, once, when the field is half on screen.
+  const gap = document.querySelector('[data-ab-gap]');
+  if (gap && !still && 'IntersectionObserver' in window) {
+    const n = gap.querySelector('.ab-gap-n'); const end = +n.dataset.count;
+    gap.classList.add('is-armed'); n.textContent = '0';
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return; io.disconnect(); gap.classList.add('is-go');
+      const t0 = performance.now() + 200; const dur = end * 22 + 500;
+      const tick = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / dur)); n.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 2))));
+        if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }), { threshold: .5 });
+    io.observe(gap);
+  }
+  // Beliefs: the one in the middle of the screen is lit (the others dim on desktop); each picture plays the first time.
+  const bel = document.querySelector('[data-ab-bel]');
+  if (bel && 'IntersectionObserver' in window) {
+    if (!still) bel.classList.add('is-armed');
+    const items = [...bel.querySelectorAll('.ab-b')];
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      items.forEach((li) => li.classList.toggle('is-on', li === e.target));
+      e.target.classList.add('is-seen'); bel.dataset.step = e.target.dataset.step;
+    }), { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach((li) => io.observe(li));
+  }
+})();
+</script>
 </Layout>
 
 <script>
@@ -155,16 +193,137 @@ if (hub && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 <style is:global>
 .m-team-hub>canvas{position:absolute;left:50%;top:50%;width:calc(var(--mark) * 1.3);height:calc(var(--mark) * 1.3);translate:-50% -50%;pointer-events:none}
 .m-team-hub.is-gl>.v7-mark{opacity:0}
-/* What we believe: four open columns, an index and one big line each, no mini UIs (Dec 2026 living-mark pass). */
-.ab-beliefs{list-style:none;display:grid;margin:48px 0 0;padding:0;border-top:1px solid var(--border)}
-.ab-belief{--ab:var(--v7-you-display);display:grid;align-content:start;gap:12px;padding:28px 0 32px;border-bottom:1px solid var(--border)}
-.ab-belief[data-tone=mate]{--ab:var(--indigo-500)}
-.ab-belief[data-tone=ok]{--ab:var(--teal-600)}
-[data-theme=dark] .ab-belief[data-tone=mate]{--ab:var(--indigo-300)}
-[data-theme=dark] .ab-belief[data-tone=ok]{--ab:var(--teal-400)}
-.ab-n{font:500 12px/1 var(--font-mono);letter-spacing:.08em;color:var(--ab)}
-.ab-t{margin:4px 0 0;font-family:var(--font-display);font-size:clamp(1.75rem,1.4rem + 1.4vw,2.375rem);font-weight:700;line-height:1.05;letter-spacing:-.03em;color:var(--ab);text-wrap:balance}
-.ab-p{margin:0;font-size:1rem;line-height:1.5;color:var(--text-secondary);max-width:34ch}
-@media (min-width:640px){.ab-beliefs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
-@media (min-width:1100px){.ab-beliefs{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}.ab-belief{border-bottom:0}}
+
+/* ---------- About, page-flip (Dec 2026): one idea per screen; the ab-* hooks exist only on this page ---------- */
+.ab-center{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ab-mission .eyebrow{margin-bottom:28px}
+.ab-mission .v7-flip-statement{max-width:1040px}
+.ab-ink{color:var(--v7-you-display)}
+.ab-h{text-align:center;text-wrap:balance;margin-inline:auto;max-width:22ch}
+html[lang=he] :is(.v7-flip-statement,.ab-name,.ab-bt,.ab-gap-n){letter-spacing:0}
+
+/* 39 of 100: a quiet 10x10 field, 39 teal dots, a big number beside it */
+.ab-gap{display:grid;gap:48px;align-items:center;justify-items:center;margin:0}
+.ab-gap-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(8px,1.2vw,14px);width:min(100%,400px)}
+.ab-gap-grid>i{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--border-strong)}
+.ab-gap-grid>i.is-ai{background:var(--teal-500);box-shadow:none;transition:background-color 240ms var(--ease-out) calc(200ms + var(--i) * 22ms),scale 420ms var(--ease-out) calc(200ms + var(--i) * 22ms)}
+.ab-gap.is-armed:not(.is-go) .ab-gap-grid>i.is-ai{background:transparent;box-shadow:inset 0 0 0 1.5px var(--border-strong);scale:.7}
+.ab-gap-copy{display:grid;gap:18px;text-align:center}
+.ab-gap-stat{margin:0;display:grid;gap:6px;justify-items:center}
+.ab-gap-n{font:700 clamp(5.5rem,4rem + 7vw,10rem)/.9 var(--font-display);letter-spacing:-.05em;color:var(--teal-600);font-variant-numeric:tabular-nums}
+[data-theme=dark] .ab-gap-n{color:var(--teal-400)}
+.ab-gap-l{font:600 clamp(1.25rem,1.1rem + .6vw,1.625rem)/1.25 var(--font-display);color:var(--text-primary);text-wrap:balance}
+.ab-gap-goal{margin:8px 0 0;font:600 clamp(1.25rem,1.1rem + .6vw,1.625rem)/1.25 var(--font-display);color:var(--v7-you-display)}
+.ab-gap-src{margin:4px 0 0;font:500 12px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.ab-gap-copy>*{transition:opacity 500ms var(--ease-out) 900ms,translate 500ms var(--ease-out) 900ms}
+.ab-gap.is-armed:not(.is-go) .ab-gap-copy>:is(.ab-gap-goal,.ab-gap-src){opacity:0;translate:0 10px}
+@media (min-width:900px){
+  .ab-gap{grid-template-columns:auto minmax(0,1fr);column-gap:clamp(64px,8vw,128px);justify-content:center}
+  .ab-gap-grid{width:clamp(320px,32vw,420px)}
+  .ab-gap-copy,.ab-gap-stat{text-align:start;justify-items:start}
+}
+
+/* Team: four faces in a row, three short lines each, no cards */
+.ab-people.v7-about-people{gap:48px 32px;margin-top:64px}
+.ab-person{--tone:var(--amber-500);display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.ab-person[data-tone=mate]{--tone:var(--indigo-500)}
+.ab-person[data-tone=ok]{--tone:var(--teal-500)}
+[data-theme=dark] .ab-person[data-tone=mate]{--tone:var(--indigo-400)}
+.ab-person .v7-about-ph{--ph:148px}
+.ab-person .v7-about-orb>i{box-shadow:0 0 0 2.5px var(--surface-subtle)}
+.ab-name{margin:22px 0 0;font:650 1.25rem/1.25 var(--font-display);letter-spacing:-.015em;color:var(--text-primary)}
+.ab-role{margin:6px 0 0;font:500 12px/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--v7-you-ink)}
+html[lang=he] .ab-role{font:600 13.5px/1.5 var(--font-body);letter-spacing:0}
+.ab-bio{margin:12px 0 0;max-width:26ch;line-height:1.5;color:var(--text-secondary);text-wrap:balance}
+@media (min-width:1024px){.ab-people.v7-about-people{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:639.98px){.ab-people.v7-about-people{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}.ab-person .v7-about-ph{--ph:112px}.ab-bio{font-size:.9375rem}}
+
+/* Advisors: three faces on one line that draws across them */
+.ab-advs{--g:40px;position:relative;display:grid;gap:48px var(--g);margin-top:64px}
+.ab-adv{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.ab-adv .v7-about-ph{--ph:120px;--inset:0;z-index:1}
+.ab-adv .v7-about-ph::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--border-strong);background:var(--surface);z-index:-1}
+.ab-adv-role{margin:8px 0 0;max-width:30ch;font-size:.9375rem;line-height:1.5;color:var(--text-secondary);text-wrap:balance}
+.ab-on{margin:18px 0 0}
+.ab-advs-line{display:none}
+@media (min-width:900px){
+  .ab-advs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ab-advs-line{display:block;position:absolute;top:60px;height:1.5px;inset-inline:calc((100% - 2 * var(--g)) / 6);background:var(--border-strong);transform-origin:0 50%;
+    transition:scale 1100ms var(--ease-out) 300ms}
+  [dir=rtl] .ab-advs-line{transform-origin:100% 50%}
+  .v7-motion .ab-advs:not(.is-in) .ab-advs-line{scale:0 1}
+}
+.ab-adv>*{transition:opacity 500ms var(--ease-out) calc(200ms + var(--i) * 220ms),translate 500ms var(--ease-out) calc(200ms + var(--i) * 220ms)}
+.v7-motion .ab-advs:not(.is-in) .ab-adv>*{opacity:0;translate:0 12px}
+
+/* Beliefs: the heading stays put, the four lines scroll past it, the one in the middle is lit */
+.ab-bel-grid{display:grid;gap:40px}
+.ab-ticks{display:none}
+.ab-bel-list{list-style:none;margin:0;padding:0;display:grid}
+.ab-b{--ab:var(--v7-you-display);display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-block:40px;border-top:1px solid var(--border)}
+.ab-b[data-tone=mate]{--ab:var(--indigo-500)}
+.ab-b[data-tone=ok]{--ab:var(--teal-600)}
+[data-theme=dark] .ab-b[data-tone=mate]{--ab:var(--indigo-300)}
+[data-theme=dark] .ab-b[data-tone=ok]{--ab:var(--teal-400)}
+.ab-bt{margin:6px 0 0;font:700 clamp(2rem,1.4rem + 2.6vw,3.75rem)/1.02 var(--font-display);letter-spacing:-.035em;color:var(--ab);text-wrap:balance}
+.ab-bp{margin:0;font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);line-height:1.45;color:var(--text-secondary);max-width:34ch}
+@media (min-width:1024px){
+  .ab-bel-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:64px;align-items:start}
+  .ab-bel-head{position:sticky;top:calc(50svh - 40px);display:grid;gap:28px}
+  .ab-ticks{display:flex;gap:8px}
+  .ab-ticks>i{width:28px;height:3px;border-radius:2px;background:var(--border-strong);transition:background-color 300ms var(--ease-out),width 300ms var(--ease-out)}
+  .ab-bel[data-step="1"] .ab-ticks>i:nth-child(1),.ab-bel[data-step="2"] .ab-ticks>i:nth-child(2),
+  .ab-bel[data-step="3"] .ab-ticks>i:nth-child(3),.ab-bel[data-step="4"] .ab-ticks>i:nth-child(4){width:48px;background:var(--text-primary)}
+  .ab-b{min-height:72svh;justify-content:center;padding-block:56px;border-top:0}
+  .ab-b:first-child{min-height:60svh}
+  .ab-bel.is-armed .ab-b{transition:opacity 500ms var(--ease-out)}
+  .ab-bel.is-armed .ab-b:not(.is-on){opacity:.16}
+}
+/* each belief is a stop of its own: the page settles with it beside the heading (flip.css snaps the page on desktop) */
+@media (min-width:1024px) and (min-height:640px){.ab-b{scroll-snap-align:center}}
+/* the small pictures: one pill or two bars each, played once when the line is first lit */
+.ab-g-slot{display:flex;align-items:center;min-height:56px}
+.ab-g{display:inline-flex;align-items:center;gap:8px;height:40px;padding-inline:14px 16px;border-radius:999px;font:650 15px/1 var(--font-body);white-space:nowrap}
+.ab-g-goal{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--amber-500);color:var(--v7-you-ink);font:700 18px/1 var(--font-display)}
+.ab-g-goal .v7-ic{width:18px;height:18px;color:var(--amber-500)}
+.ab-g-ok{background:var(--amber-500);color:var(--neutral-900)}
+.ab-g-ok svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ab-g-ok path{stroke-dasharray:1 2;stroke-dashoffset:0;transition:stroke-dashoffset 360ms var(--ease-out) 420ms}
+.ab-g-pair{display:flex;align-items:center;gap:10px}
+.ab-g-est{border:1.5px dashed var(--border-strong);color:var(--text-secondary)}
+.ab-g-meas{position:relative;border:1.5px dashed var(--border-strong);color:var(--neutral-900)}
+.ab-g-meas>b{position:absolute;inset:-1.5px;border-radius:inherit;background:var(--teal-500);transition:opacity 300ms var(--ease-out) 700ms,scale 420ms var(--ease-out) 700ms}
+.ab-g-meas>span{position:relative;transition:color 200ms ease 700ms}
+.ab-g-arrow{position:relative;width:40px;height:0;border-top:1.5px dashed var(--border-strong)}
+.ab-g-arrow>i{position:absolute;top:-4.5px;inset-inline-start:0;width:8px;height:8px;border-radius:50%;background:var(--teal-500);opacity:0}
+.ab-g-bars{display:flex;align-items:flex-end;gap:12px;height:56px;padding-inline:10px;border-bottom:1.5px solid var(--border-strong)}
+.ab-g-bars>i{width:16px;height:100%;border-radius:5px 5px 0 0;background:var(--teal-500);transform-origin:50% 100%;transition:scale 1000ms var(--ease-out) 200ms}
+.ab-g-bars>i[data-tone=you]{height:64%;background:var(--amber-500)}
+.ab-bel.is-armed .ab-b:not(.is-seen) :is(.ab-g-goal,.ab-g-ok){opacity:0;scale:.7}
+.ab-bel.is-armed :is(.ab-g-goal,.ab-g-ok){transition:opacity 260ms var(--ease-out) 150ms,scale 520ms var(--ease-pop,var(--ease-out)) 150ms}
+.ab-bel.is-armed .ab-b:not(.is-seen) .ab-g-ok path{stroke-dashoffset:1.01}
+.ab-bel.is-armed .ab-b:not(.is-seen) .ab-g-meas>b{opacity:0;scale:.9}
+.ab-bel.is-armed .ab-b:not(.is-seen) .ab-g-meas>span{color:var(--text-secondary)}
+.ab-bel.is-armed .ab-b:not(.is-seen) .ab-g-bars>i{scale:1 .2}
+.ab-bel.is-armed .ab-b.is-seen .ab-g-arrow>i{animation:ab-travel 600ms var(--ease-out) 150ms both}
+[dir=rtl] .ab-bel.is-armed .ab-b.is-seen .ab-g-arrow>i{animation-name:ab-travel-rtl}
+@keyframes ab-travel{0%{opacity:0;translate:0 0}25%{opacity:1}80%{opacity:1}100%{opacity:0;translate:32px 0}}
+@keyframes ab-travel-rtl{0%{opacity:0;translate:0 0}25%{opacity:1}80%{opacity:1}100%{opacity:0;translate:-32px 0}}
+
+/* Join: the four seats and an open one */
+.ab-seats{display:flex;justify-content:center;margin-bottom:40px;padding-inline-start:14px}
+.ab-seats .v7-about-seat{width:72px;height:72px;margin-inline-start:-14px;box-shadow:0 0 0 3px var(--surface)}
+.ab-seats .v7-about-seat.is-open{margin-inline-start:-6px;border-width:2px;box-shadow:0 0 0 3px var(--surface)}
+.ab-seats .v7-about-seat.is-open .v7-ic{width:24px;height:24px}
+.ab-seats .v7-about-seat{transition:opacity 260ms var(--ease-out) calc(200ms + var(--i,0) * 90ms),scale 480ms var(--ease-out) calc(200ms + var(--i,0) * 90ms)}
+.ab-seats .v7-about-seat.is-open{transition-delay:720ms}
+.v7-motion .ab-seats:not(.is-in) .v7-about-seat{opacity:0;scale:.6}
+.ab-join .v7-h2{max-width:18ch;text-wrap:balance}
+.ab-join .v7-link-arrow{margin-top:28px;font-size:1.125rem}
+@media (max-width:639.98px){.ab-seats .v7-about-seat{width:56px;height:56px;margin-inline-start:-12px}}
+
+#start.v7-about-cta{overflow:clip}
+@media (prefers-reduced-motion:reduce){
+  .ab-gap-grid>i.is-ai,.ab-gap-copy>*,.ab-advs-line,.ab-adv>*,.ab-seats .v7-about-seat,.ab-b,.ab-g-bars>i{transition:none}
+}
 </style>

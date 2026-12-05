@@ -1,21 +1,21 @@
 ---
 // Home page (/ and /he/): the one long page that replaced Home, MateOS and The Process (Oct 2026).
+// Page-flip layout (Dec 2026): one idea per screen (.v7-flip), short bottom-line titles, and small visuals that play
+// only when they come into view ([data-hm-play] gets .is-go; see the script at the end). Without motion they show their end state.
 // Copy: src/i18n/<locale>/home.json (case-study cards from industries.json).
-// Previews: goal field (hero, goal-field.js), compact HowFrag fragments (how it works), M7, hc case-study cards (big result number).
+// Visuals: goal field (hero, goal-field.js), HowFrag (how it works), approval gate (control), hc case-study cards, stops track.
 import Layout from '../layouts/Layout.astro';
 import Sprite from '../components/v7/Sprite.astro';
 import HowFrag from '../components/home/HowFrag.astro';
 import GoalHero from '../components/home/GoalHero.astro';
 import CtaMark from '../components/home/CtaMark.astro';
-import M7 from '../components/v7/M7.astro';
 import Arrow from '../components/site/Arrow.astro';
 import Check from '../components/site/Check.astro';
 import { pageCtx } from '../i18n/page';
-const icon = (id: string) => `<svg class="v7-ic" aria-hidden="true" focusable="false"><use href="#i-${id}"/></svg>`;
 
 const { t, u } = pageCtx(Astro, 'home');
 type Step = { label: string; sents?: string[]; h3?: string; p?: string };
-type Stop = { name: string; tag: string; line: string; weeksLabel?: string; weeks?: string[] };
+type Stop = { name: string; tag: string; line: string };
 type Card = { slug: string; tone: string; icon: string; name: string; pain: string; goal: string; hl: string; pillTone: string; pill: string; avatar: string; who: string; sr: string };
 const h1 = t.raw<string[]>('hero.h1');
 const goal = t.raw<Record<string, string>>('hero.goal');
@@ -23,14 +23,15 @@ const steps = [t.raw<Step>('how.xray'), ...t.raw<Step[]>('how.steps')];
 const HOW = [{ tone: 'you' }, { tone: 'you' }, { tone: 'mate' }, { tone: 'ok' }, { tone: 'you' }];
 const frags = t.raw<any>('how.frags');
 const title2 = t.raw<string[]>('how.title2');
-const people = t.raw<string[]>('control.peopleChecks');
-const platform = t.raw<string[]>('control.platformChecks');
+const flow = t.raw<string[]>('control.flow');
+const checks = t.raw<string[]>('control.checks');
 const cards = t.raw<Card[]>('industries:cards');
 const startTitle = t.raw<string[]>('start.title');
 const stops = t.raw<Stop[]>('start.stops');
 const STOP_TONE = ['you', 'mate', 'ok'];
 const qs = t.raw<[string, string][]>('faq.qs');
 const endTitle = t.raw<string[]>('end.title');
+const tick = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg>';
 // FAQ copy may carry inline HTML (&nbsp;, <bdi>); structured data wants plain text.
 const plain = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) };
@@ -48,7 +49,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
   </div>
 </section>
 
-<section class="v7-sec v7-sec--subtle v7-home-how" id="how-it-works" aria-labelledby="how-h">
+<section class="v7-sec v7-sec--subtle v7-home-how v7-flip-tall" id="how-it-works" aria-labelledby="how-h">
   <div class="v7-wrap-wide v7-how" data-v7-steps>
     <div class="v7-how-head">
       <span class="eyebrow" data-v7-reveal set:html={t('how.eyebrow')} />
@@ -66,48 +67,45 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
     </Fragment>))}
     <span class="v7-how-rail" aria-hidden="true"><i></i></span>
   </div>
-  <div class="v7-wrap v7-home-kicker v7-flip">
-    <h2 id="how2-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={title2[0]} /></span> <span class="v7-line"><span set:html={title2[1]} /></span></h2>
+</section>
+
+<section class="v7-sec v7-flip hm-say" id="mate" aria-labelledby="how2-h">
+  <div class="v7-wrap">
+    <h2 id="how2-h" class="v7-flip-statement" data-v7-reveal="mask"><span class="v7-line"><span class="hm-say-dim" set:html={title2[0]} /></span> <span class="v7-line"><span set:html={title2[1]} /></span></h2>
   </div>
 </section>
 
-<section class="v7-sec v7-flip" id="control" aria-labelledby="control-h">
-  <div class="v7-wrap v7-home-split">
-    <div class="v7-home-copy" data-v7-stagger="80">
-      <h2 class="v7-h2" id="control-h" data-v7-reveal set:html={t('control.title')} />
-      {t.has('control.lead') && <p class="v7-lead" data-v7-reveal set:html={t('control.lead')} />}
-      <div class="v7-home-trust">
-        <div>
-          <h3 class="v7-label" data-v7-reveal><i data-tone="you"></i><Fragment set:html={t('control.people')} /></h3>
-          <ul class="v7-check-list" data-v7-stagger="80">
-            {people.map((c) => (<Fragment><li data-v7-reveal><Check /><Fragment set:html={c} /></li>{'\n'}</Fragment>))}
-          </ul>
-        </div>
-        <div>
-          <h3 class="v7-label" data-v7-reveal><i data-tone="mate"></i><Fragment set:html={t('control.platform')} /></h3>
-          <ul class="v7-check-list" data-v7-stagger="80">
-            {platform.map((c) => (<Fragment><li data-v7-reveal><Check /><Fragment set:html={c} /></li>{'\n'}</Fragment>))}
-          </ul>
-        </div>
-      </div>
-      <a class="v7-link-arrow" href={u('/security-and-control/')} data-v7-reveal><Fragment set:html={t('control.link')} /><Arrow /></a>
+<section class="v7-sec v7-sec--subtle v7-flip hm-control" id="control" aria-labelledby="control-h">
+  <div class="v7-wrap hm-center">
+    <h2 class="v7-h2" id="control-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('control.title')} /></span></h2>
+    <div class="hm-gate" role="img" aria-label={t('control.alt')} data-hm-play>
+      <span class="hm-gate-seg" data-n="1" aria-hidden="true"><i></i></span>
+      <span class="hm-gate-seg" data-n="2" aria-hidden="true"><i></i></span>
+      {flow.map((f, i) => (
+      <span class="hm-gate-node" data-n={i + 1} aria-hidden="true">
+        <span class="hm-gate-dot">{i > 0 && <Fragment set:html={tick} />}</span>
+        <span class="hm-gate-lab" set:html={f} />
+      </span>))}
     </div>
-<M7 indent={4} />
+    <ul class="hm-checks" data-v7-stagger="90">
+      {checks.map((c) => (<Fragment><li data-v7-reveal><Check /><Fragment set:html={c} /></li>{'\n'}</Fragment>))}
+    </ul>
+    <a class="v7-link-arrow hm-more" href={u('/security-and-control/')} data-v7-reveal><Fragment set:html={t('control.link')} /><Arrow /></a>
   </div>
 </section>
 
 <section class="v7-sec v7-hub-sec v7-flip" id="case-studies" aria-labelledby="cases-h">
   <div class="v7-wrap">
-    <h2 class="v7-h2" id="cases-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('cases.title')} /></span></h2>
-    {t.has('cases.lead') && <p class="v7-lead v7-home-caselead" data-v7-reveal data-v7-delay="120" set:html={t('cases.lead')} />}
+    <h2 class="v7-h2 hm-wide-h" id="cases-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('cases.title')} /></span></h2>
     <div class="v7-hub-gridhead" data-v7-reveal="fade" data-v7-delay="160"><span class="v7-preview-tag" set:html={t('industries:sampleGoals')} /></div>
-    <div class="hc-grid" data-v7-stagger="100">
-      {cards.map((c) => (<Fragment>
-      <a class="hc" href={u(`/industries/${c.slug}/`)} data-tone={c.tone} data-v7-reveal>
+    <div class="hc-grid" data-v7-stagger="100" data-hm-play>
+      {cards.map((c, i) => (<Fragment>
+      <a class="hc" href={u(`/industries/${c.slug}/`)} data-tone={c.tone} data-v7-reveal style={`--i:${i};--v:${parseInt(c.hl, 10) / 100}`}>
         <span class="hc-ind"><i aria-hidden="true"></i><Fragment set:html={c.name} /></span>
         <h3 class="hc-pain" set:html={c.pain} />
-        <span class="hc-num" aria-hidden="true">{c.hl}</span>
-        <span class="hc-goal" aria-hidden="true" set:html={c.goal.replace(/[\s\u00a0]*·[\s\u00a0]*$/, '')} />
+        <span class="hc-num" aria-hidden="true" data-hm-count={parseInt(c.hl, 10)} data-hm-from="0" data-hm-delay={200 + i * 120}>{c.hl}</span>
+        <span class="hc-bar" aria-hidden="true"><i></i></span>
+        <span class="hc-goal" aria-hidden="true" set:html={c.goal.replace(/[\s ]*·[\s ]*$/, '')} />
         <span class="sr-only" set:html={c.sr} />
         <span class="hc-more"><Fragment set:html={t('industries:seeHow')} /><Arrow /></span>
       </a>{'\n'}</Fragment>
@@ -116,34 +114,24 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
   </div>
 </section>
 
-<section class="v7-sec v7-hww-sec v7-flip" id="start-steps" aria-labelledby="steps-h">
+<section class="v7-sec v7-sec--subtle v7-flip hm-start" id="start-steps" aria-labelledby="steps-h">
   <div class="v7-wrap">
-    <span class="eyebrow" data-v7-reveal set:html={t('start.eyebrow')} />
-    <h2 class="v7-h2 v7-hww-steps-h" id="steps-h" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={startTitle[0]} /></span> <span class="v7-line"><span set:html={startTitle[1]} /></span></h2>
-    <ol class="v7-hww-track">
+    <h2 class="v7-h2 hm-wide-h" id="steps-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={startTitle[0]} /></span> <span class="v7-line"><span class="hm-say-dim" set:html={startTitle[1]} /></span></h2>
+    <ol class="hm-stops" data-hm-play>
       {stops.map((s, i) => (
-      <li class="v7-hww-stop" data-tone={STOP_TONE[i]}>
-        <span class="v7-hww-dot" aria-hidden="true"></span>
-        <div class="v7-hww-card">
-          <div class="v7-hww-head"><h3 class="v7-hww-name" set:html={s.name} /><span class="v7-hww-tag" set:html={s.tag} /></div>
-          <p class="v7-hww-line" set:html={s.line} />
-          {i === 0 && <span class="v7-hww-art v7-hww-rank" aria-hidden="true"><i style="--w:1"></i><i style="--w:.72"></i><i style="--w:.48"></i></span>}
-          {i === 1 && s.weeks && (
-          <div class="v7-hww-art v7-hww-weeks" role="img" aria-label={s.weeksLabel}>
-            <span class="v7-hww-cells"><i data-tone="mate"></i><i data-tone="you"></i><i data-tone="you"></i><i data-tone="ok"></i></span>
-            <span class="v7-hww-wl" data-at="1" set:html={s.weeks[0]} /><span class="v7-hww-wl" data-at="2" set:html={s.weeks[1]} /><span class="v7-hww-wl" data-at="4" set:html={s.weeks[2]} />
-          </div>
-          )}
-          {i === 2 && <span class="v7-hww-art v7-hww-lanes" aria-hidden="true"><span><i data-tone="ok"></i><i data-tone="mate"></i><i></i></span><span><i data-tone="ok"></i><i data-tone="mate"></i><i></i></span></span>}
-        </div>
+      <li class="hm-stop" data-tone={STOP_TONE[i]} style={`--i:${i}`}>
+        <span class="hm-stop-dot" aria-hidden="true"></span>
+        <h3 class="hm-stop-name" set:html={s.name} />
+        <p class="hm-stop-tag" set:html={s.tag} />
+        <p class="hm-stop-line" set:html={s.line} />
       </li>
       ))}
     </ol>
-    <p class="v7-hww-fine v7-home-stepsfine" data-v7-reveal set:html={t('start.fine')} />
+    <p class="hm-fine" data-v7-reveal data-v7-delay="200" set:html={t('start.fine')} />
   </div>
 </section>
 
-<section class="v7-sec v7-sec--subtle v7-pp-sec v7-flip" id="faq" aria-labelledby="faq-h">
+<section class="v7-sec v7-pp-sec v7-flip" id="faq" aria-labelledby="faq-h">
   <div class="v7-wrap v7-pp-faq">
     <h2 id="faq-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('faq.title')} /></span></h2>
     <div class="v7-pp-qs" data-v7-stagger="80">
@@ -169,99 +157,193 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 </section>
 <script is:inline>
 (() => {
-  // KPI step: count today's number up to the target and grow the bar, each time the step is shown.
-  const fig = document.querySelector('.hx-2'); if (!fig) return;
-  const to = fig.querySelector('.hx-to'); const end = +to.dataset.count;
-  const start = parseInt(fig.querySelector('.hx-from').textContent, 10);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let raf = 0;
-  const go = () => {
-    if (fig.classList.contains('is-go')) return;
-    fig.classList.add('is-go'); if (still) return;
-    const t0 = performance.now() + 250; cancelAnimationFrame(raf);
-    const tick = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 1400)); const e = 1 - Math.pow(1 - k, 3);
-      to.textContent = Math.round(start + (end - start) * e) + '%'; if (k < 1) raf = requestAnimationFrame(tick); };
-    raf = requestAnimationFrame(tick);
+  // Visuals play once, when they come into view: [data-hm-play] gets .is-go and its [data-hm-count] numbers count up.
+  // In the pinned "How it works" stepper a step's visual plays each time the step becomes active, and resets when it leaves.
+  const motion = document.documentElement.classList.contains('v7-motion');
+  const raf = new WeakMap();
+  const end = (n) => n.dataset.hmCount + '%';
+  const count = (n) => {
+    if (!motion) return;
+    const a = +n.dataset.hmFrom || 0, b = +n.dataset.hmCount, t0 = performance.now() + (+n.dataset.hmDelay || 0);
+    n.textContent = a + '%';
+    const tick = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 1400)), e = 1 - Math.pow(1 - k, 3);
+      n.textContent = Math.round(a + (b - a) * e) + '%'; if (k < 1) raf.set(n, requestAnimationFrame(tick)); };
+    raf.set(n, requestAnimationFrame(tick));
   };
-  const reset = () => { fig.classList.remove('is-go'); cancelAnimationFrame(raf); to.textContent = end + '%'; };
-  const host = fig.closest('.v7-how-frag');
-  new MutationObserver(() => { if (host.closest('[data-mode=pinned]')) host.hasAttribute('data-active') ? go() : reset(); })
-    .observe(host, { attributes: true, attributeFilter: ['data-active'] });
-  new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !host.closest('[data-mode=pinned]')) go(); }), { threshold: .5 }).observe(fig);
+  const go = (el) => { if (el.classList.contains('is-go')) return; el.classList.add('is-go'); el.querySelectorAll('[data-hm-count]').forEach(count); };
+  const reset = (el) => { el.classList.remove('is-go'); el.querySelectorAll('[data-hm-count]').forEach((n) => { cancelAnimationFrame(raf.get(n)); n.textContent = end(n); }); };
+  const hosts = [...document.querySelectorAll('.v7-how-frag')];
+  const pinned = () => !!document.querySelector('.v7-how[data-mode=pinned]');
+  const sync = () => { if (pinned()) hosts.forEach((h) => { const f = h.querySelector('[data-hm-play]'); if (f) h.hasAttribute('data-active') ? go(f) : reset(f); }); };
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    if (e.target.closest('.v7-how-frag') && pinned()) { sync(); return; }
+    go(e.target); io.unobserve(e.target);
+  }), { threshold: .4 });
+  document.querySelectorAll('[data-hm-play]').forEach((el) => io.observe(el));
+  const mo = new MutationObserver(sync);
+  hosts.forEach((h) => mo.observe(h, { attributes: true, attributeFilter: ['data-active'] }));
+  const how = document.querySelector('.v7-how');
+  if (how) mo.observe(how, { attributes: true, attributeFilter: ['data-mode'] });
 })();
 </script>
 </Layout>
 
 <style is:global>
-/* Merged home page (Oct 2026): pieces borrowed from the MateOS, Process and Case studies pages. */
-/* "How it works": one pinned stepper with five steps (S1.css lays out three); each step has a compact HowFrag fragment. */
+/* Home (Dec 2026): one idea per screen. Accents: amber = you, indigo = Mate, teal = done. */
+.v7-mate-word{color:var(--indigo-500)}
+[data-theme=dark] .v7-mate-word{color:var(--indigo-300)}
+.v7-home-hero .v7-lead{margin-top:36px}
+@media (max-width:759px){.v7-home-hero .v7-lead{margin-top:24px}}
+
+/* ---- How it works: one pinned stepper, five steps; each step's visual sits centred beside its sentence. ---- */
+.v7-home-how{scroll-snap-align:start}
 .v7-how-head{margin-bottom:48px}
 .v7-how-head .v7-h2{margin-top:12px}
 .v7-how[data-mode=pinned]>.v7-how-head{grid-column:1 / -1;grid-row:1}
-.v7-how-frag{margin-top:28px}
-.v7-how[data-mode=pinned] .v7-how-frag>.hx{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 0s 270ms,visibility 0s 270ms,transform 0s 270ms}
-.v7-how[data-mode=pinned] .v7-how-frag[data-active]>.hx{opacity:1;visibility:visible;transform:none;transition:opacity 220ms var(--ease-out) 90ms,transform 320ms var(--ease-out) 90ms}
-/* Compact fragments: one idea per step, hairlines not boxes, mono labels, one accent each (amber you · indigo Mate · teal ok). */
-.hx{--hx-c:var(--amber-500);margin:0;padding:28px 0 4px;border-top:1px solid var(--border);max-width:520px;color:var(--text-primary)}
-.hx-3,.hx-4{--hx-c:var(--indigo-500)}
-[data-theme=dark] :is(.hx-3,.hx-4){--hx-c:var(--indigo-300)}
-.hx-4{--hx-ok:var(--teal-500)}
-.hx-tag{margin:0 0 20px;font:500 12px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
-.hx-name{font-size:1.0625rem;font-weight:500;line-height:1.35}
-.hx-flag{font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v7-you-ink);white-space:nowrap}
-.hx-rank{list-style:none;margin:0;padding:0}
-.hx-rank li{display:grid;grid-template-columns:20px 1fr auto;align-items:center;column-gap:12px;row-gap:10px;padding:14px 0;border-bottom:1px solid var(--border)}
-.hx-rank li:first-child .hx-name{font-weight:650}
-.hx-n{font:500 12px/1 var(--font-mono);color:var(--text-muted);font-variant-numeric:tabular-nums}
-.hx-bar{grid-column:2 / -1;height:3px;border-radius:2px;background:var(--surface-muted);overflow:hidden}
-.hx-bar i{display:block;height:100%;width:calc(var(--v) * 100%);border-radius:2px;background:var(--indigo-500);transform-origin:left;transition:transform 700ms var(--ease-out) 200ms}
-[dir=rtl] .hx-bar i{transform-origin:right}
-.hx-rank li:first-child .hx-bar i{background:var(--hx-c)}
-.v7-how[data-mode=pinned] .v7-how-frag:not([data-active]) .hx-bar i{transform:scaleX(0)}
-.hx-big{display:flex;flex-direction:column;gap:6px;margin:0}
-.hx-big b{font-family:var(--font-display);font-size:clamp(4rem,3rem + 5vw,6.5rem);font-weight:700;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--hx-c)}
-.hx-big span{font-size:1.125rem;line-height:1.4;color:var(--text-secondary);max-width:22ch}
-.hx-4 .hx-big{flex-direction:row;align-items:baseline;gap:16px;flex-wrap:wrap}
-.hx-4 .hx-big b{font-size:clamp(3rem,2.4rem + 3vw,4.5rem)}
-.hx-meta{display:flex;gap:24px;margin:22px 0 0;padding-top:14px;border-top:1px solid var(--border);font:500 12px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
-.hx-meta span:first-child{color:var(--hx-c)}
-.hx-flow{list-style:none;margin:0;padding:0;position:relative}
-.hx-flow li{position:relative;display:grid;gap:4px;padding:0 0 22px 28px;--n:var(--indigo-500)}
-[data-theme=dark] .hx-flow li{--n:var(--indigo-300)}
-.hx-flow li[data-tone=you]{--n:var(--amber-500)}
-.hx-flow li:last-child{padding-bottom:0}
-.hx-flow li::before{content:"";position:absolute;inset-inline-start:0;top:6px;width:10px;height:10px;border-radius:50%;background:var(--n)}
-.hx-flow li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:4.5px;top:20px;bottom:-2px;width:1px;background:var(--border-strong)}
-.hx-k{font:500 12px/1.3 var(--font-mono);letter-spacing:.04em;color:var(--text-muted)}
-.hx-spark{display:block;width:100%;max-width:340px;height:44px;margin:18px 0 0;overflow:visible}
-.hx-spark polyline{fill:none;stroke:var(--hx-c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.hx-note{display:grid;gap:6px;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--border);font-size:.9375rem;line-height:1.4}
-.hx-note span{color:var(--text-muted)}
-.hx-note b{font-weight:600;color:var(--text-primary)}
-.hx-decide{display:flex;align-items:center;gap:12px;margin:0;font-family:var(--font-display);font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem);font-weight:650;letter-spacing:-.02em;line-height:1.2}
-.hx-dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--amber-500)}
-.hx-rule{margin:18px 0 0;padding:12px 0 0;border-top:1px solid var(--border);font:500 13px/1.4 var(--font-mono);color:var(--v7-ok-ink)}
-@media (prefers-reduced-motion:reduce){.hx-bar i{transition:none}}
-.v7-home-kicker{margin-top:96px}
-.v7-home-kicker .v7-h2{max-width:none}
-.v7-home-hero .v7-lead{margin-top:36px}
-@media (max-width:759px){.v7-home-hero .v7-lead{margin-top:24px}}
-.v7-mate-word{color:var(--indigo-500)}
-[data-theme=dark] .v7-mate-word{color:var(--indigo-300)}
 .v7-how[data-mode=pinned] .v7-how-step[data-step="4"]{grid-row:5}
 .v7-how[data-mode=pinned] .v7-how-step[data-step="5"]{grid-row:6}
 .v7-how[data-mode=pinned] .v7-how-rail{grid-row:2 / span 5}
 .v7-how[data-mode=pinned] .v7-how-win{grid-row:2 / span 5}
-.v7-home-trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px 32px;margin-top:28px}
-.v7-home-trust .v7-label{display:flex;align-items:center;gap:10px;margin:0}
-.v7-home-trust .v7-label>i{width:8px;height:8px;border-radius:50%;background:var(--amber-500)}
-.v7-home-trust .v7-label>i[data-tone=mate]{background:var(--indigo-500)}
-.v7-home-trust .v7-check-list{margin-top:14px}
-.v7-home-caselead{margin-top:16px}
-.v7-home-stepsfine{margin-top:28px}
-/* Case studies: one industry, one pain, one big result. Hairline-topped columns, no boxes, no mini UI. */
+.v7-how[data-mode=pinned] .v7-how-step .v7-h3{font-size:clamp(1.75rem,1.2rem + 1.4vw,2.5rem);line-height:1.12;letter-spacing:-.02em;max-width:16ch}
+.v7-how-frag{margin-top:28px}
+.v7-home-how .v7-how[data-mode=pinned] .v7-how-win{top:calc(55vh - 170px)}
+/* One heading and one visual per screen: each step's text sticks on the visual's top line and only the active step
+   shows (S1.js activates a step as its heading rises past 55% of the viewport, just before it sticks). The rows keep
+   their height (set on the grid, so a step box is only as tall as the visual and both leave together), so each step
+   still owns its stretch of scroll; the rail goes, since the steps now overlap. */
+.v7-home-how .v7-how[data-mode=pinned]{grid-template-rows:auto max(48vh,340px) repeat(4,max(72vh,640px))}
+.v7-home-how .v7-how[data-mode=pinned] .v7-how-step{position:sticky;top:calc(55vh - 170px);justify-content:flex-start;align-self:start;min-height:340px;
+  opacity:1;visibility:visible;transition:opacity 320ms var(--ease-out) 60ms,visibility 0s}
+.v7-home-how .v7-how[data-mode=pinned] .v7-how-step:not([data-active]){opacity:0;visibility:hidden;transition:opacity 160ms ease-in,visibility 0s 160ms}
+.v7-home-how .v7-how[data-mode=pinned] .v7-how-rail{display:none}
+.v7-how[data-mode=pinned] .v7-how-frag>.hx{min-height:340px;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity 0s 270ms,visibility 0s 270ms,transform 0s 270ms}
+.v7-how[data-mode=pinned] .v7-how-frag[data-active]>.hx{opacity:1;visibility:visible;transform:none;transition:opacity 260ms var(--ease-out) 90ms,transform 420ms var(--ease-out) 90ms}
+
+/* The step visuals: no boxes, mono tags, one accent each. */
+.hx{--hx-c:var(--amber-500);--hx-m:var(--indigo-500);--hx-ok:var(--teal-500);display:flex;flex-direction:column;justify-content:center;margin:0;max-width:480px;color:var(--text-primary)}
+[data-theme=dark] .hx{--hx-m:var(--indigo-300);--hx-ok:var(--teal-400)}
+.hx-tag{margin:0 0 28px;font:500 12px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.hx-name{font-size:1.0625rem;font-weight:500;line-height:1.35}
+.hx-flag{font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v7-you-ink);white-space:nowrap}
+/* 1 X-ray: three bars grow in rank order, the first in amber. */
+.hx-rank{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.hx-rank li{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:10px}
+.hx-rank li:not(:first-child) .hx-name{color:var(--text-secondary)}
+.hx-rank li:first-child .hx-name{font-weight:650}
+.hx-bar{grid-column:1 / -1;height:8px;border-radius:4px;background:var(--surface-muted);overflow:hidden}
+.hx-bar i{display:block;height:100%;width:calc(var(--v) * 100%);border-radius:4px;background:var(--hx-m);opacity:.55;transform-origin:left;transition:transform 900ms var(--ease-out) calc(150ms + var(--i) * 160ms)}
+.hx-rank li:first-child .hx-bar i{background:var(--hx-c);opacity:1}
+/* 2 Goal: today's number counts up to the target, the bar grows. */
+.hx-fromto{display:flex;align-items:baseline;gap:20px;margin:0;font-family:var(--font-display);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:.95}
+.hx-from{font-size:clamp(2.25rem,1.8rem + 2vw,3.25rem);color:var(--text-muted)}
+.hx-to{font-size:clamp(4rem,3rem + 5vw,6.5rem);color:var(--hx-c)}
+.hx-arrow{align-self:center;width:36px;height:2px;background:var(--border-strong);position:relative}
+.hx-arrow::after{content:"";position:absolute;inset-inline-end:-1px;top:-4px;width:9px;height:9px;border-top:2px solid var(--border-strong);border-inline-end:2px solid var(--border-strong);transform:rotate(45deg)}
+[dir=rtl] .hx-arrow::after{transform:rotate(-45deg)}
+.hx-track{position:relative;display:block;height:10px;margin-top:28px;border-radius:5px;background:var(--surface-muted);overflow:hidden}
+.hx-track i{position:absolute;inset-block:0;inset-inline-start:0;width:100%;border-radius:5px;background:var(--hx-c);transform-origin:left;transform:scaleX(var(--to));transition:transform 1400ms var(--ease-out) 250ms}
+.hx-track::after{content:"";position:absolute;inset-block:-2px;inset-inline-start:calc(var(--to) * 100%);width:2px;background:var(--text-primary);opacity:.5}
+.hx-meta{margin:18px 0 0;font:500 12px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--hx-c)}
+/* 3 Build: lines draw from Mate to each system. */
+.hx-hub{display:grid;grid-template-columns:auto 160px auto;align-items:center;justify-content:start}
+.hx-mate{position:relative;display:block;font:600 14px/1 var(--font-display);color:var(--hx-m)}
+.hx-mate>span{position:absolute;top:calc(100% + 14px);inset-inline-start:50%;translate:-50% 0;white-space:nowrap}
+[dir=rtl] .hx-mate>span{translate:50% 0}
+.hx-mate i{display:block;width:44px;height:44px;border-radius:50%;background:var(--hx-m);box-shadow:0 0 0 8px color-mix(in srgb,var(--hx-m) 14%,transparent);transition:transform 500ms var(--ease-out)}
+.hx-wires{display:block;width:160px;height:var(--sh);overflow:visible}
+.hx-wires path{fill:none;stroke:var(--hx-m);stroke-width:1.5;stroke-linecap:round;opacity:.7;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 700ms var(--ease-out) calc(250ms + var(--i) * 140ms)}
+[dir=rtl] .hx-wires{transform:scaleX(-1)}
+.hx-sys{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:56px}
+.hx-sys li{display:flex;align-items:center;gap:12px;font-size:1.125rem;font-weight:600;transition:opacity 400ms var(--ease-out) calc(700ms + var(--i) * 140ms),translate 400ms var(--ease-out) calc(700ms + var(--i) * 140ms)}
+.hx-sys li i{width:10px;height:10px;border-radius:50%;background:var(--hx-m)}
+/* 4 Daily check: the week's line draws toward the dashed target, the last dot is today. */
+.hx-now{display:flex;align-items:baseline;gap:16px;margin:0;flex-wrap:wrap}
+.hx-now b{font-family:var(--font-display);font-size:clamp(3rem,2.4rem + 3vw,4.5rem);font-weight:700;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--hx-m)}
+.hx-now span{font:500 13px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.hx-chart{display:block;width:100%;height:auto;margin-top:20px;overflow:visible}
+[dir=rtl] .hx-chart{transform:scaleX(-1)}
+.hx-target{stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:4 6;opacity:.6}
+.hx-line{fill:none;stroke:var(--hx-m);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1300ms var(--ease-out) 300ms}
+.hx-day{fill:var(--hx-m);transition:opacity 250ms var(--ease-out) calc(300ms + var(--i) * 180ms)}
+.hx-day[data-last]{fill:var(--hx-m);stroke:color-mix(in srgb,var(--hx-m) 25%,transparent);stroke-width:8}
+.hx-axis{display:flex;justify-content:space-between;margin:12px 0 0;font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+/* 5 Rule: the first case waits for a person (amber, then a check), the next ones pass on their own (teal). */
+.hx-rule{display:flex;align-items:center;gap:18px}
+.hx-ask{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--hx-c);box-shadow:0 0 0 8px color-mix(in srgb,var(--hx-c) 18%,transparent)}
+.hx-ask svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 400ms var(--ease-out) 700ms}
+.hx-runs{display:flex;align-items:center;gap:14px;padding-inline-start:4px;position:relative}
+.hx-runs i{width:16px;height:16px;border-radius:50%;background:var(--hx-ok);transition:background-color 300ms var(--ease-out) calc(1200ms + var(--i) * 150ms),transform 300ms var(--ease-out) calc(1200ms + var(--i) * 150ms)}
+.hx-rule-lab{display:flex;gap:18px;margin:18px 0 0;font-size:1rem;line-height:1.35}
+.hx-rule-lab span:first-child{flex:none;width:max-content;color:var(--v7-you-ink);font-weight:600}
+.hx-rule-lab span:last-child{color:var(--text-secondary);transition:opacity 400ms var(--ease-out) 1500ms}
+/* Start states, only with motion on (reduced motion and no-JS show the end state). */
+.v7-motion .hx:not(.is-go) .hx-bar i{transform:scaleX(0)}
+.v7-motion .hx:not(.is-go) .hx-track i{transform:scaleX(var(--from))}
+.v7-motion .hx:not(.is-go) .hx-wires path{stroke-dashoffset:1}
+.v7-motion .hx:not(.is-go) .hx-sys li{opacity:0;translate:-8px 0}
+[dir=rtl].v7-motion .hx:not(.is-go) .hx-sys li{translate:8px 0}
+.v7-motion .hx:not(.is-go) .hx-mate i{transform:scale(.6)}
+.v7-motion .hx:not(.is-go) .hx-line{stroke-dashoffset:1}
+.v7-motion .hx:not(.is-go) .hx-day{opacity:0}
+.v7-motion .hx:not(.is-go) .hx-ask svg{stroke-dashoffset:1}
+.v7-motion .hx:not(.is-go) .hx-runs i{background:var(--border-strong);transform:scale(.7)}
+.v7-motion .hx:not(.is-go) .hx-rule-lab span:last-child{opacity:0}
+.v7-motion .hx.is-go .hx-ask{animation:hm-ping 1200ms var(--ease-out) 150ms 1 both}
+[dir=rtl] :is(.hx-bar i,.hx-track i){transform-origin:right}
+@keyframes hm-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amber-500) 45%,transparent)}60%{box-shadow:0 0 0 16px color-mix(in srgb,var(--amber-500) 0%,transparent)}100%{box-shadow:0 0 0 8px color-mix(in srgb,var(--amber-500) 18%,transparent)}}
+
+/* ---- Statement: one line on its own screen. ---- */
+.hm-say .v7-wrap{text-align:center}
+.hm-say .v7-flip-statement{max-width:none;font-size:clamp(2.5rem,1.4rem + 3.4vw,4.75rem)}
+.hm-say .v7-flip-statement>.v7-line{display:block}
+.hm-say-dim{color:var(--text-muted)}
+
+/* ---- You stay in charge: Mate prepares, you approve, done and logged. ---- */
+.hm-center{text-align:center}
+.hm-center>.v7-h2{max-width:none;margin-inline:auto}
+.hm-gate{--hg-m:var(--indigo-500);--hg-ok:var(--teal-500);position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:760px;margin:72px auto 0}
+[data-theme=dark] .hm-gate{--hg-m:var(--indigo-300);--hg-ok:var(--teal-400)}
+.hm-gate-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px}
+.hm-gate-dot{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--hg-m);transition:background-color 300ms var(--ease-out),box-shadow 300ms var(--ease-out),transform 400ms var(--ease-out)}
+.hm-gate-node[data-n="2"] .hm-gate-dot{width:84px;height:84px;margin-block:-14px;background:var(--amber-500);box-shadow:0 0 0 10px color-mix(in srgb,var(--amber-500) 16%,transparent)}
+.hm-gate-node[data-n="3"] .hm-gate-dot{background:var(--hg-ok)}
+.hm-gate-dot svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.hm-gate-node[data-n="2"] svg{width:38px;height:38px;transition:stroke-dashoffset 450ms var(--ease-out) 1000ms}
+.hm-gate-node[data-n="3"] svg{transition:stroke-dashoffset 400ms var(--ease-out) 2200ms}
+.hm-gate-node[data-n="3"] .hm-gate-dot{transition:background-color 300ms var(--ease-out) 1900ms}
+.hm-gate-lab{font-family:var(--font-display);font-size:clamp(1.0625rem,.95rem + .4vw,1.375rem);font-weight:650;letter-spacing:-.01em}
+.hm-gate-node[data-n="2"] .hm-gate-lab{color:var(--v7-you-ink)}
+.hm-gate-seg{position:absolute;top:27px;height:2px;width:calc(100% / 3);inset-inline-start:calc(100% / 6);background:var(--border);border-radius:2px;overflow:hidden}
+.hm-gate-seg[data-n="2"]{inset-inline-start:50%}
+.hm-gate-seg i{position:absolute;inset:0;background:var(--hg-m);transform-origin:left;transition:transform 700ms var(--ease-out) 300ms}
+.hm-gate-seg[data-n="2"] i{background:var(--hg-ok);transition-delay:1500ms}
+[dir=rtl] .hm-gate-seg i{transform-origin:right}
+.v7-motion .hm-gate:not(.is-go) .hm-gate-seg i{transform:scaleX(0)}
+.v7-motion .hm-gate:not(.is-go) .hm-gate-dot svg{stroke-dashoffset:1}
+.v7-motion .hm-gate:not(.is-go) .hm-gate-node[data-n="3"] .hm-gate-dot{background:var(--surface-muted)}
+.v7-motion .hm-gate:not(.is-go) .hm-gate-node[data-n="2"] .hm-gate-dot{transform:scale(.85)}
+.v7-motion .hm-gate.is-go .hm-gate-node[data-n="2"] .hm-gate-dot{animation:hm-ping 1200ms var(--ease-out) 900ms 1 both}
+.hm-checks{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;margin:88px 0 0;padding:0}
+.hm-checks li{display:flex;align-items:center;gap:10px;font-size:1.0625rem;font-weight:500;color:var(--text-secondary)}
+.hm-checks .v7-check{flex:none;width:20px;height:20px;fill:none;stroke:var(--v7-ok-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hm-more{margin-top:40px}
+@media (max-width:640px){
+  .hm-gate{margin-top:48px}
+  .hm-gate-node{gap:14px}
+  .hm-gate-dot{width:44px;height:44px}
+  .hm-gate-node[data-n="2"] .hm-gate-dot{width:64px;height:64px;margin-block:-10px}
+  .hm-gate-seg{top:21px}
+  .hm-gate-lab{font-size:.9375rem;max-width:10ch}
+  .hm-checks{flex-direction:column;align-items:center;margin-top:56px}
+}
+
+/* ---- Case studies: one industry, one pain, one big number that counts up over its bar. ---- */
+.hm-wide-h{max-width:none}
+/* The "Sample goals" tag sits right under the title on every width and theme: the numbers below are goals, not results. */
+#case-studies .v7-hub-gridhead{display:flex;justify-content:flex-start;margin:20px 0 0;--m-line-strong:var(--border);--m-text-3:var(--text-muted)}
 .hc-grid{display:grid;gap:0;margin-top:48px;border-top:1px solid var(--border)}
-.hc{--hc:var(--v7-you-display);position:relative;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:14px;padding:28px 0 32px;
+.hc{--hc:var(--v7-you-display);position:relative;display:grid;grid-template-rows:auto auto 1fr auto auto auto;gap:14px;padding:28px 0 32px;
   border-bottom:1px solid var(--border);color:var(--text-primary);text-decoration:none}
 .hc[data-tone=mate]{--hc:var(--indigo-500)}
 .hc[data-tone=ok]{--hc:var(--teal-600)}
@@ -272,6 +354,10 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 .hc-pain{margin:0;font-family:var(--font-display);font-size:1.375rem;font-weight:650;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
 .hc-num{align-self:end;margin-top:12px;font-family:var(--font-display);font-size:clamp(3.5rem,2.8rem + 3vw,5.25rem);font-weight:700;line-height:.9;
   letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--hc);transition:transform 500ms var(--ease-out)}
+.hc-bar{position:relative;display:block;height:6px;border-radius:3px;background:var(--surface-muted);overflow:hidden}
+.hc-bar i{position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--v) * 100%);border-radius:3px;background:var(--hc);transform-origin:left;transition:transform 1400ms var(--ease-out) calc(200ms + var(--i) * 120ms)}
+[dir=rtl] .hc-bar i{transform-origin:right}
+.v7-motion .hc-grid:not(.is-go) .hc-bar i{transform:scaleX(0)}
 .hc-goal{font-size:1rem;line-height:1.4;color:var(--text-secondary)}
 .hc-more{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;font-size:.9375rem;color:var(--text-primary)}
 .hc-more svg{transition:transform 300ms var(--ease-out)}
@@ -283,20 +369,33 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 [dir=rtl] .hc:hover .hc-more svg{transform:translateX(-4px) scaleX(-1)}
 @media (min-width:640px){.hc-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
 @media (min-width:1100px){.hc-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}.hc{border-bottom:0}}
-@media (prefers-reduced-motion:reduce){.hc-num,.hc::after,.hc-more svg{transition:none}}
-.v7-home-how{scroll-snap-align:start}
-.v7-home-kicker.v7-flip{margin-top:0}
-/* KPI step: today's number grows to the target when the step comes into view. */
-.hx-fromto{display:flex;align-items:baseline;gap:20px;margin:0;font-family:var(--font-display);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:.95}
-.hx-from{font-size:clamp(2.25rem,1.8rem + 2vw,3.25rem);color:var(--text-muted)}
-.hx-to{font-size:clamp(4rem,3rem + 5vw,6.5rem);color:var(--hx-c)}
-.hx-arrow{align-self:center;width:36px;height:2px;background:var(--border-strong);position:relative}
-.hx-arrow::after{content:"";position:absolute;inset-inline-end:-1px;top:-4px;width:9px;height:9px;border-top:2px solid var(--border-strong);border-inline-end:2px solid var(--border-strong);transform:rotate(45deg)}
-[dir=rtl] .hx-arrow::after{transform:rotate(-45deg)}
-.hx-track{position:relative;display:block;height:10px;margin-top:28px;border-radius:5px;background:var(--surface-muted);overflow:hidden}
-.hx-track i{position:absolute;inset-block:0;inset-inline-start:0;width:100%;border-radius:5px;background:var(--hx-c);transform-origin:left;transform:scaleX(var(--from));transition:transform 1400ms var(--ease-out) 250ms}
-[dir=rtl] .hx-track i{transform-origin:right}
-.hx-track::after{content:"";position:absolute;inset-block:-2px;inset-inline-start:calc(var(--to) * 100%);width:2px;background:var(--text-primary);opacity:.5}
-.hx.is-go .hx-track i{transform:scaleX(var(--to))}
-@media (prefers-reduced-motion:reduce){.hx-track i{transition:none}}
+
+/* ---- Start: three stops on one line that draws across; stop at any of them. ---- */
+.hm-stops{--hs-line:var(--border-strong);list-style:none;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:80px 0 0;padding:0}
+.hm-stops::before,.hm-stops::after{content:"";position:absolute;top:11px;height:2px;inset-inline-start:11px;inset-inline-end:calc((100% - 64px) / 3 - 11px);border-radius:2px;background:var(--border)}
+.hm-stops::after{background:linear-gradient(90deg,var(--amber-500),var(--indigo-500),var(--teal-500));transform-origin:left;transition:transform 1500ms var(--ease-out) 200ms}
+[dir=rtl] .hm-stops::after{background:linear-gradient(-90deg,var(--amber-500),var(--indigo-500),var(--teal-500));transform-origin:right}
+.hm-stop{--hs:var(--amber-500);position:relative;display:flex;flex-direction:column;gap:10px}
+.hm-stop[data-tone=mate]{--hs:var(--indigo-500)}
+.hm-stop[data-tone=ok]{--hs:var(--teal-500)}
+.hm-stop-dot{position:relative;z-index:1;width:24px;height:24px;margin-bottom:22px;border-radius:50%;background:var(--hs);box-shadow:0 0 0 6px var(--surface-subtle);transition:transform 400ms var(--ease-out) calc(200ms + var(--i) * 600ms)}
+.hm-stop-name{margin:0;font-family:var(--font-display);font-size:clamp(1.75rem,1.3rem + 1.2vw,2.5rem);font-weight:700;letter-spacing:-.025em;line-height:1.05}
+.hm-stop-tag{margin:0;font:500 12px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.hm-stop-line{margin:6px 0 0;font-size:1.0625rem;line-height:1.45;color:var(--text-secondary);max-width:26ch}
+.hm-stop :is(.hm-stop-name,.hm-stop-tag,.hm-stop-line){transition:opacity 500ms var(--ease-out) calc(300ms + var(--i) * 600ms),translate 500ms var(--ease-out) calc(300ms + var(--i) * 600ms)}
+.v7-motion .hm-stops:not(.is-go)::after{transform:scaleX(0)}
+.v7-motion .hm-stops:not(.is-go) .hm-stop-dot{transform:scale(0)}
+.v7-motion .hm-stops:not(.is-go) .hm-stop :is(.hm-stop-name,.hm-stop-tag,.hm-stop-line){opacity:0;translate:0 10px}
+.hm-fine{margin:64px 0 0;font:500 13px/1.4 var(--font-mono);letter-spacing:.04em;color:var(--text-muted)}
+@media (max-width:759px){
+  .hm-stops{grid-template-columns:1fr;gap:40px;margin-top:56px;padding-inline-start:44px}
+  .hm-stops::before,.hm-stops::after{top:12px;bottom:auto;height:calc(100% - 120px);width:2px;inset-inline-start:11px;inset-inline-end:auto}
+  .hm-stops::after{background:linear-gradient(180deg,var(--amber-500),var(--indigo-500),var(--teal-500));transform-origin:top}
+  [dir=rtl] .hm-stops::after{background:linear-gradient(180deg,var(--amber-500),var(--indigo-500),var(--teal-500));transform-origin:top}
+  .v7-motion .hm-stops:not(.is-go)::after{transform:scaleY(0)}
+  .hm-stop-dot{position:absolute;inset-inline-start:-44px;top:0;margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .hx *,.hm-gate *,.hm-stops,.hm-stops *,.hm-stops::after,.hc-bar i,.hc-num,.hc::after,.hc-more svg{transition:none!important;animation:none!important}
+}
 </style>

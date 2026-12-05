@@ -1,12 +1,182 @@
 ---
-// Careers page (/careers/ and /he/careers/). Copy: src/i18n/<locale>/careers.json. Not a v7 page.
+// Careers page (/careers/ and /he/careers/). Copy: src/i18n/<locale>/careers.json.
+// Page-flip layout (Dec 2026): one idea per screen. Hero with the team seats, one screen per role
+// (each with one small visual and the exact email to apply), the no-recruiters statement, the closing band.
+// Visuals animate once when they scroll into view (.cr-fig gets .is-go); without motion they show the end state.
 import Layout from '../layouts/Layout.astro';
+import CtaMark from '../components/home/CtaMark.astro';
 import { pageCtx } from '../i18n/page';
 
 const { t, u } = pageCtx(Astro, 'careers');
-type Role = { title: string; where: string; body: string[]; apply: string };
-const roles = t.raw<Role[]>('open.roles');
+type Role = { title: string; where: string; line: string; figure: string; subject: string; apply: string; parts?: string[]; xray?: string; pilot?: string };
+const roles = t.raw<Role[]>('roles');
+const note = t.raw<string[]>('note');
+const SEATS = ['you', 'mate', 'ok', 'ok', 'open', 'open'];
+const mailto = (s: string) => `mailto:hello@mateos.ai?subject=${encodeURIComponent(s)}`;
 ---
-<Layout title={t('meta.title')} description={t('meta.description')} crumb={t('meta.crumb')} v7={false}>
-<section class="pagehead" data-astro-cid-psngowx4><div class="wrap" data-astro-cid-psngowx4><span class="eyebrow" data-astro-cid-psngowx4>{t('head.eyebrow')}</span><h1 class="h1" data-astro-cid-psngowx4>{t('head.h1')}</h1><p class="lead lead-lg" data-astro-cid-psngowx4>{t('head.lead')}</p></div></section><section class="section subtle" data-astro-cid-psngowx4><div class="wrap" data-astro-cid-psngowx4><span class="eyebrow" data-astro-cid-psngowx4>{t('open.eyebrow')}</span><h2 class="h2" data-astro-cid-psngowx4>{t('open.title')}</h2><p class="lead" data-astro-cid-psngowx4>{t('open.lead')}</p><div class="roles" data-astro-cid-psngowx4>{roles.map((r) => (<article class="role-card" data-astro-cid-psngowx4><h3 data-astro-cid-psngowx4>{r.title}</h3><p class="role" data-astro-cid-psngowx4>{r.where}</p><div class="prose" data-astro-cid-psngowx4>{r.body.map((p) => <p data-astro-cid-psngowx4>{p}</p>)}</div><p class="apply" data-astro-cid-psngowx4>{r.apply}</p></article>))}</div><p class="caption" data-astro-cid-psngowx4>{t('open.note')}</p></div></section><section class="section dark cta" id="start" data-astro-cid-psngowx4><div class="wrap cta-inner" data-astro-cid-psngowx4><span class="eyebrow" data-astro-cid-psngowx4>{t('cta.eyebrow')}</span><h2 class="h2" data-astro-cid-psngowx4>{t('cta.title')}</h2><p class="lead" data-astro-cid-psngowx4>{t('cta.lead')}</p><div class="actions" data-astro-cid-psngowx4><a class="btn btn-primary btn-lg" href={u('/contact/')} data-astro-cid-psngowx4>{t('common:connect')}</a></div></div></section>
+<Layout title={t('meta.title')} description={t('meta.description')} crumb={t('meta.crumb')}>
+
+<section class="v7-sec cr-hero v7-flip" id="top" aria-labelledby="cr-h1">
+  <div class="v7-wrap cr-center">
+    <span class="eyebrow" data-v7-reveal set:html={t('head.eyebrow')} />
+    <h1 id="cr-h1" class="v7-h1" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={t('head.h1')} /></span></h1>
+    <figure class="cr-fig cr-team" role="img" aria-label={t('head.team')}>
+      {SEATS.map((s, i) => <i data-tone={s} style={`--i:${i}`}></i>)}
+    </figure>
+    <p class="v7-lead cr-lead" data-v7-reveal data-v7-delay="240" set:html={t('head.lead')} />
+  </div>
+</section>
+
+{roles.map((r, i) => (
+<section class:list={['v7-sec v7-flip cr-role', i % 2 === 1 && 'v7-sec--subtle']} id={i === 0 ? 'engineer' : 'enabler'} aria-labelledby={`cr-role-${i}`}>
+  <div class="v7-wrap cr-split">
+    <div class="cr-copy">
+      <span class="cr-n" data-v7-reveal>{`0${i + 1} / 02`}</span>
+      <h2 class="v7-h2" id={`cr-role-${i}`} data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={r.title} /></span></h2>
+      <p class="cr-where" data-v7-reveal data-v7-delay="160">{r.where}</p>
+      <p class="cr-line" data-v7-reveal data-v7-delay="200" set:html={r.line} />
+      <a class="cr-mail" href={mailto(r.subject)} aria-label={r.apply} data-v7-reveal data-v7-delay="280">
+        <span class="cr-mail-tag">{t('apply.tag')}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        <span class="cr-mail-row"><span class="cr-k">{t('apply.to')}</span><span dir="ltr">hello@mateos.ai</span></span>
+        <span class="cr-mail-row"><span class="cr-k">{t('apply.subject')}</span><b dir="ltr">{r.subject}</b></span>
+      </a>
+    </div>
+    {r.parts ? (
+      <figure class="cr-fig cr-net" role="img" aria-label={r.figure}>
+        <span class="cr-net-line" aria-hidden="true"><i></i></span>
+        <ol>{r.parts.map((p, j) => <li style={`--i:${j}`}>{p}</li>)}</ol>
+      </figure>
+    ) : (
+      <figure class="cr-fig cr-goal" role="img" aria-label={r.figure}>
+        <div class="cr-goal-step">
+          <span class="cr-k" set:html={r.xray} />
+          <span class="cr-bars" aria-hidden="true"><i style="--v:1;--i:0"></i><i style="--v:.64;--i:1"></i><i style="--v:.38;--i:2"></i></span>
+        </div>
+        <div class="cr-goal-step">
+          <span class="cr-k" set:html={r.pilot} />
+          <svg class="cr-spark" viewBox="0 0 300 120" aria-hidden="true" focusable="false">
+            <line class="cr-target" x1="0" y1="18" x2="300" y2="18" />
+            <polyline pathLength="1" points="0,104 50,98 100,90 150,72 200,54 250,34 292,18" />
+            <circle cx="292" cy="18" r="6" />
+          </svg>
+        </div>
+      </figure>
+    )}
+  </div>
+</section>
+))}
+
+<section class="v7-sec v7-flip cr-note" aria-label={note.join(' ')}>
+  <div class="v7-wrap">
+    <p class="v7-flip-statement" data-v7-reveal="mask"><span class="v7-line"><span>{note[0]}</span></span> <span class="v7-line cr-muted"><span>{note[1]}</span></span></p>
+  </div>
+</section>
+
+<section class="v7-sec v7-band-dark v7-cta v7-pp-cta cta-x v7-flip" id="start" aria-labelledby="start-h" data-mark-host>
+  <div class="v7-wrap cta-x-grid">
+    <div class="v7-pp-ctacopy" data-v7-stagger="80">
+      <h2 id="start-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('cta.title')} /></span></h2>
+      <p class="v7-lead" data-v7-reveal data-v7-delay="120" set:html={t('cta.lead')} />
+      <div class="v7-actions" data-v7-reveal data-v7-delay="160"><a class="btn btn-primary btn-lg" href={u('/contact/')} set:html={t('common:connect')} /></div>
+    </div>
+    <CtaMark />
+  </div>
+</section>
+
+<script is:inline>
+(() => {
+  // Each careers visual plays once, when half of it is on screen.
+  const figs = document.querySelectorAll('.cr-fig'); if (!figs.length) return;
+  if (!('IntersectionObserver' in window)) { figs.forEach((f) => f.classList.add('is-go')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-go'); io.unobserve(e.target); } }), { threshold: .5 });
+  figs.forEach((f) => io.observe(f));
+})();
+</script>
 </Layout>
+
+<style is:global>
+/* Careers (Dec 2026). Every rule is scoped to a .cr-* class. Hidden "before" states only apply under .v7-motion
+   (motion allowed and v7 running), so reduced motion and no-JS show the end state. */
+.cr-center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.cr-hero .v7-h1{margin-top:16px}
+.cr-lead{margin:0 auto;max-width:none}
+.cr-k{font:500 12px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+
+/* Hero: four filled seats, two open ones. */
+.cr-team{display:flex;justify-content:center;gap:clamp(12px,2vw,20px);margin:clamp(40px,7vh,72px) 0 clamp(28px,4vh,40px)}
+.cr-team i{--c:var(--indigo-500);width:clamp(36px,4vw,52px);aspect-ratio:1;border-radius:50%;background:var(--c);
+  transition:opacity 500ms var(--ease-out),transform 600ms var(--ease-out);transition-delay:calc(var(--i) * 90ms + 200ms)}
+.cr-team i[data-tone=you]{--c:var(--amber-500)}
+.cr-team i[data-tone=ok]{--c:var(--teal-500)}
+[data-theme=dark] .cr-team i[data-tone=mate]{--c:var(--indigo-300)}
+.cr-team i[data-tone=open]{background:none;border:2px dashed var(--border-strong);position:relative}
+.cr-team i[data-tone=open]::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--amber-500);opacity:0}
+.v7-motion .cr-team:not(.is-go) i{opacity:0;transform:scale(.4)}
+.v7-motion .cr-team.is-go i[data-tone=open]::after{animation:cr-ping 1800ms var(--ease-out) 1000ms 2}
+@keyframes cr-ping{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+
+/* Role screens: copy on one side, one visual on the other. */
+.cr-split{display:grid;gap:56px;align-items:center}
+@media (min-width:960px){.cr-split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:96px}}
+.cr-n{display:block;font:500 12px/1 var(--font-mono);letter-spacing:.1em;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.cr-role .v7-h2{margin-top:18px}
+.cr-where{margin:14px 0 0;font:500 13px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v7-you-ink,var(--amber-500))}
+.cr-line{margin:28px 0 0;font-size:var(--v7-lead);line-height:1.45;color:var(--text-secondary);max-width:30ch;text-wrap:pretty}
+
+/* The email to apply: To / Subject, exact. */
+.cr-mail{display:inline-grid;gap:10px;margin-top:40px;padding:20px 24px;min-width:min(100%,340px);border:1px solid var(--border);border-radius:14px;
+  color:var(--text-primary);text-decoration:none;transition:border-color 200ms var(--ease-out),transform 300ms var(--ease-out)}
+.cr-mail:hover,.cr-mail:focus-visible{border-color:var(--amber-500);transform:translateY(-2px)}
+.cr-mail-tag{display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 12px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--v7-you-ink,var(--amber-500))}
+.cr-mail-tag svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform 300ms var(--ease-out)}
+[dir=rtl] .cr-mail-tag svg{transform:scaleX(-1)}
+.cr-mail:hover .cr-mail-tag svg{transform:translateX(3px)}
+[dir=rtl] .cr-mail:hover .cr-mail-tag svg{transform:scaleX(-1) translateX(3px)}
+.cr-mail-row{display:grid;grid-template-columns:72px 1fr;align-items:baseline;gap:12px;padding-top:10px;border-top:1px solid var(--border);font-size:1.0625rem}
+.cr-mail-row>[dir=ltr]{text-align:start;unicode-bidi:isolate}
+.cr-mail-row b{font-weight:650}
+
+/* Founding engineer: four parts on one line that draws. */
+.cr-net{position:relative;margin:0;padding-block:4px}
+.cr-net ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(28px,5vh,44px)}
+.cr-net li{position:relative;padding-inline-start:44px;font-family:var(--font-display);font-size:clamp(1.375rem,1.1rem + 1vw,2rem);font-weight:650;letter-spacing:-.02em;line-height:1.1;
+  transition:opacity 500ms var(--ease-out),translate 600ms var(--ease-out);transition-delay:calc(var(--i) * 260ms + 300ms)}
+.cr-net li::before{content:"";position:absolute;inset-inline-start:2px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--indigo-500);box-shadow:0 0 0 6px var(--surface-muted)}
+[data-theme=dark] .cr-net li::before{background:var(--indigo-300)}
+.cr-net li:first-child::before{background:var(--amber-500)}
+.cr-net-line{position:absolute;inset-inline-start:8px;top:calc(4px + .55em);bottom:calc(4px + .55em);width:2px;font-size:clamp(1.375rem,1.1rem + 1vw,2rem);background:var(--border)}
+.cr-net-line i{position:absolute;inset:0;background:var(--indigo-500);transform-origin:top;transition:transform 1300ms var(--ease-out) 300ms}
+[data-theme=dark] .cr-net-line i{background:var(--indigo-300)}
+.v7-motion .cr-net:not(.is-go) .cr-net-line i{transform:scaleY(0)}
+.v7-motion .cr-net:not(.is-go) li{opacity:0;translate:0 10px}
+
+/* AI Enabler: the X-ray ranks, then the pilot line climbs to its number. */
+.cr-goal{margin:0;display:grid;gap:44px;max-width:460px;width:100%;justify-self:center}
+.cr-goal-step{display:grid;gap:16px}
+.cr-bars{display:grid;gap:10px}
+.cr-bars i{display:block;height:12px;border-radius:6px;width:calc(var(--v) * 100%);background:var(--indigo-500);opacity:.55;transform-origin:left;
+  transition:transform 800ms var(--ease-out);transition-delay:calc(var(--i) * 140ms + 200ms)}
+.cr-bars i:first-child{background:var(--amber-500);opacity:1}
+[dir=rtl] .cr-bars i{transform-origin:right}
+[data-theme=dark] .cr-bars i{background:var(--indigo-300)}
+[data-theme=dark] .cr-bars i:first-child{background:var(--amber-500)}
+.v7-motion .cr-goal:not(.is-go) .cr-bars i{transform:scaleX(0)}
+.cr-spark{display:block;width:100%;height:auto;aspect-ratio:300/120;overflow:visible}
+[dir=rtl] .cr-spark{transform:scaleX(-1)}
+.cr-spark polyline{fill:none;stroke:var(--teal-500);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1200ms var(--ease-out) 400ms}
+.cr-target{stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:4 6;vector-effect:non-scaling-stroke}
+.cr-spark circle{fill:var(--teal-500);transition:opacity 300ms var(--ease-out) 1500ms,transform 500ms var(--ease-out) 1500ms;transform-box:fill-box;transform-origin:center}
+.v7-motion .cr-goal:not(.is-go) .cr-spark polyline{stroke-dashoffset:1}
+.v7-motion .cr-goal:not(.is-go) .cr-spark circle{opacity:0;transform:scale(0)}
+
+/* Statement screen. */
+.cr-note .v7-flip-statement{text-align:center}
+.cr-note .v7-line{display:block}
+.cr-muted{color:var(--text-muted);font-size:.55em;letter-spacing:-.025em;margin-top:.35em}
+
+@media (prefers-reduced-motion:reduce){
+  .cr-team i,.cr-net li,.cr-net-line i,.cr-bars i,.cr-spark polyline,.cr-spark circle,.cr-mail,.cr-mail-tag svg{transition:none}
+  .cr-team i[data-tone=open]::after{animation:none}
+}
+</style>
