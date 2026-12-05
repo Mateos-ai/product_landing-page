@@ -38,7 +38,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 <Layout title={t('meta.title')} description={t('meta.description')} ogTitle={t.has('meta.ogTitle') ? t('meta.ogTitle') : undefined} schema={[faqLd]}>
 <Sprite />
 
-<section class="v7-band-dark v7-hero v7-home-hero v7-home-front gf v7-home-page" id="top" aria-labelledby="hero-h1" data-gf-host>
+<section class="v7-band-dark v7-hero v7-home-hero v7-home-front gf v7-flip" id="top" aria-labelledby="hero-h1" data-gf-host>
   <div class="v7-wrap-wide v7-hero-grid">
     <div class="v7-hero-copy">
       <h1 id="hero-h1" class="v7-h1" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={h1[0]} /></span> <span class="v7-line"><span set:html={h1[1]} /></span></h1>
@@ -66,12 +66,12 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
     </Fragment>))}
     <span class="v7-how-rail" aria-hidden="true"><i></i></span>
   </div>
-  <div class="v7-wrap v7-home-kicker v7-home-page">
+  <div class="v7-wrap v7-home-kicker v7-flip">
     <h2 id="how2-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={title2[0]} /></span> <span class="v7-line"><span set:html={title2[1]} /></span></h2>
   </div>
 </section>
 
-<section class="v7-sec v7-home-page" id="control" aria-labelledby="control-h">
+<section class="v7-sec v7-flip" id="control" aria-labelledby="control-h">
   <div class="v7-wrap v7-home-split">
     <div class="v7-home-copy" data-v7-stagger="80">
       <h2 class="v7-h2" id="control-h" data-v7-reveal set:html={t('control.title')} />
@@ -96,7 +96,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
   </div>
 </section>
 
-<section class="v7-sec v7-hub-sec v7-home-page" id="case-studies" aria-labelledby="cases-h">
+<section class="v7-sec v7-hub-sec v7-flip" id="case-studies" aria-labelledby="cases-h">
   <div class="v7-wrap">
     <h2 class="v7-h2" id="cases-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('cases.title')} /></span></h2>
     {t.has('cases.lead') && <p class="v7-lead v7-home-caselead" data-v7-reveal data-v7-delay="120" set:html={t('cases.lead')} />}
@@ -116,7 +116,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
   </div>
 </section>
 
-<section class="v7-sec v7-hww-sec v7-home-page" id="start-steps" aria-labelledby="steps-h">
+<section class="v7-sec v7-hww-sec v7-flip" id="start-steps" aria-labelledby="steps-h">
   <div class="v7-wrap">
     <span class="eyebrow" data-v7-reveal set:html={t('start.eyebrow')} />
     <h2 class="v7-h2 v7-hww-steps-h" id="steps-h" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={startTitle[0]} /></span> <span class="v7-line"><span set:html={startTitle[1]} /></span></h2>
@@ -143,7 +143,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
   </div>
 </section>
 
-<section class="v7-sec v7-sec--subtle v7-pp-sec v7-home-page" id="faq" aria-labelledby="faq-h">
+<section class="v7-sec v7-sec--subtle v7-pp-sec v7-flip" id="faq" aria-labelledby="faq-h">
   <div class="v7-wrap v7-pp-faq">
     <h2 id="faq-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('faq.title')} /></span></h2>
     <div class="v7-pp-qs" data-v7-stagger="80">
@@ -157,7 +157,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
   </div>
 </section>
 
-<section class="v7-sec v7-band-dark v7-cta v7-pp-cta cta-x v7-home-page" id="start" aria-labelledby="start-h" data-mark-host>
+<section class="v7-sec v7-band-dark v7-cta v7-pp-cta cta-x v7-flip" id="start" aria-labelledby="start-h" data-mark-host>
   <div class="v7-wrap cta-x-grid">
     <div class="v7-pp-ctacopy" data-v7-stagger="80">
       <h2 id="start-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={endTitle[0]} /></span> <span class="v7-line"><span set:html={endTitle[1]} /></span></h2>
@@ -284,14 +284,8 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 @media (min-width:640px){.hc-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
 @media (min-width:1100px){.hc-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}.hc{border-bottom:0}}
 @media (prefers-reduced-motion:reduce){.hc-num,.hc::after,.hc-more svg{transition:none}}
-/* Dec 2026: one idea per screen. Each home section fills the viewport, centered, and the page snaps gently between them. */
-@media (min-width:1024px) and (min-height:640px){
-  html:has(.v7-home-hero){scroll-snap-type:y proximity}
-  .v7-home-page{min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
-  .v7-home-page>.v7-wrap,.v7-home-page>.v7-wrap-wide{width:100%}
-  .v7-home-how{scroll-snap-align:start}
-  .v7-home-kicker.v7-home-page{min-height:80svh;margin-top:0}
-}
+.v7-home-how{scroll-snap-align:start}
+.v7-home-kicker.v7-flip{margin-top:0}
 /* KPI step: today's number grows to the target when the step comes into view. */
 .hx-fromto{display:flex;align-items:baseline;gap:20px;margin:0;font-family:var(--font-display);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:.95}
 .hx-from{font-size:clamp(2.25rem,1.8rem + 2vw,3.25rem);color:var(--text-muted)}

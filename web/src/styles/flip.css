@@ -1,0 +1,15 @@
+/* Page-flip layout (Dec 2026), shared by every marketing page.
+   .v7-flip      one idea per screen: the section fills the viewport, content centered, generous space.
+   .v7-flip-tall a section taller than one screen (a pinned stepper): it only snaps at its start.
+   The page snaps gently (proximity) between flips on desktop; on small or short screens sections just stack. */
+@media (min-width:1024px) and (min-height:640px){
+  html:has(.v7-flip){scroll-snap-type:y proximity;scroll-padding-top:68px}
+  .v7-flip{min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;padding-block:clamp(96px,12vh,160px)}
+  .v7-flip>.v7-wrap,.v7-flip>.v7-wrap-wide{width:100%}
+  .v7-flip-tall{scroll-snap-align:start}
+}
+@media (max-width:1023px){
+  .v7-flip{padding-block:clamp(72px,14vw,120px)}
+}
+/* Single big statement on its own screen. */
+.v7-flip-statement{font-family:var(--font-display);font-weight:700;letter-spacing:-.035em;line-height:1.02;font-size:clamp(2.5rem,1.6rem + 4vw,5.5rem);text-wrap:balance;margin:0}
