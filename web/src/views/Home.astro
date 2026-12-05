@@ -3,7 +3,8 @@
 // Page-flip layout (Dec 2026): one idea per screen (.v7-flip), short bottom-line titles, and small visuals that play
 // only when they come into view ([data-hm-play] gets .is-go; see the script at the end). Without motion they show their end state.
 // Copy: src/i18n/<locale>/home.json (case-study cards from industries.json).
-// Visuals: goal field (hero, goal-field.js), HowFrag (how it works), approval gate (control), hc case-study cards, stops track.
+// Story in five screens: 10x (hero), easy (three steps), safe (approval gate), proof (hc case-study cards), start.
+// Visuals: goal field (hero, goal-field.js), HowFrag (the steps), approval gate (control), hc cards.
 import Layout from '../layouts/Layout.astro';
 import Sprite from '../components/v7/Sprite.astro';
 import HowFrag from '../components/home/HowFrag.astro';
@@ -15,28 +16,19 @@ import { pageCtx } from '../i18n/page';
 
 const { t, u } = pageCtx(Astro, 'home');
 type Step = { label: string; sents?: string[]; h3?: string; p?: string };
-type Stop = { name: string; tag: string; line: string };
 type Card = { slug: string; tone: string; icon: string; name: string; pain: string; goal: string; hl: string; pillTone: string; pill: string; avatar: string; who: string; sr: string };
 const h1 = t.raw<string[]>('hero.h1');
 const goal = t.raw<Record<string, string>>('hero.goal');
 const steps = [t.raw<Step>('how.xray'), ...t.raw<Step[]>('how.steps')];
-const HOW = [{ tone: 'you' }, { tone: 'you' }, { tone: 'mate' }, { tone: 'ok' }, { tone: 'you' }];
+const HOW = [{ tone: 'you' }, { tone: 'you' }, { tone: 'mate' }];
 const frags = t.raw<any>('how.frags');
-const title2 = t.raw<string[]>('how.title2');
 const flow = t.raw<string[]>('control.flow');
 const checks = t.raw<string[]>('control.checks');
 const cards = t.raw<Card[]>('industries:cards');
-const startTitle = t.raw<string[]>('start.title');
-const stops = t.raw<Stop[]>('start.stops');
-const STOP_TONE = ['you', 'mate', 'ok'];
-const qs = t.raw<[string, string][]>('faq.qs');
 const endTitle = t.raw<string[]>('end.title');
 const tick = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9"/></svg>';
-// FAQ copy may carry inline HTML (&nbsp;, <bdi>); structured data wants plain text.
-const plain = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
-const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) };
 ---
-<Layout title={t('meta.title')} description={t('meta.description')} ogTitle={t.has('meta.ogTitle') ? t('meta.ogTitle') : undefined} schema={[faqLd]}>
+<Layout title={t('meta.title')} description={t('meta.description')} ogTitle={t.has('meta.ogTitle') ? t('meta.ogTitle') : undefined}>
 <Sprite />
 
 <section class="v7-band-dark v7-hero v7-home-hero v7-home-front gf v7-flip" id="top" aria-labelledby="hero-h1" data-gf-host>
@@ -69,15 +61,10 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
   </div>
 </section>
 
-<section class="v7-sec v7-flip hm-say" id="mate" aria-labelledby="how2-h">
-  <div class="v7-wrap">
-    <h2 id="how2-h" class="v7-flip-statement" data-v7-reveal="mask"><span class="v7-line"><span class="hm-say-dim" set:html={title2[0]} /></span> <span class="v7-line"><span set:html={title2[1]} /></span></h2>
-  </div>
-</section>
-
-<section class="v7-sec v7-sec--subtle v7-flip hm-control" id="control" aria-labelledby="control-h">
+<section class="v7-sec v7-flip hm-control" id="control" aria-labelledby="control-h">
   <div class="v7-wrap hm-center">
-    <h2 class="v7-h2" id="control-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('control.title')} /></span></h2>
+    <span class="eyebrow" data-v7-reveal set:html={t('control.eyebrow')} />
+    <h2 class="v7-h2" id="control-h" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={t('control.title')} /></span></h2>
     <div class="hm-gate" role="img" aria-label={t('control.alt')} data-hm-play>
       <span class="hm-gate-seg" data-n="1" aria-hidden="true"><i></i></span>
       <span class="hm-gate-seg" data-n="2" aria-hidden="true"><i></i></span>
@@ -94,7 +81,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
   </div>
 </section>
 
-<section class="v7-sec v7-hub-sec v7-flip" id="case-studies" aria-labelledby="cases-h">
+<section class="v7-sec v7-sec--subtle v7-hub-sec v7-flip" id="case-studies" aria-labelledby="cases-h">
   <div class="v7-wrap">
     <h2 class="v7-h2 hm-wide-h" id="cases-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('cases.title')} /></span></h2>
     <div class="v7-hub-gridhead" data-v7-reveal="fade" data-v7-delay="160"><span class="v7-preview-tag" set:html={t('industries:sampleGoals')} /></div>
@@ -102,7 +89,6 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
       {cards.map((c, i) => (<Fragment>
       <a class="hc" href={u(`/industries/${c.slug}/`)} data-tone={c.tone} data-v7-reveal style={`--i:${i};--v:${parseInt(c.hl, 10) / 100}`}>
         <span class="hc-ind"><i aria-hidden="true"></i><Fragment set:html={c.name} /></span>
-        <h3 class="hc-pain" set:html={c.pain} />
         <span class="hc-num" aria-hidden="true" data-hm-count={parseInt(c.hl, 10)} data-hm-from="0" data-hm-delay={200 + i * 120}>{c.hl}</span>
         <span class="hc-bar" aria-hidden="true"><i></i></span>
         <span class="hc-goal" aria-hidden="true" set:html={c.goal.replace(/[\s ]*·[\s ]*$/, '')} />
@@ -114,42 +100,11 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
   </div>
 </section>
 
-<section class="v7-sec v7-sec--subtle v7-flip hm-start" id="start-steps" aria-labelledby="steps-h">
-  <div class="v7-wrap">
-    <h2 class="v7-h2 hm-wide-h" id="steps-h" data-v7-reveal="mask"><span class="v7-line"><span set:html={startTitle[0]} /></span> <span class="v7-line"><span class="hm-say-dim" set:html={startTitle[1]} /></span></h2>
-    <ol class="hm-stops" data-hm-play>
-      {stops.map((s, i) => (
-      <li class="hm-stop" data-tone={STOP_TONE[i]} style={`--i:${i}`}>
-        <span class="hm-stop-dot" aria-hidden="true"></span>
-        <h3 class="hm-stop-name" set:html={s.name} />
-        <p class="hm-stop-tag" set:html={s.tag} />
-        <p class="hm-stop-line" set:html={s.line} />
-      </li>
-      ))}
-    </ol>
-    <p class="hm-fine" data-v7-reveal data-v7-delay="200" set:html={t('start.fine')} />
-  </div>
-</section>
-
-<section class="v7-sec v7-pp-sec v7-flip" id="faq" aria-labelledby="faq-h">
-  <div class="v7-wrap v7-pp-faq">
-    <h2 id="faq-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={t('faq.title')} /></span></h2>
-    <div class="v7-pp-qs" data-v7-stagger="80">
-      {qs.map(([q, a], i) => (
-      <details class="v7-pp-q" open={i === 0} data-v7-reveal>
-        <summary><Fragment set:html={q} /><span class="v7-pp-plus" aria-hidden="true"></span></summary>
-        <p set:html={a} />
-      </details>
-      ))}
-    </div>
-  </div>
-</section>
-
 <section class="v7-sec v7-band-dark v7-cta v7-pp-cta cta-x v7-flip" id="start" aria-labelledby="start-h" data-mark-host>
   <div class="v7-wrap cta-x-grid">
     <div class="v7-pp-ctacopy" data-v7-stagger="80">
       <h2 id="start-h" class="v7-h2" data-v7-reveal="mask"><span class="v7-line"><span set:html={endTitle[0]} /></span> <span class="v7-line"><span set:html={endTitle[1]} /></span></h2>
-      <p class="v7-micro" data-v7-reveal data-v7-delay="120" set:html={t('hero.micro')} />
+      <p class="v7-micro" data-v7-reveal data-v7-delay="120" set:html={t('end.fine')} />
       <div class="v7-actions" data-v7-reveal data-v7-delay="160"><a class="btn btn-primary btn-lg" href={u('/contact/')} set:html={t('common:connect')} /></div>
     </div>
     <CtaMark />
@@ -196,15 +151,11 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 .v7-home-hero .v7-lead{margin-top:36px}
 @media (max-width:759px){.v7-home-hero .v7-lead{margin-top:24px}}
 
-/* ---- How it works: one pinned stepper, five steps; each step's visual sits centred beside its sentence. ---- */
+/* ---- How it works: one pinned stepper, three steps; each step's visual sits centred beside its sentence. ---- */
 .v7-home-how{scroll-snap-align:start}
 .v7-how-head{margin-bottom:48px}
 .v7-how-head .v7-h2{margin-top:12px}
 .v7-how[data-mode=pinned]>.v7-how-head{grid-column:1 / -1;grid-row:1}
-.v7-how[data-mode=pinned] .v7-how-step[data-step="4"]{grid-row:5}
-.v7-how[data-mode=pinned] .v7-how-step[data-step="5"]{grid-row:6}
-.v7-how[data-mode=pinned] .v7-how-rail{grid-row:2 / span 5}
-.v7-how[data-mode=pinned] .v7-how-win{grid-row:2 / span 5}
 .v7-how[data-mode=pinned] .v7-how-step .v7-h3{font-size:clamp(1.75rem,1.2rem + 1.4vw,2.5rem);line-height:1.12;letter-spacing:-.02em;max-width:16ch}
 .v7-how-frag{margin-top:28px}
 .v7-home-how .v7-how[data-mode=pinned] .v7-how-win{top:calc(55vh - 170px)}
@@ -212,7 +163,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
    shows (S1.js activates a step as its heading rises past 55% of the viewport, just before it sticks). The rows keep
    their height (set on the grid, so a step box is only as tall as the visual and both leave together), so each step
    still owns its stretch of scroll; the rail goes, since the steps now overlap. */
-.v7-home-how .v7-how[data-mode=pinned]{grid-template-rows:auto max(48vh,340px) repeat(4,max(72vh,640px))}
+.v7-home-how .v7-how[data-mode=pinned]{grid-template-rows:auto max(48vh,340px) repeat(2,max(72vh,640px))}
 .v7-home-how .v7-how[data-mode=pinned] .v7-how-step{position:sticky;top:calc(55vh - 170px);justify-content:flex-start;align-self:start;min-height:340px;
   opacity:1;visibility:visible;transition:opacity 320ms var(--ease-out) 60ms,visibility 0s}
 .v7-home-how .v7-how[data-mode=pinned] .v7-how-step:not([data-active]){opacity:0;visibility:hidden;transition:opacity 160ms ease-in,visibility 0s 160ms}
@@ -257,26 +208,6 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 .hx-sys{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:56px}
 .hx-sys li{display:flex;align-items:center;gap:12px;font-size:1.125rem;font-weight:600;transition:opacity 400ms var(--ease-out) calc(700ms + var(--i) * 140ms),translate 400ms var(--ease-out) calc(700ms + var(--i) * 140ms)}
 .hx-sys li i{width:10px;height:10px;border-radius:50%;background:var(--hx-m)}
-/* 4 Daily check: the week's line draws toward the dashed target, the last dot is today. */
-.hx-now{display:flex;align-items:baseline;gap:16px;margin:0;flex-wrap:wrap}
-.hx-now b{font-family:var(--font-display);font-size:clamp(3rem,2.4rem + 3vw,4.5rem);font-weight:700;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--hx-m)}
-.hx-now span{font:500 13px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
-.hx-chart{display:block;width:100%;height:auto;margin-top:20px;overflow:visible}
-[dir=rtl] .hx-chart{transform:scaleX(-1)}
-.hx-target{stroke:var(--text-muted);stroke-width:1.5;stroke-dasharray:4 6;opacity:.6}
-.hx-line{fill:none;stroke:var(--hx-m);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1300ms var(--ease-out) 300ms}
-.hx-day{fill:var(--hx-m);transition:opacity 250ms var(--ease-out) calc(300ms + var(--i) * 180ms)}
-.hx-day[data-last]{fill:var(--hx-m);stroke:color-mix(in srgb,var(--hx-m) 25%,transparent);stroke-width:8}
-.hx-axis{display:flex;justify-content:space-between;margin:12px 0 0;font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
-/* 5 Rule: the first case waits for a person (amber, then a check), the next ones pass on their own (teal). */
-.hx-rule{display:flex;align-items:center;gap:18px}
-.hx-ask{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--hx-c);box-shadow:0 0 0 8px color-mix(in srgb,var(--hx-c) 18%,transparent)}
-.hx-ask svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 400ms var(--ease-out) 700ms}
-.hx-runs{display:flex;align-items:center;gap:14px;padding-inline-start:4px;position:relative}
-.hx-runs i{width:16px;height:16px;border-radius:50%;background:var(--hx-ok);transition:background-color 300ms var(--ease-out) calc(1200ms + var(--i) * 150ms),transform 300ms var(--ease-out) calc(1200ms + var(--i) * 150ms)}
-.hx-rule-lab{display:flex;gap:18px;margin:18px 0 0;font-size:1rem;line-height:1.35}
-.hx-rule-lab span:first-child{flex:none;width:max-content;color:var(--v7-you-ink);font-weight:600}
-.hx-rule-lab span:last-child{color:var(--text-secondary);transition:opacity 400ms var(--ease-out) 1500ms}
 /* Start states, only with motion on (reduced motion and no-JS show the end state). */
 .v7-motion .hx:not(.is-go) .hx-bar i{transform:scaleX(0)}
 .v7-motion .hx:not(.is-go) .hx-track i{transform:scaleX(var(--from))}
@@ -284,20 +215,8 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 .v7-motion .hx:not(.is-go) .hx-sys li{opacity:0;translate:-8px 0}
 [dir=rtl].v7-motion .hx:not(.is-go) .hx-sys li{translate:8px 0}
 .v7-motion .hx:not(.is-go) .hx-mate i{transform:scale(.6)}
-.v7-motion .hx:not(.is-go) .hx-line{stroke-dashoffset:1}
-.v7-motion .hx:not(.is-go) .hx-day{opacity:0}
-.v7-motion .hx:not(.is-go) .hx-ask svg{stroke-dashoffset:1}
-.v7-motion .hx:not(.is-go) .hx-runs i{background:var(--border-strong);transform:scale(.7)}
-.v7-motion .hx:not(.is-go) .hx-rule-lab span:last-child{opacity:0}
-.v7-motion .hx.is-go .hx-ask{animation:hm-ping 1200ms var(--ease-out) 150ms 1 both}
 [dir=rtl] :is(.hx-bar i,.hx-track i){transform-origin:right}
 @keyframes hm-ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--amber-500) 45%,transparent)}60%{box-shadow:0 0 0 16px color-mix(in srgb,var(--amber-500) 0%,transparent)}100%{box-shadow:0 0 0 8px color-mix(in srgb,var(--amber-500) 18%,transparent)}}
-
-/* ---- Statement: one line on its own screen. ---- */
-.hm-say .v7-wrap{text-align:center}
-.hm-say .v7-flip-statement{max-width:none;font-size:clamp(2.5rem,1.4rem + 3.4vw,4.75rem)}
-.hm-say .v7-flip-statement>.v7-line{display:block}
-.hm-say-dim{color:var(--text-muted)}
 
 /* ---- You stay in charge: Mate prepares, you approve, done and logged. ---- */
 .hm-center{text-align:center}
@@ -338,12 +257,12 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
   .hm-checks{flex-direction:column;align-items:center;margin-top:56px}
 }
 
-/* ---- Case studies: one industry, one pain, one big number that counts up over its bar. ---- */
+/* ---- Case studies: one industry, one big number that counts up over its bar. ---- */
 .hm-wide-h{max-width:none}
 /* The "Sample goals" tag sits right under the title on every width and theme: the numbers below are goals, not results. */
 #case-studies .v7-hub-gridhead{display:flex;justify-content:flex-start;margin:20px 0 0;--m-line-strong:var(--border);--m-text-3:var(--text-muted)}
 .hc-grid{display:grid;gap:0;margin-top:48px;border-top:1px solid var(--border)}
-.hc{--hc:var(--v7-you-display);position:relative;display:grid;grid-template-rows:auto auto 1fr auto auto auto;gap:14px;padding:28px 0 32px;
+.hc{--hc:var(--v7-you-display);position:relative;display:grid;grid-template-rows:auto 1fr auto auto auto;gap:14px;padding:28px 0 32px;
   border-bottom:1px solid var(--border);color:var(--text-primary);text-decoration:none}
 .hc[data-tone=mate]{--hc:var(--indigo-500)}
 .hc[data-tone=ok]{--hc:var(--teal-600)}
@@ -351,7 +270,6 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 [data-theme=dark] .hc[data-tone=ok]{--hc:var(--teal-400)}
 .hc-ind{display:flex;align-items:center;gap:10px;font:500 12px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
 .hc-ind i{width:8px;height:8px;border-radius:50%;background:var(--hc)}
-.hc-pain{margin:0;font-family:var(--font-display);font-size:1.375rem;font-weight:650;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
 .hc-num{align-self:end;margin-top:12px;font-family:var(--font-display);font-size:clamp(3.5rem,2.8rem + 3vw,5.25rem);font-weight:700;line-height:.9;
   letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--hc);transition:transform 500ms var(--ease-out)}
 .hc-bar{position:relative;display:block;height:6px;border-radius:3px;background:var(--surface-muted);overflow:hidden}
@@ -370,32 +288,7 @@ const faqLd = { '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': '
 @media (min-width:640px){.hc-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
 @media (min-width:1100px){.hc-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}.hc{border-bottom:0}}
 
-/* ---- Start: three stops on one line that draws across; stop at any of them. ---- */
-.hm-stops{--hs-line:var(--border-strong);list-style:none;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:80px 0 0;padding:0}
-.hm-stops::before,.hm-stops::after{content:"";position:absolute;top:11px;height:2px;inset-inline-start:11px;inset-inline-end:calc((100% - 64px) / 3 - 11px);border-radius:2px;background:var(--border)}
-.hm-stops::after{background:linear-gradient(90deg,var(--amber-500),var(--indigo-500),var(--teal-500));transform-origin:left;transition:transform 1500ms var(--ease-out) 200ms}
-[dir=rtl] .hm-stops::after{background:linear-gradient(-90deg,var(--amber-500),var(--indigo-500),var(--teal-500));transform-origin:right}
-.hm-stop{--hs:var(--amber-500);position:relative;display:flex;flex-direction:column;gap:10px}
-.hm-stop[data-tone=mate]{--hs:var(--indigo-500)}
-.hm-stop[data-tone=ok]{--hs:var(--teal-500)}
-.hm-stop-dot{position:relative;z-index:1;width:24px;height:24px;margin-bottom:22px;border-radius:50%;background:var(--hs);box-shadow:0 0 0 6px var(--surface-subtle);transition:transform 400ms var(--ease-out) calc(200ms + var(--i) * 600ms)}
-.hm-stop-name{margin:0;font-family:var(--font-display);font-size:clamp(1.75rem,1.3rem + 1.2vw,2.5rem);font-weight:700;letter-spacing:-.025em;line-height:1.05}
-.hm-stop-tag{margin:0;font:500 12px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
-.hm-stop-line{margin:6px 0 0;font-size:1.0625rem;line-height:1.45;color:var(--text-secondary);max-width:26ch}
-.hm-stop :is(.hm-stop-name,.hm-stop-tag,.hm-stop-line){transition:opacity 500ms var(--ease-out) calc(300ms + var(--i) * 600ms),translate 500ms var(--ease-out) calc(300ms + var(--i) * 600ms)}
-.v7-motion .hm-stops:not(.is-go)::after{transform:scaleX(0)}
-.v7-motion .hm-stops:not(.is-go) .hm-stop-dot{transform:scale(0)}
-.v7-motion .hm-stops:not(.is-go) .hm-stop :is(.hm-stop-name,.hm-stop-tag,.hm-stop-line){opacity:0;translate:0 10px}
-.hm-fine{margin:64px 0 0;font:500 13px/1.4 var(--font-mono);letter-spacing:.04em;color:var(--text-muted)}
-@media (max-width:759px){
-  .hm-stops{grid-template-columns:1fr;gap:40px;margin-top:56px;padding-inline-start:44px}
-  .hm-stops::before,.hm-stops::after{top:12px;bottom:auto;height:calc(100% - 120px);width:2px;inset-inline-start:11px;inset-inline-end:auto}
-  .hm-stops::after{background:linear-gradient(180deg,var(--amber-500),var(--indigo-500),var(--teal-500));transform-origin:top}
-  [dir=rtl] .hm-stops::after{background:linear-gradient(180deg,var(--amber-500),var(--indigo-500),var(--teal-500));transform-origin:top}
-  .v7-motion .hm-stops:not(.is-go)::after{transform:scaleY(0)}
-  .hm-stop-dot{position:absolute;inset-inline-start:-44px;top:0;margin:0}
-}
 @media (prefers-reduced-motion:reduce){
-  .hx *,.hm-gate *,.hm-stops,.hm-stops *,.hm-stops::after,.hc-bar i,.hc-num,.hc::after,.hc-more svg{transition:none!important;animation:none!important}
+  .hx *,.hm-gate *,.hc-bar i,.hc-num,.hc::after,.hc-more svg{transition:none!important;animation:none!important}
 }
 </style>
