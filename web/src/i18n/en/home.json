@@ -22,10 +22,10 @@
   },
   "how": {
     "eyebrow": "How it works",
-    "title": "Five steps from bottleneck to target.",
+    "title": "Five steps to your number.",
     "xray": {
-      "label": "1 · X-ray",
-      "h3": "One day on site. A ranked fix list."
+      "label": "1",
+      "h3": "MateOS connects and finds your biggest wins."
     },
     "title2": [
       "Other AI answers questions.",
@@ -33,30 +33,25 @@
     ],
     "steps": [
       {
-        "label": "2 · Set the KPIs",
-        "sents": [
-          "One number.",
-          "One date."
-        ],
-        "p": "Usually a KPI you already track."
+        "label": "2",
+        "h3": "Pick one number to move."
       },
       {
-        "label": "3 · Build",
-        "h3": "Built inside the systems you have.",
-        "p": "You approve before anything goes live."
+        "label": "3",
+        "h3": "Mate builds it in your systems."
       },
       {
-        "label": "4 · Measure",
-        "h3": "Tracked daily. Fixed when it drifts."
+        "label": "4",
+        "h3": "MateOS checks it every day."
       },
       {
-        "label": "5 · Improve",
-        "h3": "You decide once. It becomes a rule."
+        "label": "5",
+        "h3": "Every exception becomes a rule."
       }
     ],
     "frags": {
       "xray": {
-        "tag": "Ranked by payback",
+        "tag": "Ranked by impact",
         "start": "Start here",
         "rows": [
           "Quote turnaround",
@@ -65,10 +60,10 @@
         ]
       },
       "kpi": {
-        "num": "90%",
-        "line": "of quotes out within 4 hours",
-        "date": "By January 15",
-        "base": "Today 31%"
+        "line": "Quotes out within 4 hours",
+        "from": "31",
+        "to": "90",
+        "date": "By January 15"
       },
       "build": {
         "tag": "Built by Mate · 3 of 7 steps",
@@ -92,8 +87,8 @@
         "tag": "Quotes out within 4 h",
         "num": "78%",
         "of": "Target 90%",
-        "drift": "Drops on Mondays after 16:00",
-        "fix": "Mate proposes a second approver on Mondays"
+        "drift": "Mondays lag",
+        "fix": "Fix proposed: a second approver"
       },
       "improve": {
         "case": "Discount over 10%",
@@ -101,8 +96,8 @@
         "rule": "Rule R-02: up to 12% for repeat customers"
       },
       "alt": [
-        "Sample X-ray: three processes ranked by payback, quote turnaround first.",
-        "Sample goal: 90% of quotes out within 4 hours by January 15, from 31% today.",
+        "Sample X-ray: three processes ranked by impact, quote turnaround first.",
+        "Sample goal: quotes out within 4 hours, from 31% today to 90% by January 15.",
         "Sample build: a quote request arrives, stock is checked read-only, and Dana approves discounts over 10% on WhatsApp.",
         "Sample measure: 78% of quotes out within 4 hours against a 90% target, with a proposed fix for Monday afternoons.",
         "Sample improvement: Dana decides a discount exception once and it becomes a rule."
@@ -111,39 +106,34 @@
   },
   "control": {
     "title": "You stay in charge.",
-    "lead": "A person approves what matters. Everything is logged.",
     "people": "People",
     "platform": "Platform",
     "peopleChecks": [
-      "A named person approves what matters",
-      "An agreed stop rule pauses any flow",
-      "A real person you can call"
+      "A person approves what matters",
+      "A stop rule pauses any flow"
     ],
     "platformChecks": [
-      "Read-only by default",
-      "Minimum access between components",
-      "Every access logged, with alerts",
-      "Runs inside your environment",
-      "Audit trail built to Israel’s Privacy Amendment 13"
+      "Read-only, inside your environment",
+      "Every action logged"
     ],
     "link": "Security and control"
   },
   "start": {
     "eyebrow": "How to start",
     "title": [
-      "Start with a one-day X-ray.",
+      "Start with an X-ray.",
       "Stop at any step."
     ],
     "stops": [
       {
         "name": "X-ray",
         "tag": "From $990",
-        "line": "Every process ranked by payback."
+        "line": "We connect. MateOS ranks your biggest wins."
       },
       {
         "name": "Pilot",
         "tag": "Priced per process",
-        "line": "One process. One number. Four weeks.",
+        "line": "One process. Four weeks.",
         "weeksLabel": "Week 1: baseline. Weeks 2 and 3: build and test. Week 4: live.",
         "weeks": [
           "Baseline",
@@ -154,14 +144,13 @@
       {
         "name": "Processes on MateOS",
         "tag": "Priced per process",
-        "line": "Add the next process when this one pays."
+        "line": "Add the next when this one pays."
       }
     ],
     "fine": "Part of our fee depends on hitting the number."
   },
   "cases": {
-    "title": "Real problems. Solved in weeks.",
-    "lead": "Four examples from our clients’ industries."
+    "title": "Real problems. Solved in weeks."
   },
   "faq": {
     "title": "Questions owners ask.",

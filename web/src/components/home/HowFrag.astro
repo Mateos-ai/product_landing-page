@@ -19,8 +19,10 @@ const spark = '0,34 14,30 28,33 42,24 56,27 70,18 84,22 98,12 112,15 126,8';
     </ol>
   </Fragment>)}
   {i === 2 && (<Fragment>
-    <p class="hx-big"><b>{f.kpi.num}</b><span>{f.kpi.line}</span></p>
-    <p class="hx-meta"><span>{f.kpi.date}</span><span>{f.kpi.base}</span></p>
+    <p class="hx-tag">{f.kpi.line}</p>
+    <p class="hx-fromto"><span class="hx-from">{f.kpi.from}%</span><span class="hx-arrow" aria-hidden="true"></span><b class="hx-to" data-count={f.kpi.to}>{f.kpi.to}%</b></p>
+    <span class="hx-track" style={`--from:${f.kpi.from / 100};--to:${f.kpi.to / 100}`} aria-hidden="true"><i></i></span>
+    <p class="hx-meta"><span>{f.kpi.date}</span></p>
   </Fragment>)}
   {i === 3 && (<Fragment>
     <p class="hx-tag">{f.build.tag}</p>
