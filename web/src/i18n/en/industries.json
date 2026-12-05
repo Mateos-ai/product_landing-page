@@ -8,7 +8,7 @@
     "Real <br class=\"v7-h1-br\">problems.",
     "Solved in weeks."
   ],
-  "lead": "Examples, not the full list: owner-led companies that run on documents, phone calls and memory.",
+  "lead": "Companies that run on paper, phone calls and memory.",
   "steps": {
     "goal": "Set the goal",
     "flows": "Mate builds the flows",
@@ -86,12 +86,12 @@
     {
       "icon": "inbox",
       "title": "Document capture.",
-      "body": "Envelopes, PDFs, emails and WhatsApp, read into your system."
+      "body": "Paper, PDF, email and WhatsApp, into your system."
     },
     {
       "icon": "send",
       "title": "Notify and send.",
-      "body": "One clear, logged message to every supplier, customer or driver."
+      "body": "One logged message to every supplier, customer or driver."
     },
     {
       "icon": "chat",

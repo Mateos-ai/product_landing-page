@@ -11,7 +11,7 @@
       "Inside your<br> environment.",
       "A person<br class=\"v7-sec-br\"> wherever<br> it’s needed."
     ],
-    "lead": "Read-only by default. The questions a CTO asks on the second call, answered here.",
+    "lead": "Read-only by default. Your CTO’s questions, answered.",
     "cta": "Start with an X-ray",
     "questionnaire": "Send your security questionnaire",
     "ring": "Your environment",
@@ -54,19 +54,19 @@
     "cards": [
       {
         "t": "Access.",
-        "p": "Read-only on your systems unless you decide otherwise, per system. No write access to your core system in a pilot."
+        "p": "Read-only unless you decide otherwise. No writes to your core system in a pilot."
       },
       {
         "t": "What leaves.",
-        "p": "Written down before we connect anything: which fields, to which service, for what."
+        "p": "Fields, service and purpose, written down before we connect."
       },
       {
         "t": "Who approves.",
-        "p": "A named person per process. Mate proposes, the person approves."
+        "p": "A named person per process."
       },
       {
         "t": "What is logged.",
-        "p": "Every run, action, decision and rule change, with a date and a name."
+        "p": "Every run, action and rule change, with a date and a name."
       }
     ],
     "big": [
@@ -89,18 +89,18 @@
       "A named responsible person on our side",
       "Processing inside your environment"
     ],
-    "doc": "We document the data flows of each process before it goes live, and hand them to you."
+    "doc": "Each process’s data flows, documented and handed to you before go-live."
   },
   "quest": {
     "title": "Security questionnaire?",
-    "p": "We answer it before the agreement is signed. Send it with the name of its owner on your side.",
+    "p": "We answer it before you sign.",
     "email": "hello@mateos.ai"
   },
   "start": {
     "title": [
-      "It’s your company.",
+      "Start with an X-ray.",
       "Your move."
     ],
-    "lead": "Start with an X-ray: one day on site with the people who do the work, or one small agent. Every process ranked by payback. From&nbsp;$990."
+    "lead": "One day on site. Every process ranked by payback. From&nbsp;$990."
   }
 }

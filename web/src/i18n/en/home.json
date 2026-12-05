@@ -2,14 +2,14 @@
   "meta": {
     "title": "Mateos · AI process automation for owner-led companies",
     "ogTitle": "Mateos · Your company. 10x better.",
-    "description": "We X-ray your business, set the numbers that matter and build AI flows to reach them inside the ERP, mailbox, WhatsApp and Excel you already use. From $990."
+    "description": "AI that runs your back-office processes inside the ERP, email, WhatsApp and Excel you already use. Measured on your numbers. X-ray from $990."
   },
   "hero": {
     "h1": [
-      "Your company.",
-      "10x better."
+      "AI that runs your processes.",
+      "Measured on your numbers."
     ],
-    "lead": "We X-ray your business, set the numbers that matter and build the flows to reach them. Then we measure and improve, every week.",
+    "lead": "Inside the ERP, email, WhatsApp and Excel you already use.",
     "micro": "For owner-led companies of 20 to 1,000 people. X-ray&nbsp;from&nbsp;$990.",
     "goal": {
       "label": "Quotes out within 4 hours",
@@ -22,11 +22,10 @@
   },
   "how": {
     "eyebrow": "How it works",
-    "title": "From X-ray to 10x, in five steps.",
+    "title": "Five steps from bottleneck to target.",
     "xray": {
       "label": "1 · X-ray",
-      "h3": "One day on site. One ranked list.",
-      "p": "Not a workshop, not a questionnaire. With the people who do the work, we map the process as it really runs, time every station and rank what to fix by payback."
+      "h3": "One day on site. A ranked fix list."
     },
     "title2": [
       "Other AI answers questions.",
@@ -36,25 +35,23 @@
       {
         "label": "2 · Set the KPIs",
         "sents": [
-          "A number and a date.",
-          "That’s the spec."
+          "One number.",
+          "One date."
         ],
-        "p": "We set the KPI with you, usually one you already watch. Mate turns it into a metric, a baseline and a deadline."
+        "p": "Usually a KPI you already track."
       },
       {
         "label": "3 · Build",
-        "h3": "Built back from the goal.",
-        "p": "Mate drafts every step inside the ERP, mailbox, WhatsApp and Excel you already use. You approve it before anything goes live."
+        "h3": "Built inside the systems you have.",
+        "p": "You approve before anything goes live."
       },
       {
         "label": "4 · Measure",
-        "h3": "Checked every day.",
-        "p": "When the number drifts, Mate shows why and proposes a fix. Estimates stay labeled until your data confirms them."
+        "h3": "Tracked daily. Fixed when it drifts."
       },
       {
         "label": "5 · Improve",
-        "h3": "Every exception becomes a rule.",
-        "p": "When no rule covers a case, the person you name decides once, and it stays decided."
+        "h3": "You decide once. It becomes a rule."
       }
     ],
     "frags": {
@@ -114,39 +111,39 @@
   },
   "control": {
     "title": "You stay in charge.",
-    "lead": "People where judgment is needed. Control built into the platform everywhere else.",
+    "lead": "A person approves what matters. Everything is logged.",
     "people": "People",
     "platform": "Platform",
     "peopleChecks": [
       "A named person approves what matters",
-      "A stop rule, agreed up front, pauses any flow",
-      "A person you can call, always"
+      "An agreed stop rule pauses any flow",
+      "A real person you can call"
     ],
     "platformChecks": [
-      "Read-only by default, write access per system",
-      "Access controlled between every component",
-      "Every access logged and monitored, with alerts on unusual access and intrusion attempts",
+      "Read-only by default",
+      "Minimum access between components",
+      "Every access logged, with alerts",
       "Runs inside your environment",
-      "Full audit trail, built to Israel’s Privacy Amendment 13"
+      "Audit trail built to Israel’s Privacy Amendment 13"
     ],
     "link": "Security and control"
   },
   "start": {
     "eyebrow": "How to start",
     "title": [
-      "Start with an X-ray.",
+      "Start with a one-day X-ray.",
       "Stop at any step."
     ],
     "stops": [
       {
         "name": "X-ray",
         "tag": "From $990",
-        "line": "One day on site, or one small agent. Every process ranked by payback."
+        "line": "Every process ranked by payback."
       },
       {
         "name": "Pilot",
         "tag": "Priced per process",
-        "line": "One process, one number, four weeks.",
+        "line": "One process. One number. Four weeks.",
         "weeksLabel": "Week 1: baseline. Weeks 2 and 3: build and test. Week 4: live.",
         "weeks": [
           "Baseline",
@@ -157,39 +154,39 @@
       {
         "name": "Processes on MateOS",
         "tag": "Priced per process",
-        "line": "As many as you need. Each number funds the next."
+        "line": "Add the next process when this one pays."
       }
     ],
     "fine": "Part of our fee depends on hitting the number."
   },
   "cases": {
     "title": "Real problems. Solved in weeks.",
-    "lead": "Examples, not the full list."
+    "lead": "Four examples from our clients’ industries."
   },
   "faq": {
     "title": "Questions owners ask.",
     "qs": [
       [
         "What if Mate isn’t sure?",
-        "It stops and asks the person you name. Their answer can become a rule."
+        "It asks the person you named. Their answer becomes a rule."
       ],
       [
         "What if it makes a mistake?",
-        "In a pilot, a person approves every output first. A stop rule, agreed up front, pauses it. Approval steps come off only where the numbers say it is safe."
+        "In a pilot, a person approves every output. Checks come off only when the numbers say it’s safe."
       ],
       [
         "Do we need a tech team?",
-        "No. We build and run it with you, inside the systems you already have."
+        "No. We build and run it with you."
       ],
       [
         "What does it cost?",
-        "An X-ray starts at $990. Pilots and processes are priced per process, and part of our fee depends on hitting the number."
+        "X-ray from $990. Then priced per process, partly on results."
       ]
     ]
   },
   "end": {
     "title": [
-      "It’s your company.",
+      "Start with an X-ray.",
       "Your move."
     ]
   }

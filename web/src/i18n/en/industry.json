@@ -9,15 +9,15 @@
     "ctaXray": "Start with an X-ray",
     "ctaTour": "Take the tour",
     "micro": "<span class=\"v7-sent\">A person wherever it’s needed.</span> <span class=\"v7-sent\">X-ray&nbsp;from&nbsp;$990.</span>",
-    "startH2": "Where we start.",
+    "startH2": "What we automate first.",
     "security": "Security and control",
-    "fieldH2": "One room we sat in.",
+    "fieldH2": "What we found on site.",
     "allIndustries": "All case studies",
     "moveH2": [
-      "It’s your company.",
+      "Start with an X-ray.",
       "Your move."
     ],
-    "moveP": "Start with an X-ray. One day on site, every process ranked by payback. From&nbsp;$990.",
+    "moveP": "One day on site. From&nbsp;$990.",
     "ctaTalk": "Contact us"
   },
   "pages": {
@@ -32,21 +32,21 @@
         "The claims <br class=\"v7-ind-br\" data-v7-hide=\"596-866\">department <br class=\"v7-ind-br\" data-v7-hide=\"390-1023\">reads.",
         "By hand."
       ],
-      "lead": "Opening, sorting, reading, writing letters. Most of the day is reading.",
+      "lead": "Most of the day goes to reading files.",
       "hurts": {
         "label": "Where the time goes",
         "h2": [
-          "Six stations.",
-          "One eats the day."
+          "Six steps.",
+          "Reading eats the day."
         ],
-        "line": "Reading the case takes three times longer than any other station.",
+        "line": "Reading takes three times longer than any other step.",
         "cap": "Estimate from team interviews."
       },
       "start": [
         {
           "icon": "doc",
           "title": "Case summaries.",
-          "body": "A summary per case, by policy chapter, before the adjuster opens the file."
+          "body": "Ready before the adjuster opens the file."
         },
         {
           "icon": "mail",
@@ -55,8 +55,8 @@
         },
         {
           "icon": "search",
-          "title": "Readable or not.",
-          "body": "Which document types the system reads, tested on your files, inside your tenant."
+          "title": "What it can read.",
+          "body": "Tested on your files, inside your tenant."
         }
       ],
       "control": {
@@ -108,7 +108,7 @@
         "A plant that <br class=\"v7-ind-br\" data-v7-hide=\"528-1023\">runs on paper,",
         "phone calls <br class=\"v7-ind-br\" data-v7-hide=\"508-1023\">and memory."
       ],
-      "lead": "We don’t touch the machines. We take the typing, calls and copying around them.",
+      "lead": "We take the typing, calls and copying. Not the machines.",
       "hurts": {
         "label": "Where the time goes",
         "h2": "The rep already lives on WhatsApp.",
@@ -118,17 +118,17 @@
         {
           "icon": "chat",
           "title": "An answer over the ERP.",
-          "body": "A rep asks on WhatsApp. The answer comes from the ERP in seconds."
+          "body": "Ask on WhatsApp. Get the ERP answer in seconds."
         },
         {
           "icon": "inbox",
           "title": "Order intake.",
-          "body": "Envelopes, PDFs and emails read into the order system."
+          "body": "Paper, PDF and email, into the order system."
         },
         {
           "icon": "doc",
           "title": "Quotes from drawings.",
-          "body": "The drawing read, parts and operations listed, the quote drafted for the estimator."
+          "body": "Drawing in, draft quote out. The estimator approves."
         }
       ],
       "control": {
@@ -179,25 +179,25 @@
         "marketing <span class=\"v7-ind-acc\">run</span>",
         "<span class=\"v7-ind-acc\">on documents.</span>"
       ],
-      "lead": "Supplier payments, tenders, parking and storage, guarantees, handover. All by hand.",
+      "lead": "Payments, tenders, parking, handover. All by hand.",
       "hurts": {
         "label": "Built on what you own",
         "h2": [
           "Copilot, Power&nbsp;Automate, SharePoint.",
           "Already paid for."
         ],
-        "line": "No new database, no new servers. Your IT team sees every step."
+        "line": "Nothing new to install. Your IT team sees every step."
       },
       "start": [
         {
           "icon": "send",
           "title": "Supplier payment notices.",
-          "body": "One email per supplier each month: paid, by which company, for which project."
+          "body": "One email per supplier, every month."
         },
         {
           "icon": "building",
           "title": "Parking and storage.",
-          "body": "Assigned from the building files by your rules, with an exceptions list."
+          "body": "Assigned by your rules. Exceptions listed."
         },
         {
           "icon": "shield",
@@ -251,17 +251,17 @@
         "in one person’s",
         "head <span class=\"v7-ind-acc\">at 4am.</span>"
       ],
-      "lead": "Routes, capacity, receiving hours, who drives where. When he’s away, the plan is worse.",
+      "lead": "When he’s away, the plan is worse.",
       "hurts": {
         "label": "Suggest, not decide",
         "h2": "Tomorrow’s plan, drafted tonight.",
-        "line": "Mate drafts the routes from your rules and history. The manager approves before anything goes out."
+        "line": "Drafted from your rules and history. The manager approves."
       },
       "start": [
         {
           "icon": "flow",
           "title": "The daily plan.",
-          "body": "Drafted every evening, by driver and round, with a reason per stop."
+          "body": "Every evening, by driver, with a reason per stop."
         },
         {
           "icon": "rules",
@@ -271,7 +271,7 @@
         {
           "icon": "inbox",
           "title": "Order desk and collections.",
-          "body": "Open lines, missing documents and late invoices, chased with approval."
+          "body": "Late invoices and missing documents, chased with approval."
         }
       ],
       "control": {
@@ -298,7 +298,7 @@
         "fx": "clock",
         "big": "04:00",
         "sr": "04:00",
-        "body": "One man’s head held tomorrow’s delivery routes. Our system built the same plan from history.",
+        "body": "Tomorrow’s routes lived in one man’s head. We rebuilt them from history.",
         "q": "Medical equipment distributor. Prototype tested on past data."
       },
       "goal": {

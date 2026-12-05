@@ -7,19 +7,19 @@
   "head": {
     "eyebrow": "Careers",
     "h1": "Build the machine.",
-    "lead": "Four people on the machine today. We hire ahead of demand, not behind it, and every hire sits in client rooms within the first month."
+    "lead": "Four people today. Every hire works in client rooms in month one."
   },
   "open": {
     "eyebrow": "Open roles",
     "title": "Two roles open now.",
-    "lead": "Both roles are hands-on. You will be on site with the people who do the work, and you will ship inside the client's own environment.",
+    "lead": "Both hands-on, on site, inside the client’s systems.",
     "roles": [
       {
         "title": "Founding engineer",
         "where": "Israel, hybrid",
         "body": [
-          "Lead R&D with the CTO. Design and build the connectors, the rules engine, the exception desk and the monitoring that carry a process end to end inside a client's ERP, CRM and mailboxes.",
-          "Senior. You have shipped systems that other people depend on, and you can explain them to a plant manager."
+          "Lead R&D with the CTO: connectors, rules engine, exception desk, monitoring.",
+          "Senior. You can explain your systems to a plant manager."
         ],
         "apply": "Apply: write to hello@mateos.ai with the subject line Founding engineer."
       },
@@ -27,8 +27,8 @@
         "title": "AI Enabler",
         "where": "Israel, on site with clients",
         "body": [
-          "Not a developer role. You run the X-ray: a day on site, the map in stations, the time per station, the ranked list. Then you stay with the client through the pilot and own the number.",
-          "You have run operations or a department in a mid-size company, and you are comfortable with data, documents and systems."
+          "Not a developer role. You run the X-ray, then own the number through the pilot.",
+          "You’ve run operations or a department in a mid-size company."
         ],
         "apply": "Apply: write to hello@mateos.ai with the subject line AI Enabler."
       }
@@ -37,7 +37,7 @@
   },
   "cta": {
     "eyebrow": "Your move",
-    "title": "It's your company. Your move.",
-    "lead": "Start with an X-ray. One day on site with the people who do the work, or one small agent. Every process ranked by payback. From $990."
+    "title": "Start with an X-ray. Your move.",
+    "lead": "One day on site. From $990."
   }
 }
