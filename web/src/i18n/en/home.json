@@ -2,15 +2,14 @@
   "meta": {
     "title": "Mateos · AI process automation for owner-led companies",
     "ogTitle": "Mateos · Your company. 10x better.",
-    "description": "AI that runs your back-office processes inside the ERP, email, WhatsApp and Excel you already use. X-ray from $990."
+    "description": "AI that does your back-office work inside the ERP, email, WhatsApp and Excel you already use. You stay in charge. X-ray from $990."
   },
   "hero": {
     "h1": [
       "Your company.",
       "10x."
     ],
-    "lead": "Inside the ERP, email, WhatsApp and Excel you already use.",
-    "micro": "For owner-led companies of 20 to 1,000 people.",
+    "lead": "AI does the work. You stay in charge.",
     "goal": {
       "label": "Quotes out within 4 hours",
       "date": "By January 15",
@@ -21,37 +20,25 @@
     }
   },
   "how": {
-    "eyebrow": "How it works",
-    "title": "Five steps to your number.",
+    "eyebrow": "Easy",
+    "title": "Three steps to your number.",
     "xray": {
       "label": "1",
-      "h3": "MateOS connects and finds your biggest wins."
+      "h3": "We connect."
     },
-    "title2": [
-      "Other AI answers questions.",
-      "<span class=\"v7-mate-word\">Mate</span> does the work."
-    ],
     "steps": [
       {
         "label": "2",
-        "h3": "Pick one number to move."
+        "h3": "You pick a number."
       },
       {
         "label": "3",
-        "h3": "Mate builds it in your systems."
-      },
-      {
-        "label": "4",
-        "h3": "MateOS checks it every day."
-      },
-      {
-        "label": "5",
-        "h3": "Every exception becomes a rule."
+        "h3": "<span class=\"v7-mate-word\">Mate</span> does the work."
       }
     ],
     "frags": {
       "xray": {
-        "tag": "Ranked by impact",
+        "tag": "Your biggest wins, ranked",
         "start": "Start here",
         "rows": [
           "Quote turnaround",
@@ -74,24 +61,10 @@
           "Excel"
         ]
       },
-      "measure": {
-        "tag": "Quotes out within 4 hours",
-        "num": "78",
-        "of": "Target 90%",
-        "week": "Every day",
-        "today": "Today"
-      },
-      "improve": {
-        "case": "Discount over 10%",
-        "who": "Dana decides once",
-        "rule": "Then it’s a rule"
-      },
       "alt": [
-        "Sample X-ray: three processes ranked by impact, quote turnaround first.",
+        "Sample X-ray: your three biggest wins ranked by impact, quote turnaround first.",
         "Sample goal: quotes out within 4 hours, from 31% today to 90% by January 15.",
-        "Mate connects to your ERP, email, WhatsApp and Excel.",
-        "Sample daily check: 78% of quotes out within 4 hours, rising toward the 90% target.",
-        "Sample rule: Dana decides a discount over 10% once, then the same cases run on their own."
+        "Mate does the work inside your ERP, email, WhatsApp and Excel."
       ]
     }
   },
@@ -108,56 +81,17 @@
       "Inside your environment",
       "Every action logged"
     ],
-    "link": "Security and control"
-  },
-  "start": {
-    "title": [
-      "Start with an X-ray.",
-      "Stop at any step."
-    ],
-    "stops": [
-      {
-        "name": "X-ray",
-        "tag": "From $990",
-        "line": "MateOS ranks your biggest wins."
-      },
-      {
-        "name": "Pilot",
-        "tag": "Priced per process",
-        "line": "One process. Four weeks."
-      },
-      {
-        "name": "More processes",
-        "tag": "Priced per process",
-        "line": "Add the next when this one pays."
-      }
-    ],
-    "fine": "Part of our fee depends on hitting the number."
+    "link": "Security and control",
+    "eyebrow": "Safe"
   },
   "cases": {
     "title": "Your industry. Your number."
   },
-  "faq": {
-    "title": "Questions owners ask.",
-    "qs": [
-      [
-        "What if it makes a mistake?",
-        "A person approves every output until the numbers say it’s safe."
-      ],
-      [
-        "Do we need a tech team?",
-        "No. We build and run it with you."
-      ],
-      [
-        "What does it cost?",
-        "X-ray from $990. Then per process. Part of our fee depends on hitting the number."
-      ]
-    ]
-  },
   "end": {
     "title": [
-      "Find your biggest win.",
-      "X-ray from $990."
-    ]
+      "Start with an X-ray.",
+      "From $990."
+    ],
+    "fine": "Part of our fee depends on hitting the number."
   }
 }

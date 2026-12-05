@@ -1,16 +1,11 @@
 ---
 // Compact "How it works" visuals (Dec 2026): one idea per step, as few details as possible, each animated only when
 // its step is shown (Home.astro adds .is-go: the active step when pinned, on scroll into view when stacked).
-// Copy: home.json how.frags. All five share one story (quote turnaround) so the stepper reads as a single thread.
+// Copy: home.json how.frags. All three share one story (quote turnaround) so the stepper reads as a single thread.
 // Without motion (.v7-motion off: reduced motion, no JS) every visual shows its end state.
 interface Props { i: number; f: any; alt: string }
 const { i, f, alt } = Astro.props;
 const bars = [.92, .68, .44];
-// Step 4: a week of daily checks rising toward the target (sample values; 40-90 mapped onto the 0-140 viewBox).
-const days = [52, 57, 55, 63, 69, 67, Number(f.measure.num)];
-const X = (k: number) => 12 + k * 49;
-const Y = (v: number) => 124 - (v - 40) * 2.1;
-const line = days.map((v, k) => `${X(k)},${Y(v).toFixed(1)}`).join(' ');
 // Step 3: Mate on one side, a line drawn to each system.
 const sys: string[] = f.build.systems;
 const ROW = 56, SH = ROW * sys.length, MY = SH / 2;
@@ -44,22 +39,4 @@ const ROW = 56, SH = ROW * sys.length, MY = SH / 2;
       </ul>
     </div>
   )}
-  {i === 4 && (<Fragment>
-    <p class="hx-tag" set:html={f.measure.tag} />
-    <p class="hx-now"><b data-hm-count={f.measure.num} data-hm-from={days[0]} data-hm-delay="300">{f.measure.num}%</b><span set:html={f.measure.of} /></p>
-    <svg class="hx-chart" viewBox="0 0 320 140" aria-hidden="true" focusable="false">
-      <line class="hx-target" x1="0" x2="320" y1={Y(90)} y2={Y(90)} />
-      <polyline class="hx-line" pathLength="1" points={line} />
-      {days.map((v, k) => <circle class="hx-day" style={`--i:${k}`} cx={X(k)} cy={Y(v)} r={k === days.length - 1 ? 6 : 3.5} data-last={k === days.length - 1 ? '' : undefined} />)}
-    </svg>
-    <p class="hx-axis"><span set:html={f.measure.week} /><span set:html={f.measure.today} /></p>
-  </Fragment>)}
-  {i === 5 && (<Fragment>
-    <p class="hx-tag" set:html={f.improve.case} />
-    <div class="hx-rule">
-      <span class="hx-ask" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path pathLength="1" d="M6 12.5l4 4 8-9" /></svg></span>
-      <span class="hx-runs" aria-hidden="true">{[0, 1, 2, 3, 4].map((n) => <i style={`--i:${n}`}></i>)}</span>
-    </div>
-    <p class="hx-rule-lab"><span set:html={f.improve.who} /><span set:html={f.improve.rule} /></p>
-  </Fragment>)}
 </figure>
