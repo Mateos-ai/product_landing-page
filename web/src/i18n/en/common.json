@@ -128,8 +128,8 @@
   },
   "meta": {
     "siteName": "Mateos",
-    "ogImage": "https://mateos.ai/og-v6.png",
-    "ogImageAlt": "Mateos. It's your company. 10x better.",
+    "ogImage": "https://mateos.ai/og-logo.png",
+    "ogImageAlt": "Mateos logo",
     "defaultDescription": "AI that runs your back-office processes inside the systems you already use. Measured on your numbers. X-ray from $990."
   }
 }
