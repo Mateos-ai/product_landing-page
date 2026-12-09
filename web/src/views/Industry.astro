@@ -51,7 +51,6 @@ const serviceLd = { '@type': 'Service', name: p.meta.title.replace(/ · .*$/, ''
       <span class="eyebrow" data-v7-reveal set:html={p.eyebrow} />
       <h1 id="hero-h1" class={p.h1.some((l) => l.includes('v7-ind-acc')) ? 'v7-h1 v7-ind-h1acc' : 'v7-h1'} data-v7-reveal="mask" data-v7-delay="80" set:html={mask(p.h1)} />
       <div class="v7-actions ix-hero-actions" data-v7-reveal data-v7-delay="320"><a class="btn btn-primary btn-lg" href={u('/contact/')} set:html={t('ui.ctaXray')} /><a class="btn btn-lg v7-btn-ghost" href={u('/#how-it-works')} set:html={t('ui.ctaTour')} /></div>
-      <p class="v7-micro" data-v7-reveal="fade" data-v7-delay="420" set:html={t('ui.micro')} />
     </div>
     <GoalHero goal={p.goal} />
   </div>

@@ -5,7 +5,6 @@ import type { Locale } from '../../../i18n';
 const EN = {
   lab: { title: 'Direction A, “Industrial editorial” (home)', look: 'Photographs of Israeli industry (placeholders), the title on a fixed axis, previews framed as exhibits. Signature: the goal sentence, with five sample goals.' },
   audience: 'For owner-led companies of 20 to 1,000 people, with no CTO.',
-  price: 'X-ray from $990',
   placeholder: 'Placeholder photos — to be replaced with real site photos.',
   placeholderOne: 'Placeholder photo — to be replaced with real site photos.',
   mastCap: 'Kfar Menachem metal factory, Afikim wood factory, Port of Ashdod, Neot Mordechai shoe factory; 1948 to 1971.',
@@ -42,7 +41,6 @@ type Copy = typeof EN;
 const HE: Copy = {
   lab: EN.lab,
   audience: 'לחברות בבעלות יזם, <span class="v7-nw">מ-20</span> עד <bdi>1,000</bdi> עובדים, בלי CTO.',
-  price: '<bdi>X-ray</bdi> החל <span class="v7-nw">מ-990</span> דולר',
   placeholder: 'תמונות זמניות — יוחלפו בתמונות אמיתיות מהשטח.',
   placeholderOne: 'תמונה זמנית — תוחלף בתמונה אמיתית מהשטח.',
   mastCap: 'מפעל המתכת בכפר מנחם, מפעל העץ באפיקים, נמל אשדוד, מפעל הנעליים בנאות מרדכי; <bdi>1948</bdi> עד <bdi>1971</bdi>.',

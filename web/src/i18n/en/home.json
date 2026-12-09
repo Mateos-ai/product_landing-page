@@ -2,7 +2,7 @@
   "meta": {
     "title": "Mateos · AI process automation for owner-led companies",
     "ogTitle": "Mateos · Your company. 10x better.",
-    "description": "AI that does your back-office work inside the ERP, email, WhatsApp and Excel you already use. You stay in charge. X-ray from $990."
+    "description": "AI that does your back-office work inside the ERP, email, WhatsApp and Excel you already use. You stay in charge."
   },
   "hero": {
     "h1": [
@@ -89,8 +89,7 @@
   },
   "end": {
     "title": [
-      "Start with an X-ray.",
-      "From $990."
+      "Start with an X-ray."
     ],
     "fine": "Part of our fee depends on hitting the number."
   }

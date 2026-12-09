@@ -8,7 +8,6 @@
     },
     "ctaXray": "מתחילים ב-X-ray",
     "ctaTour": "לסיור במוצר",
-    "micro": "<bdi><span class=\"v7-nw\">X-ray</span></bdi>&nbsp;החל&nbsp;<span class=\"v7-nw\">מ-990</span>&nbsp;דולר.",
     "startH2": "מה עושים אוטומטי קודם.",
     "security": "אבטחה ובקרה",
     "fieldH2": "מה מצאנו.",
@@ -17,7 +16,7 @@
       "מתחילים <span class=\"v7-nw\">ב-X-ray</span>.",
       "המהלך שלכם."
     ],
-    "moveP": "מתחברים למערכות. <bdi>MateOS</bdi> מדרג איפה ההשפעה הגדולה. החל&nbsp;<span class=\"v7-nw\">מ-990</span>&nbsp;דולר.",
+    "moveP": "מתחברים למערכות. <bdi>MateOS</bdi> מדרג איפה ההשפעה הגדולה.",
     "ctaTalk": "צרו קשר",
     "flow": [
       "<bdi>Mate</bdi> מכין",

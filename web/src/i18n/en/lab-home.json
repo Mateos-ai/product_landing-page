@@ -16,7 +16,7 @@
     },
     "cta": "Start with an X-ray",
     "tour": "Take the tour",
-    "micro": "For owner-led companies with no CTO. X-ray&nbsp;from&nbsp;$990."
+    "micro": "For owner-led companies with no CTO."
   },
   "reverse": {
     "title": "Reverse the build.",
@@ -92,7 +92,6 @@
     "ladder": [
       {
         "name": "X-ray",
-        "tag": "From $990",
         "body": "One day on site with the people who do the work, or one small agent. Every process ranked by payback."
       },
       {
