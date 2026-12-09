@@ -29,7 +29,7 @@ const EN = {
     ] as [string, string][],
   },
   how: { range: 'Stage' },
-  way: { from: 'X-ray from', price: '$990', yours: 'Bring your goal' },
+  way: { yours: 'Bring your goal' },
   rev: {
     old: 'Old way', ours: 'Our way',
     rows: [
@@ -65,7 +65,7 @@ const HE: DbCopy = {
     ],
   },
   how: { range: 'שלב' },
-  way: { from: '<bdi>X-ray</bdi> החל מ-', price: '$990', yours: 'הביאו את היעד שלכם' },
+  way: { yours: 'הביאו את היעד שלכם' },
   rev: {
     old: 'הדרך הישנה', ours: 'הדרך שלנו',
     rows: [

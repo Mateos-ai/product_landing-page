@@ -18,7 +18,7 @@ export const WEB_PATCHES = {
   'P-HWW.css': [
     // M1
     ['font:400 12px/1.5 var(--font-mono);color:var(--text-muted)}', 'font:400 .75rem/1.5 var(--font-mono);color:var(--text-muted)}'],
-    // H1: the "From $990" tag text is amber-800 in light mode (5.45:1); dark mode keeps --v7-you-ink.
+    // H1: the tag text is amber-800 in light mode (5.45:1); dark mode keeps --v7-you-ink.
     ['.v7-hww-stop[data-tone=you] .v7-hww-tag{border-color:transparent;background:var(--amber-100);color:var(--v7-you-ink)}',
      '.v7-hww-stop[data-tone=you] .v7-hww-tag{border-color:transparent;background:var(--amber-100);color:var(--amber-800)}\n[data-theme=dark] .v7-hww-stop[data-tone=you] .v7-hww-tag{color:var(--v7-you-ink)}'],
   ],

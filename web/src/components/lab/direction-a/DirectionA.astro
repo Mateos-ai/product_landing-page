@@ -82,7 +82,6 @@ const DATA = JSON.stringify(G.map((g) => ({ id: g.id, html: goalHtml(g), chips: 
     <h1 id="da-h1" class="da-display da-on-axis" data-v7-reveal="mask"><span class="v7-line"><span set:html={h1[0]} /></span> <span class="v7-line"><span set:html={h1[1]} /></span></h1>
     <div class="da-zone da-stand" data-v7-stagger="80" data-v7-delay="200">
       <p class="da-lead" data-v7-reveal set:html={c.audience} />
-      <p class="da-price" data-v7-reveal set:html={c.price} />
       <p class="da-acts" data-v7-reveal><a class="btn btn-primary btn-lg da-btn" href={u('/contact/')} set:html={t('hero.cta')} /><a class="da-link" href={u('/mateos/#tour')}><Fragment set:html={t('hero.tour')} /><Arrow /></a></p>
     </div>
   </div>
@@ -193,7 +192,6 @@ const DATA = JSON.stringify(G.map((g) => ({ id: g.id, html: goalHtml(g), chips: 
       <p class="da-text" set:html={ladder[0].body} />
     </div>
     <div class="da-on-axis da-fig-wrap" data-v7-reveal data-v7-delay="100">
-      <p class="da-fig" aria-label={ladder[0].tag?.replace(/<[^>]+>/g, '')}><span class="da-fig-from" aria-hidden="true" set:html={he ? 'החל מ-' : 'From'} /><span class="da-fig-n" aria-hidden="true"><span class="da-fig-cur">$</span>990<svg class="da-fig-mark" viewBox="43 43 114 114" aria-hidden="true"><circle cx="130" cy="70" r="27" fill="#FF8C42"/><circle cx="70" cy="130" r="27" fill="#17BEBB"/><circle cx="130" cy="130" r="27" fill="#5B53E8"/></svg></span></p>
       <ol class="da-ladder">
         {ladder.slice(1).map((r) => <li><b set:html={r.name} /> <span set:html={r.body} /></li>)}
       </ol>
