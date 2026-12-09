@@ -17,8 +17,9 @@
     var dots = steps.map(function (s) { return s.querySelector('.v7-label>i'); });
     var rail = root.querySelector('.v7-how-rail');
     // Pinned needs room for the 562px window under the 68px sticky header; shorter viewports stay stacked.
+    // A page whose visuals are smaller can pin earlier with data-v7-pin (a media query).
     var MQ = null;
-    try { MQ = w.matchMedia('(min-width: 1024px) and (min-height: 650px)'); } catch (e) {}
+    try { MQ = w.matchMedia(root.getAttribute('data-v7-pin') || '(min-width: 1024px) and (min-height: 650px)'); } catch (e) {}
     var mode = '', active = -1, offs = [], sides = null, raf = 0, ro = null, rq = 0, stops = null;
 
     function each(L, i) { L.forEach(function (e, k) { if (k === i) e.setAttribute('data-active', ''); else e.removeAttribute('data-active'); }); }

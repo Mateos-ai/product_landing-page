@@ -42,12 +42,12 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
 </section>
 
 <section class="v7-sec v7-sec--subtle v7-home-how v7-flip-tall" id="how-it-works" aria-labelledby="how-h">
-  <div class="v7-wrap-wide v7-how" data-v7-steps>
-    <div class="v7-how-head">
+  <div class="v7-wrap-wide v7-how" data-v7-steps data-v7-pin="(min-width: 768px) and (min-height: 500px)">
+    {steps.map((s, i) => (<div class="v7-how-pair">
+    {i === 0 && <div class="v7-how-head">
       <span class="eyebrow" data-v7-reveal set:html={t('how.eyebrow')} />
       <h2 class="v7-h2" id="how-h" data-v7-reveal="mask" data-v7-delay="80"><span class="v7-line"><span set:html={t('how.title')} /></span></h2>
-    </div>
-    {steps.map((s, i) => (<Fragment>
+    </div>}
     <div class="v7-how-step" data-step={i + 1} data-v7-reveal>
       <p class="v7-label"><i data-tone={HOW[i].tone}></i><Fragment set:html={s.label} /></p>
       {s.sents
@@ -56,7 +56,7 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
       {s.p && <p class="v7-how-p" set:html={s.p} />}
     </div>
     <div class="v7-how-win v7-how-frag" data-step={i + 1}><HowFrag i={i + 1} f={frags} alt={frags.alt[i]} /></div>
-    </Fragment>))}
+    </div>))}
     <span class="v7-how-rail" aria-hidden="true"><i></i></span>
   </div>
 </section>
@@ -155,7 +155,18 @@ const tick = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
 .v7-home-how{scroll-snap-align:start}
 .v7-how-head{margin-bottom:48px}
 .v7-how-head .v7-h2{margin-top:12px}
-.v7-how[data-mode=pinned]>.v7-how-head{grid-column:1 / -1;grid-row:1}
+.v7-how[data-mode=pinned] .v7-how-head{grid-column:1 / -1;grid-row:1}
+/* Each step and its visual share a wrapper. Pinned: the wrapper steps aside (display:contents) so step and visual stay
+   grid items. Stacked (phones, short screens, reduced motion): the wrapper is one screen, so a phone shows one step at a time. */
+.v7-how[data-mode=pinned] .v7-how-pair{display:contents}
+.v7-how:not([data-mode=pinned]) .v7-how-pair{min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;padding-block:32px}
+.v7-how:not([data-mode=pinned]) .v7-how-step:not([data-step="1"]){margin-top:0}
+.v7-home-how:has(.v7-how:not([data-mode=pinned])){padding-block:0}
+/* Pinned from 768px (tablets, small laptops): the shared 566px window column is for app windows; these visuals are
+   480px at most, so the two columns share the width. */
+@media (max-width:1023.98px){
+  .v7-home-how .v7-how[data-mode=pinned]{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(32px,4vw,64px)}
+}
 .v7-how[data-mode=pinned] .v7-how-step .v7-h3{font-size:clamp(1.75rem,1.2rem + 1.4vw,2.5rem);line-height:1.12;letter-spacing:-.02em;max-width:16ch}
 .v7-how-frag{margin-top:28px}
 .v7-home-how .v7-how[data-mode=pinned] .v7-how-win{top:calc(55vh - 170px)}
