@@ -1,7 +1,7 @@
 // Living brand mark: scattered work (dots in the three role colours) converges into one flow that runs to the goal.
 // Along the flow the colour follows the roles: amber (you, the input) -> indigo (Mate does the work) -> teal (on track).
 // Canvas 2D, no dependencies. 60 fps cap, renders only while on screen, pauses in hidden tabs.
-// prefers-reduced-motion and phones (< 768px): one settled frame, no loop, no pointer. Any failure leaves the CSS background as it was.
+// prefers-reduced-motion: one settled frame, no loop. Phones (< 768px) keep the loop but the dots ignore touch. Any failure leaves the CSS background as it was.
 
 const ROLE = { you: [255, 140, 66], mate: [127, 121, 237], ok: [23, 190, 187] }; // amber-500, indigo-400, teal-500
 const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
@@ -22,8 +22,7 @@ export function mountGoalField(host) {
   if (!ctx) return;
   host.prepend(cv);
 
-  // Phones get the settled frame too: on touch the loop and the parting dots read as jank, not delight.
-  const reduce = matchMedia('(prefers-reduced-motion: reduce), (max-width: 767px)').matches;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rtl = getComputedStyle(host).direction === 'rtl';
   const from = Number(num?.dataset.from ?? 0), to = Number(num?.dataset.to ?? 0);
   let W = 0, H = 0, dpr = 1, P = [], curve = null, t0 = 0, last = 0, raf = 0, vis = true, px = -1e4, py = -1e4;
@@ -130,8 +129,10 @@ export function mountGoalField(host) {
   document.addEventListener('visibilitychange', start);
   let rz = 0;
   addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { const ow = W; size(); if (Math.abs(W - ow) > 40) seed(); if (reduce) draw(performance.now(), 0); }); }, { passive: true });
-  if (reduce) return;
+  // Phones: no parting under a finger (a tap jolts the dots and they never settle back smoothly). Bigger screens keep it.
+  if (!matchMedia('(max-width: 767px)').matches) {
   host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; });
   host.addEventListener('pointerleave', () => { px = py = -1e4; });
+  }
   start();
 }
