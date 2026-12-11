@@ -1,7 +1,7 @@
 // Living brand mark: scattered work (dots in the three role colours) converges into one flow that runs to the goal.
 // Along the flow the colour follows the roles: amber (you, the input) -> indigo (Mate does the work) -> teal (on track).
 // Canvas 2D, no dependencies. 60 fps cap, renders only while on screen, pauses in hidden tabs.
-// prefers-reduced-motion: one settled frame, no loop. Any failure leaves the CSS background as it was.
+// prefers-reduced-motion: one settled frame, no loop. Phones (< 768px) keep the loop but the dots ignore touch. Any failure leaves the CSS background as it was.
 
 const ROLE = { you: [255, 140, 66], mate: [127, 121, 237], ok: [23, 190, 187] }; // amber-500, indigo-400, teal-500
 const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
@@ -129,7 +129,10 @@ export function mountGoalField(host) {
   document.addEventListener('visibilitychange', start);
   let rz = 0;
   addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { const ow = W; size(); if (Math.abs(W - ow) > 40) seed(); if (reduce) draw(performance.now(), 0); }); }, { passive: true });
+  // Phones: no parting under a finger (a tap jolts the dots and they never settle back smoothly). Bigger screens keep it.
+  if (!matchMedia('(max-width: 767px)').matches) {
   host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; });
   host.addEventListener('pointerleave', () => { px = py = -1e4; });
+  }
   start();
 }
